@@ -41,6 +41,7 @@ PROJECTS = [
 		"image": "",
 		"fallback": "linear-gradient(135deg,#151515,#FF641E)",
 		"focus": "right top",
+		"photo_note": "Design 360 Tshirts product photo",
 		"banner_left": True,
 		"tab": "Design 360 Tshirts",
 		"icon": "printer",
@@ -274,3 +275,28 @@ KINDS = [
 	("auto", "Automation"),
 	("report", "Report or print"),
 ]
+
+
+def with_media(imgs):
+	"""Copies of PROJECTS with the banner photo and gallery resolved from the images that exist."""
+	out = []
+	for p in PROJECTS:
+		q = dict(p)
+		own = "projects/%s.webp" % p["slug"]
+		if own in imgs:
+			q["photo"] = own
+		elif p.get("image") and p["image"] in imgs:
+			q["photo"] = p["image"]
+		else:
+			q["photo"] = ""
+		q["gallery"] = sorted(i for i in imgs if i.startswith("projects/%s/" % p["slug"]))
+		q.setdefault("photo_note", "Illustrative photo")
+		out.append(q)
+	return out
+
+
+def get_project(slug, imgs):
+	for q in with_media(imgs):
+		if q["slug"] == slug:
+			return q
+	return None

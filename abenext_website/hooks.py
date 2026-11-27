@@ -248,3 +248,5 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 home_page = "home"
+
+website_route_rules = [{"from_route": "/work/<slug>", "to_route": "work_detail"}]

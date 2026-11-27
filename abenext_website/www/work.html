@@ -1,0 +1,29 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% block abx_content %}
+<section class="abx-section abx-work-hero" aria-labelledby="work-title">
+	<div class="abx-container">
+		<nav class="abx-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
+		<p class="abx-eyebrow" data-reveal>Our work</p>
+		<h1 id="work-title" data-reveal>ERPNext projects, step by step.</h1>
+		<p class="abx-lead" data-reveal>How we turned each client's process into a working system. Clients are described by industry unless they've agreed to be named.</p>
+		<div class="abx-work-grid">
+			{%- for p in abx_projects %}
+			<a class="abx-wcard" href="/work/{{ p.slug }}" data-reveal data-spot>
+				<span class="abx-wcard__photo" style="--fallback:{{ p.fallback }};--focus:{{ p.focus or 'center 35%' }}">
+					{% if p.photo %}<img src="/assets/abenext_website/images/{{ p.photo }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 140) }}</span>{% endif %}
+					{% if p.featured %}<span class="abx-pitem__star">Featured</span>{% endif %}
+				</span>
+				<span class="abx-wcard__body">
+					<small>{{ icon(p.icon, 14) }}{{ p.industry }}</small>
+					<strong>{{ p.title }}</strong>
+					<span class="abx-wcard__steps">{{ p.steps|length }} steps · {{ p.delivered|length }} deliverables</span>
+					<span class="abx-link"><span>Read the case study</span>{{ icon("arrow-right", 18) }}</span>
+				</span>
+			</a>
+			{%- endfor %}
+		</div>
+	</div>
+</section>
+{% endblock %}
