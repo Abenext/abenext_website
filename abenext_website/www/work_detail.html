@@ -14,7 +14,7 @@
 				{%- for p in abx_others %}
 				<a class="abx-wcard" href="/work/{{ p.slug }}" data-spot>
 					<span class="abx-wcard__photo" style="--fallback:{{ p.fallback }};--focus:{{ p.focus or 'center 35%' }}">
-						{% if p.photo %}<img src="/assets/abenext_website/images/{{ p.photo }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 140) }}</span>{% endif %}
+						{% if p.photo_url %}<img src="{{ p.photo_url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 140) }}</span>{% endif %}
 					</span>
 					<span class="abx-wcard__body"><small>{{ icon(p.icon, 14) }}{{ p.industry }}</small><strong>{{ p.title }}</strong><span class="abx-link"><span>Read the case study</span>{{ icon("arrow-right", 18) }}</span></span>
 				</a>

@@ -1,0 +1,237 @@
+{
+ "doctype": "DocType",
+ "name": "Website Project",
+ "module": "Abenext Website",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-11-28 03:00:00.000000",
+ "modified": "2026-11-28 03:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "field_order": [
+  "tab_label",
+  "slug",
+  "industry",
+  "icon",
+  "column_break_a",
+  "show_on_website",
+  "featured",
+  "display_order",
+  "section_story",
+  "title",
+  "challenge",
+  "result",
+  "live_link",
+  "section_banner",
+  "photo",
+  "photo_note",
+  "column_break_b",
+  "banner_focus",
+  "banner_split",
+  "cover_colours",
+  "section_steps",
+  "steps",
+  "section_delivered",
+  "delivered",
+  "section_gallery",
+  "gallery"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_label",
+   "fieldtype": "Data",
+   "label": "Name on the website",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Shown in the project list, e.g. \"Aluminium manufacturer\". Use a client's real name only with their permission."
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Web address",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Used in abenext.com/work/<web address>. Lowercase letters, numbers and hyphens."
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "label": "Industry",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Select",
+   "label": "Icon",
+   "options": "arrow-right\nbanknote\nbuilding-2\ncalculator\ncalendar\ncart\nchart\ncheck\nchevron-down\ncircle-alert\nclipboard-check\ncloud\ncompass\ndatabase\ndroplet\negg\nfactory\nfile-text\nflame\nflask\ngit-branch\nhammer\nheadset\nhospital\nlandmark\nlayers\nlock\nmail\nmenu\nmessage-circle\npackage\npencil-ruler\npill\nprinter\nqr-code\nreceipt-text\nrefresh-cw\nrocket\nscissors\nsend\nsettings-2\nshield-check\nsmartphone\nsparkles\nsplit\nstethoscope\ntag\ntruck\nusers\nutensils\nwallet\nwheat\nx",
+   "default": "layers"
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_on_website",
+   "fieldtype": "Check",
+   "label": "Show on website",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "featured",
+   "fieldtype": "Check",
+   "label": "Featured"
+  },
+  {
+   "fieldname": "display_order",
+   "fieldtype": "Int",
+   "label": "Display order",
+   "default": "10",
+   "description": "Lower numbers appear first."
+  },
+  {
+   "fieldname": "section_story",
+   "fieldtype": "Section Break",
+   "label": "Story"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Headline",
+   "reqd": 1
+  },
+  {
+   "fieldname": "challenge",
+   "fieldtype": "Small Text",
+   "label": "The challenge",
+   "reqd": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Small Text",
+   "label": "Result",
+   "reqd": 1
+  },
+  {
+   "fieldname": "live_link",
+   "fieldtype": "Data",
+   "label": "Live website link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_banner",
+   "fieldtype": "Section Break",
+   "label": "Banner photo",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo",
+   "description": "Wide photo, at least 1600 px. Leave empty to use the coloured cover."
+  },
+  {
+   "fieldname": "photo_note",
+   "fieldtype": "Data",
+   "label": "Photo label",
+   "default": "Illustrative photo",
+   "description": "Shown on the photo, e.g. \"Illustrative photo\"."
+  },
+  {
+   "fieldname": "column_break_b",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "banner_focus",
+   "fieldtype": "Data",
+   "label": "Photo focus",
+   "default": "center 35%",
+   "description": "Which part of the photo stays in view, e.g. \"center top\" or \"right top\"."
+  },
+  {
+   "fieldname": "banner_split",
+   "fieldtype": "Check",
+   "label": "Title on a solid panel",
+   "description": "Keeps the photo uncovered on the right."
+  },
+  {
+   "fieldname": "cover_colours",
+   "fieldtype": "Data",
+   "label": "Cover colours",
+   "default": "linear-gradient(135deg,#14243D,#C20D49)",
+   "description": "Used when there is no photo."
+  },
+  {
+   "fieldname": "section_steps",
+   "fieldtype": "Section Break",
+   "label": "How we built it"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "Website Project Step",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_delivered",
+   "fieldtype": "Section Break",
+   "label": "What we delivered"
+  },
+  {
+   "fieldname": "delivered",
+   "fieldtype": "Table",
+   "label": "Deliverables",
+   "options": "Website Project Deliverable"
+  },
+  {
+   "fieldname": "section_gallery",
+   "fieldtype": "Section Break",
+   "label": "Gallery",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "gallery",
+   "fieldtype": "Table",
+   "label": "Pictures",
+   "options": "Website Project Image"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1,
+   "report": 1,
+   "delete": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1,
+   "report": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "display_order",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:slug",
+ "naming_rule": "By fieldname",
+ "title_field": "tab_label",
+ "show_title_field_in_link": 1,
+ "search_fields": "industry,title",
+ "image_field": "photo"
+}

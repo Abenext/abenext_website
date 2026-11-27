@@ -8,7 +8,15 @@
 		<div class="abx-footer__grid">
 			<div class="abx-footer__brand">
 				<img src="/assets/abenext_website/images/abenext-logo.png" alt="Abenext" width="1024" height="266" loading="lazy">
-				<p>ERPNext implementation, customization, hosting and support, with AI built into the system you already use.</p>
+				<p>{{ abx_site.footer_text if abx_site else "ERPNext implementation, customization, hosting and support, with AI built into the system you already use." }}</p>
+				{%- if abx_site and (abx_site.contact_email or abx_site.contact_phone or abx_site.whatsapp_link or abx_site.contact_address) %}
+				<ul class="abx-footer__contact">
+					{% if abx_site.contact_email %}<li>{{ icon("mail", 16) }}<a href="mailto:{{ abx_site.contact_email }}">{{ abx_site.contact_email }}</a></li>{% endif %}
+					{% if abx_site.contact_phone %}<li>{{ icon("smartphone", 16) }}<a href="tel:{{ abx_site.contact_phone|replace(' ', '') }}">{{ abx_site.contact_phone }}</a></li>{% endif %}
+					{% if abx_site.whatsapp_link %}<li>{{ icon("message-circle", 16) }}<a href="{{ abx_site.whatsapp_link }}" rel="noopener" target="_blank">WhatsApp</a></li>{% endif %}
+					{% if abx_site.contact_address %}<li>{{ icon("building-2", 16) }}<span>{{ abx_site.contact_address }}</span></li>{% endif %}
+				</ul>
+				{%- endif %}
 			</div>
 			<div>
 				<h2>Services</h2>
@@ -27,6 +35,7 @@
 					<li><a href="/#abenext-ai">Audit Watchdog</a></li>
 					<li><a href="/#abenext-ai">Collections Agent</a></li>
 					<li><a href="https://github.com/Abenext/abenext_ai" rel="noopener">GitHub</a></li>
+					{%- if abx_site and abx_site.linkedin_url %}<li><a href="{{ abx_site.linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></li>{% endif %}
 				</ul>
 			</div>
 			<div>

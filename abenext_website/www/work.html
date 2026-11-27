@@ -12,7 +12,7 @@
 			{%- for p in abx_projects %}
 			<a class="abx-wcard" href="/work/{{ p.slug }}" data-reveal data-spot>
 				<span class="abx-wcard__photo" style="--fallback:{{ p.fallback }};--focus:{{ p.focus or 'center 35%' }}">
-					{% if p.photo %}<img src="/assets/abenext_website/images/{{ p.photo }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 140) }}</span>{% endif %}
+					{% if p.photo_url %}<img src="{{ p.photo_url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 140) }}</span>{% endif %}
 					{% if p.featured %}<span class="abx-pitem__star">Featured</span>{% endif %}
 				</span>
 				<span class="abx-wcard__body">

@@ -1,0 +1,165 @@
+{
+ "doctype": "DocType",
+ "name": "Abenext Website Settings",
+ "module": "Abenext Website",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-11-28 03:00:00.000000",
+ "modified": "2026-11-28 03:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "field_order": [
+  "section_hero",
+  "hero_eyebrow",
+  "hero_first_line",
+  "hero_words",
+  "hero_accent",
+  "hero_last",
+  "hero_lead",
+  "section_contact",
+  "contact_email",
+  "contact_phone",
+  "column_break_c",
+  "contact_whatsapp",
+  "contact_address",
+  "section_footer",
+  "footer_text",
+  "linkedin_url",
+  "column_break_d",
+  "github_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_hero",
+   "fieldtype": "Section Break",
+   "label": "Homepage hero"
+  },
+  {
+   "fieldname": "hero_eyebrow",
+   "fieldtype": "Data",
+   "label": "Small heading",
+   "default": "ERPNext partner"
+  },
+  {
+   "fieldname": "hero_first_line",
+   "fieldtype": "Data",
+   "label": "First line",
+   "default": "Your business,"
+  },
+  {
+   "fieldname": "hero_words",
+   "fieldtype": "Small Text",
+   "label": "Rotating words",
+   "default": "connected.\nautomated.\nin control.\nFBR-ready.",
+   "description": "One per line. The first one is shown when animation is off."
+  },
+  {
+   "fieldname": "hero_accent",
+   "fieldtype": "Data",
+   "label": "Pink word",
+   "default": "Intelligence"
+  },
+  {
+   "fieldname": "hero_last",
+   "fieldtype": "Data",
+   "label": "Last words",
+   "default": "built in."
+  },
+  {
+   "fieldname": "hero_lead",
+   "fieldtype": "Small Text",
+   "label": "Introduction",
+   "default": "Abenext implements, customizes, hosts and supports ERPNext, and adds AI tools that reconcile banks, catch errors and follow up on payments inside the ERP you already use."
+  },
+  {
+   "fieldname": "section_contact",
+   "fieldtype": "Section Break",
+   "label": "Contact details",
+   "description": "Leave a field empty to hide it on the website."
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_c",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp number",
+   "description": "International format, digits only, e.g. 923001234567."
+  },
+  {
+   "fieldname": "contact_address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "section_footer",
+   "fieldtype": "Section Break",
+   "label": "Footer"
+  },
+  {
+   "fieldname": "footer_text",
+   "fieldtype": "Small Text",
+   "label": "Footer description",
+   "default": "ERPNext implementation, customization, hosting and support, with AI built into the system you already use."
+  },
+  {
+   "fieldname": "linkedin_url",
+   "fieldtype": "Data",
+   "label": "LinkedIn page",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "github_url",
+   "fieldtype": "Data",
+   "label": "GitHub",
+   "options": "URL",
+   "default": "https://github.com/Abenext"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1,
+   "report": 0
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1,
+   "report": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

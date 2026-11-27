@@ -1,0 +1,61 @@
+{
+ "doctype": "DocType",
+ "name": "Website Project Step",
+ "module": "Abenext Website",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-11-28 03:00:00.000000",
+ "modified": "2026-11-28 03:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "field_order": [
+  "step_kind",
+  "icon",
+  "title",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_kind",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Standard ERPNext\nCustom build\nAutomation\nReport or print",
+   "default": "Custom build",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Select",
+   "label": "Icon",
+   "options": "arrow-right\nbanknote\nbuilding-2\ncalculator\ncalendar\ncart\nchart\ncheck\nchevron-down\ncircle-alert\nclipboard-check\ncloud\ncompass\ndatabase\ndroplet\negg\nfactory\nfile-text\nflame\nflask\ngit-branch\nhammer\nheadset\nhospital\nlandmark\nlayers\nlock\nmail\nmenu\nmessage-circle\npackage\npencil-ruler\npill\nprinter\nqr-code\nreceipt-text\nrefresh-cw\nrocket\nscissors\nsend\nsettings-2\nshield-check\nsmartphone\nsparkles\nsplit\nstethoscope\ntag\ntruck\nusers\nutensils\nwallet\nwheat\nx",
+   "default": "settings-2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 5
+  }
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

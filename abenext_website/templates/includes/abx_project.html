@@ -6,8 +6,8 @@
 {%- macro project_detail(p, kinds, as_tab=True, hidden=False, heading="h3") -%}
 <article class="abx-pdetail{% if not as_tab %} abx-pdetail--page{% endif %}"{% if as_tab %} role="tabpanel" id="ppanel-{{ p.slug }}" aria-labelledby="ptab-{{ p.slug }}" tabindex="0"{% if hidden %} hidden{% endif %}{% endif %}>
 	<header class="abx-pbanner{% if p.banner_left %} abx-pbanner--split{% endif %}" style="--fallback:{{ p.fallback }};--focus:{{ p.focus or 'center 35%' }}">
-		{%- if p.photo %}
-		<img src="/assets/abenext_website/images/{{ p.photo }}" alt="" {% if as_tab %}loading="lazy" {% endif %}decoding="async">
+		{%- if p.photo_url %}
+		<img src="{{ p.photo_url }}" alt="" {% if as_tab %}loading="lazy" {% endif %}decoding="async">
 		<span class="abx-pbanner__note">{{ p.photo_note }}</span>
 		{%- else %}
 		<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 220) }}</span>
@@ -53,8 +53,8 @@
 			<h4>Gallery</h4>
 			<div class="abx-gallery__grid">
 				{%- for g in p.gallery %}
-				<a class="abx-shot" href="/assets/abenext_website/images/{{ g }}" data-lightbox="{{ p.slug }}" aria-label="Open picture {{ loop.index }} of {{ p.tab }}">
-					<img src="/assets/abenext_website/images/{{ g }}" alt="{{ p.tab }} picture {{ loop.index }}" loading="lazy" decoding="async">
+				<a class="abx-shot" href="{{ g }}" data-lightbox="{{ p.slug }}" aria-label="Open picture {{ loop.index }} of {{ p.tab }}">
+					<img src="{{ g }}" alt="{{ p.tab }} picture {{ loop.index }}" loading="lazy" decoding="async">
 					<span class="abx-shot__zoom" aria-hidden="true">{{ icon("sparkles", 16) }}</span>
 				</a>
 				{%- endfor %}

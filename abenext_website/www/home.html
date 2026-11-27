@@ -18,12 +18,12 @@
 	<div class="abx-container">
 		<div class="abx-hero__grid">
 			<div>
-				<p class="abx-eyebrow" data-reveal>ERPNext partner</p>
+				<p class="abx-eyebrow" data-reveal>{{ abx_site.hero_eyebrow }}</p>
 				<h1 id="hero-title" data-reveal>
-					<span class="sr-only">Your business, connected. Intelligence built in.</span>
-					<span aria-hidden="true">Your business, <span class="abx-rotator"><span class="is-on">connected.</span><span>automated.</span><span>in control.</span><span>FBR-ready.</span></span><br><span class="abx-grad-text">Intelligence</span> <span class="abx-nowrap">built in.</span></span>
+					<span class="sr-only">{{ abx_site.hero_first_line }} {{ abx_site.hero_word_list[0] }} {{ abx_site.hero_accent }} {{ abx_site.hero_last }}</span>
+					<span aria-hidden="true">{{ abx_site.hero_first_line }} <span class="abx-rotator">{% for w in abx_site.hero_word_list %}<span{% if loop.first %} class="is-on"{% endif %}>{{ w }}</span>{% endfor %}</span><br><span class="abx-grad-text">{{ abx_site.hero_accent }}</span> <span class="abx-nowrap">{{ abx_site.hero_last }}</span></span>
 				</h1>
-				<p class="abx-lead" data-reveal>Abenext implements, customizes, hosts and supports ERPNext, and adds AI tools that reconcile banks, catch errors and follow up on payments inside the ERP you already use.</p>
+				<p class="abx-lead" data-reveal>{{ abx_site.hero_lead }}</p>
 				<div class="abx-hero__ctas" data-reveal>
 					<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span>{{ icon("arrow-right", 18) }}</a>
 					<a class="abx-btn abx-btn--secondary" href="#abenext-ai"><span>Explore Abenext AI</span></a>
@@ -480,7 +480,7 @@
 			<div class="abx-plist" role="tablist" aria-label="Projects" aria-orientation="vertical" data-reveal>
 				{%- for p in abx_projects %}
 				<button class="abx-pitem" role="tab" type="button" id="ptab-{{ p.slug }}" aria-controls="ppanel-{{ p.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
-					<span class="abx-pitem__thumb" style="--fallback:{{ p.fallback }}">{% if p.photo %}<img src="/assets/abenext_website/images/{{ p.photo }}" alt="" loading="lazy" decoding="async">{% else %}{{ icon(p.icon, 22) }}{% endif %}</span>
+					<span class="abx-pitem__thumb" style="--fallback:{{ p.fallback }}">{% if p.photo_url %}<img src="{{ p.photo_url }}" alt="" loading="lazy" decoding="async">{% else %}{{ icon(p.icon, 22) }}{% endif %}</span>
 					<span class="abx-pitem__text"><strong>{{ p.tab }}</strong><small>{{ p.industry }}</small></span>
 					{% if p.featured %}<span class="abx-pitem__star">Featured</span>{% endif %}
 				</button>

@@ -277,19 +277,69 @@ KINDS = [
 ]
 
 
+KIND_CODES = {"Standard ERPNext": "std", "Custom build": "custom", "Automation": "auto", "Report or print": "report"}
+ASSET = "/assets/abenext_website/images/"
+
+try:
+	import frappe
+except ImportError:  # allows rendering tests outside a bench
+	frappe = None
+
+
+def _from_database():
+	"""Projects entered in the Website Project form, or None when the form isn't installed or is empty."""
+	if not frappe or not getattr(frappe.local, "site", None):
+		return None
+	try:
+		if not frappe.db.table_exists("Website Project"):
+			return None
+		names = frappe.get_all("Website Project", filters={"show_on_website": 1}, order_by="display_order asc, creation asc", pluck="name")
+		if not names and not frappe.db.count("Website Project"):
+			return None
+	except Exception:
+		return None
+	out = []
+	for name in names:
+		d = frappe.get_cached_doc("Website Project", name)
+		out.append({
+			"slug": d.slug or d.name,
+			"tab": d.tab_label,
+			"icon": d.icon or "layers",
+			"featured": bool(d.featured),
+			"industry": d.industry,
+			"title": d.title,
+			"challenge": d.challenge,
+			"result": d.result,
+			"link": d.live_link or "",
+			"focus": d.banner_focus or "center 35%",
+			"banner_left": bool(d.banner_split),
+			"fallback": d.cover_colours or "linear-gradient(135deg,#14243D,#C20D49)",
+			"photo_url": d.photo or "",
+			"photo_note": d.photo_note or "Illustrative photo",
+			"steps": [{"icon": s.icon or "settings-2", "kind": KIND_CODES.get(s.step_kind, "custom"), "title": s.title, "text": s.description} for s in d.steps],
+			"delivered": [x.deliverable for x in d.delivered],
+			"gallery": [g.image for g in d.gallery if g.image],
+		})
+	return out
+
+
 def with_media(imgs):
-	"""Copies of PROJECTS with the banner photo and gallery resolved from the images that exist."""
+	"""Projects ready for the templates: from the Website Project form if used, otherwise the built-in list."""
+	db = _from_database()
+	if db is not None:
+		return db
 	out = []
 	for p in PROJECTS:
 		q = dict(p)
 		own = "projects/%s.webp" % p["slug"]
 		if own in imgs:
-			q["photo"] = own
+			photo = own
 		elif p.get("image") and p["image"] in imgs:
-			q["photo"] = p["image"]
+			photo = p["image"]
 		else:
-			q["photo"] = ""
-		q["gallery"] = sorted(i for i in imgs if i.startswith("projects/%s/" % p["slug"]))
+			photo = ""
+		q["photo_url"] = (ASSET + photo) if photo else ""
+		q["gallery"] = [ASSET + i for i in sorted(i for i in imgs if i.startswith("projects/%s/" % p["slug"]))]
 		q.setdefault("photo_note", "Illustrative photo")
 		out.append(q)
 	return out

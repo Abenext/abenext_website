@@ -1,0 +1,126 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"abxh1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Your website</b></span>\", \"col\": 12}}, {\"id\": \"abxs1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Enquiries\", \"col\": 3}}, {\"id\": \"abxs2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Projects\", \"col\": 3}}, {\"id\": \"abxs3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Settings\", \"col\": 3}}, {\"id\": \"abxs4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"View Website\", \"col\": 3}}, {\"id\": \"abxs5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Case Studies Page\", \"col\": 3}}, {\"id\": \"abxs6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Contact Page\", \"col\": 3}}, {\"id\": \"abxsp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"abxq1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Latest Enquiries\", \"col\": 6}}, {\"id\": \"abxq2\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Projects on the Website\", \"col\": 6}}, {\"id\": \"abxsp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"abxh2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Manage</b></span>\", \"col\": 12}}, {\"id\": \"abxc1\", \"type\": \"card\", \"data\": {\"card_name\": \"Content\", \"col\": 4}}, {\"id\": \"abxc2\", \"type\": \"card\", \"data\": {\"card_name\": \"Enquiries\", \"col\": 4}}]",
+ "creation": "2026-11-28 03:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "website",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Abenext Website",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Content",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Website Projects",
+   "link_to": "Website Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Website Settings",
+   "link_to": "Abenext Website Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Enquiries",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leads",
+   "link_to": "Lead",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-28 03:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Abenext Website",
+ "name": "Abenext Website",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [
+  {
+   "document_type": "Lead",
+   "label": "Latest Enquiries",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Website Project",
+   "label": "Projects on the Website",
+   "quick_list_filter": "[[\"Website Project\",\"show_on_website\",\"=\",1,false]]"
+  }
+ ],
+ "roles": [],
+ "sequence_id": 31.0,
+ "shortcuts": [
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "format": "{} New",
+   "label": "New Enquiries",
+   "link_to": "Lead",
+   "stats_filter": "[[\"Lead\",\"status\",\"=\",\"Lead\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Projects",
+   "link_to": "Website Project",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Website Settings",
+   "link_to": "Abenext Website Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "label": "View Website",
+   "type": "URL",
+   "url": "/"
+  },
+  {
+   "color": "Blue",
+   "label": "Case Studies Page",
+   "type": "URL",
+   "url": "/work"
+  },
+  {
+   "color": "Blue",
+   "label": "Contact Page",
+   "type": "URL",
+   "url": "/contact"
+  }
+ ],
+ "title": "Abenext Website"
+}
