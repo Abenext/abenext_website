@@ -139,12 +139,14 @@
 			});
 			if (focus) tab.focus();
 			var panel = doc.getElementById(tab.getAttribute("aria-controls"));
+			var flow = panel && panel.querySelector(".abx-flow");
+			if (flow && canAnimate) { flow.classList.remove("is-run"); void flow.offsetWidth; flow.classList.add("is-run"); }
 			if (panel && canAnimate && panel.animate) panel.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.16,1,0.3,1)" });
 		}
 		tabs.forEach(function (t, i) {
 			t.addEventListener("click", function () { select(t); });
 			t.addEventListener("keydown", function (e) {
-				var n = null, horiz = window.innerWidth <= 960;
+				var n = null, horiz = list.getAttribute("aria-orientation") !== "vertical" || window.innerWidth <= 960;
 				if (e.key === (horiz ? "ArrowRight" : "ArrowDown")) n = tabs[(i + 1) % tabs.length];
 				if (e.key === (horiz ? "ArrowLeft" : "ArrowUp")) n = tabs[(i - 1 + tabs.length) % tabs.length];
 				if (e.key === "Home") n = tabs[0]; if (e.key === "End") n = tabs[tabs.length - 1];
@@ -349,5 +351,15 @@
 			}, { threshold: 0.35 });
 			aio.observe(aiSec);
 		}
+	}
+
+	/* Projects: run the first flow animation when the section comes into view */
+	var projSec = $("#projects");
+	if (projSec && canAnimate) {
+		var po = new IntersectionObserver(function (en) {
+			if (!en[0].isIntersecting) return; po.disconnect();
+			var f = $(".abx-ppanel:not([hidden]) .abx-flow", projSec); if (f) f.classList.add("is-run");
+		}, { threshold: 0.2 });
+		po.observe(projSec);
 	}
 })();

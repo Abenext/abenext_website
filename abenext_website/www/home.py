@@ -1,3 +1,4 @@
+from abenext_website.projects import KINDS, PROJECTS
 from abenext_website.website import base_context, existing_images
 
 
@@ -9,4 +10,6 @@ def get_context(context):
 		description="Abenext implements, customizes, hosts and supports ERPNext, integrates FBR e-invoicing, and builds AI tools such as bank reconciliation and audit checks into your ERP.",
 	)
 	context.abx_imgs = existing_images()
+	context.abx_projects = PROJECTS
+	context.abx_kinds = KINDS
 	return context

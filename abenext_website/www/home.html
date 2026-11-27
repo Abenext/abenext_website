@@ -389,6 +389,73 @@
 	</div>
 </section>
 
+<!-- Projects -->
+<section class="abx-section abx-projects" id="projects" aria-labelledby="proj-title">
+	<div class="abx-container">
+		<div class="abx-center-head">
+			<span class="abx-center-head__line" aria-hidden="true" data-reveal></span>
+			<p class="abx-eyebrow abx-eyebrow--plain" data-reveal>Our work</p>
+			<h2 id="proj-title" data-reveal>Projects, step by step.</h2>
+			<p class="abx-lead" data-reveal>How we turned each client's process into a working ERPNext system. Clients are described by industry unless they've agreed to be named.</p>
+		</div>
+
+		<div class="abx-ptabs" role="tablist" aria-label="Projects" aria-orientation="horizontal" data-reveal>
+			{%- for p in abx_projects %}
+			<button class="abx-ptab" role="tab" type="button" id="ptab-{{ p.slug }}" aria-controls="ppanel-{{ p.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
+				{{ icon(p.icon, 18) }}<span>{{ p.tab }}</span>{% if p.featured %}<span class="abx-ptab__star">Featured</span>{% endif %}
+			</button>
+			{%- endfor %}
+		</div>
+
+		<ul class="abx-legend" aria-label="Step types" data-reveal>
+			{%- for k, label in abx_kinds %}<li class="abx-kind abx-kind--{{ k }}">{{ label }}</li>{% endfor %}
+		</ul>
+
+		{%- for p in abx_projects %}
+		<div class="abx-ppanel" role="tabpanel" id="ppanel-{{ p.slug }}" aria-labelledby="ptab-{{ p.slug }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+			<div class="abx-ppanel__head">
+				<div>
+					<p class="abx-ppanel__industry">{{ icon(p.icon, 16) }}{{ p.industry }}</p>
+					<h3>{{ p.title }}</h3>
+				</div>
+				<p class="abx-ppanel__challenge"><strong>The challenge</strong>{{ p.challenge }}</p>
+			</div>
+
+			<ol class="abx-flow" style="--n:{{ p.steps|length }}" aria-label="Process flow">
+				{%- for st in p.steps %}
+				<li class="abx-node abx-node--{{ st.kind }}" style="--k:{{ loop.index0 }}">
+					<div class="abx-node__top">
+						<span class="abx-node__num">{{ "%02d"|format(loop.index) }}</span>
+						<span class="abx-kind abx-kind--{{ st.kind }}">{% for k, label in abx_kinds %}{% if k == st.kind %}{{ label }}{% endif %}{% endfor %}</span>
+					</div>
+					<span class="abx-node__icon">{{ icon(st.icon, 22) }}</span>
+					<h4>{{ st.title }}</h4>
+					<p>{{ st.text }}</p>
+				</li>
+				{%- endfor %}
+			</ol>
+
+			<div class="abx-pfoot">
+				<div>
+					<h4>What we delivered</h4>
+					<ul class="abx-ticks">
+						{%- for d in p.delivered %}<li>{{ icon("check", 18) }}<span>{{ d }}</span></li>{% endfor %}
+					</ul>
+				</div>
+				<div class="abx-result">
+					<span class="abx-result__icon">{{ icon("sparkles", 20) }}</span>
+					<div>
+						<small>Result</small>
+						<p>{{ p.result }}</p>
+						<a class="abx-link" href="/contact?interest=erpnext-implementation"><span>Discuss a similar project</span>{{ icon("arrow-right", 18) }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		{%- endfor %}
+	</div>
+</section>
+
 <!-- Approach -->
 <section class="abx-section" id="approach" aria-labelledby="approach-title">
 	<div class="abx-container">
