@@ -566,3 +566,5 @@ p { margin: 0; }
 .abx-ind__go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--pink-deep); transition: background var(--duration-ui), color var(--duration-ui), transform 400ms var(--ease-entrance); }
 .abx-ind__go .abx-icon { width: 20px; height: 20px; }
 .abx-ind:hover .abx-ind__go, .abx-ind__go:focus-visible { background: var(--pink-deep); color: #fff; transform: translateX(3px); }
+.abx-ind__photo img { object-position: center 30%; }
+.abx-why__media .abx-ind-card__img { background-position: center 35%; }
