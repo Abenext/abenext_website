@@ -3,11 +3,14 @@
 Clients are described generically, except The Threads Co, which has agreed to be named.
 Step kinds: "std" standard ERPNext, "custom" built by Abenext, "auto" automation, "report" report or print.
 Only list what was actually delivered.
+Photos: public/images/projects/<slug>.webp is used if present, otherwise "image" (shared industry photo), otherwise the gradient.
 """
 
 PROJECTS = [
 	{
 		"slug": "threads-co",
+		"image": "industries/manufacturing.webp",
+		"fallback": "linear-gradient(135deg,#A90B40,#F2115C)",
 		"tab": "The Threads Co",
 		"icon": "droplet",
 		"featured": True,
@@ -32,6 +35,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "aluminium",
+		"image": "",
+		"fallback": "linear-gradient(135deg,#14243D,#526178)",
 		"tab": "Aluminium manufacturer",
 		"icon": "factory",
 		"industry": "Aluminium extrusion",
@@ -55,6 +60,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "home-textiles",
+		"image": "",
+		"fallback": "linear-gradient(135deg,#C20D49,#FF759F)",
 		"tab": "Home textile maker",
 		"icon": "scissors",
 		"industry": "Home textiles",
@@ -77,6 +84,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "poultry",
+		"image": "industries/poultry.webp",
+		"fallback": "linear-gradient(135deg,#0B1930,#526178)",
 		"tab": "Poultry farm group",
 		"icon": "wheat",
 		"industry": "Poultry",
@@ -98,6 +107,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "pharma",
+		"image": "industries/pharma.webp",
+		"fallback": "linear-gradient(135deg,#C20D49,#FF759F)",
 		"tab": "Pharma manufacturer",
 		"icon": "pill",
 		"industry": "Pharmaceuticals",
@@ -118,6 +129,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "water-delivery",
+		"image": "",
+		"fallback": "linear-gradient(135deg,#0B1930,#33445F)",
 		"tab": "Water delivery company",
 		"icon": "truck",
 		"industry": "Water delivery",
@@ -139,6 +152,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "tannery",
+		"image": "",
+		"fallback": "linear-gradient(135deg,#33445F,#A90B40)",
 		"tab": "Leather tannery",
 		"icon": "layers",
 		"industry": "Leather",
@@ -159,6 +174,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "construction",
+		"image": "industries/real-estate.webp",
+		"fallback": "linear-gradient(135deg,#000B20,#A90B40)",
 		"tab": "Construction supplier",
 		"icon": "building-2",
 		"industry": "Construction materials",
@@ -178,6 +195,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "hospital",
+		"image": "industries/healthcare.webp",
+		"fallback": "linear-gradient(135deg,#33445F,#A8B5C9)",
 		"tab": "Hospital",
 		"icon": "hospital",
 		"industry": "Healthcare",
@@ -197,6 +216,8 @@ PROJECTS = [
 	},
 	{
 		"slug": "fbr",
+		"image": "workspace.webp",
+		"fallback": "linear-gradient(135deg,#14243D,#C20D49)",
 		"tab": "FBR e-invoicing",
 		"icon": "receipt-text",
 		"industry": "Tax compliance",

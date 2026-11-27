@@ -139,9 +139,16 @@
 			});
 			if (focus) tab.focus();
 			var panel = doc.getElementById(tab.getAttribute("aria-controls"));
-			var flow = panel && panel.querySelector(".abx-flow");
-			if (flow && canAnimate) { flow.classList.remove("is-run"); void flow.offsetWidth; flow.classList.add("is-run"); }
-			if (panel && canAnimate && panel.animate) panel.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.16,1,0.3,1)" });
+			var flow = panel && panel.querySelector(".abx-flow, .abx-wf-wrap");
+			if (flow && canAnimate) {
+				flow.classList.remove("is-run"); panel.classList.remove("is-in"); void flow.offsetWidth;
+				flow.classList.add("is-run"); panel.classList.add("is-in");
+			}
+			if (panel && panel.classList.contains("abx-pdetail")) {
+				var top = panel.getBoundingClientRect().top;
+				if (top < 0) panel.scrollIntoView({ behavior: canAnimate ? "smooth" : "auto", block: "start" });
+			}
+			if (panel && canAnimate && panel.animate && !panel.classList.contains("abx-pdetail")) panel.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.16,1,0.3,1)" });
 		}
 		tabs.forEach(function (t, i) {
 			t.addEventListener("click", function () { select(t); });
@@ -358,7 +365,7 @@
 	if (projSec && canAnimate) {
 		var po = new IntersectionObserver(function (en) {
 			if (!en[0].isIntersecting) return; po.disconnect();
-			var f = $(".abx-ppanel:not([hidden]) .abx-flow", projSec); if (f) f.classList.add("is-run");
+			var f = $("[role=tabpanel]:not([hidden]) .abx-wf-wrap", projSec); if (f) { f.classList.add("is-run"); f.closest("[role=tabpanel]").classList.add("is-in"); }
 		}, { threshold: 0.2 });
 		po.observe(projSec);
 	}
