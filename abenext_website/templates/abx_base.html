@@ -1,0 +1,34 @@
+{%- set abx_v = abx_v or "1" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ abx_title or "Abenext | ERPNext implementation and AI for growing businesses" }}</title>
+	<meta name="description" content="{{ abx_description or 'Abenext implements, customizes, hosts and supports ERPNext, integrates FBR e-invoicing, and builds AI tools into your ERP.' }}">
+	<link rel="canonical" href="https://abenext.com{{ abx_path or '/' }}">
+	<meta name="theme-color" content="#FFFFFF">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Abenext">
+	<meta property="og:title" content="{{ abx_title or 'Abenext' }}">
+	<meta property="og:description" content="{{ abx_description or 'ERPNext implementation, customization, hosting, support and AI.' }}">
+	<meta property="og:url" content="https://abenext.com{{ abx_path or '/' }}">
+	<meta property="og:image" content="https://abenext.com/assets/abenext_website/images/abenext-logo.png">
+	<meta name="twitter:card" content="summary">
+	<link rel="icon" type="image/png" href="/assets/abenext_website/images/abenext-logo.png">
+	<link rel="preload" href="/assets/abenext_website/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/assets/abenext_website/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/assets/abenext_website/css/abx.css?v={{ abx_v }}">
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Abenext","url":"https://abenext.com","logo":"https://abenext.com/assets/abenext_website/images/abenext-logo.png","sameAs":["https://github.com/Abenext"]}</script>
+	{% block abx_head %}{% endblock %}
+</head>
+<body class="{{ abx_body_class or '' }}">
+	<a class="abx-skip" href="#main">Skip to content</a>
+	{% include "abenext_website/templates/includes/abx_header.html" %}
+	<main id="main" tabindex="-1">
+		{% block abx_content %}{% endblock %}
+	</main>
+	{% include "abenext_website/templates/includes/abx_footer.html" %}
+	<script src="/assets/abenext_website/js/abx.js?v={{ abx_v }}" defer></script>
+</body>
+</html>

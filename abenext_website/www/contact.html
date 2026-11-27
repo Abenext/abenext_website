@@ -1,0 +1,78 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% block abx_content %}
+<section class="abx-section" aria-labelledby="contact-title" style="padding-bottom:0">
+	<div class="abx-container abx-contact">
+		<div>
+			<p class="abx-eyebrow" data-reveal>Book a consultation</p>
+			<h1 id="contact-title" data-reveal>Let's talk about your business.</h1>
+			<p class="abx-lead" data-reveal>Tell us what you're working on. Whether it's a new ERPNext implementation, changes to your current system, FBR e-invoicing or Abenext AI, we'll reply by email.</p>
+			<ol class="abx-steps" data-reveal>
+				<li><span><strong>You send your enquiry</strong>A few details about your business and what you need.</span></li>
+				<li><span><strong>We reply by email</strong>To arrange a call at a time that suits you.</span></li>
+				<li><span><strong>We plan the next step</strong>A clear scope and proposal, with no obligation.</span></li>
+			</ol>
+		</div>
+
+		<form class="abx-form" id="abx-enquiry" data-csrf="{{ csrf_token or '' }}" novalidate data-reveal>
+			<div class="abx-status" id="abx-form-status" role="status" aria-live="polite" tabindex="-1" hidden>
+				<span class="abx-ico-ok">{{ icon("check", 20) }}</span><span class="abx-ico-err" hidden>{{ icon("circle-alert", 20) }}</span>
+				<span class="abx-status__text"></span>
+			</div>
+
+			<div class="abx-field">
+				<label for="f-name">Full name</label>
+				<input id="f-name" name="full_name" type="text" autocomplete="name" required maxlength="140" aria-describedby="err-full_name">
+				<span class="abx-err" id="err-full_name"></span>
+			</div>
+			<div class="abx-field">
+				<label for="f-email">Work email</label>
+				<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="140" aria-describedby="err-email">
+				<span class="abx-err" id="err-email"></span>
+			</div>
+			<div class="abx-field">
+				<label for="f-company">Company <span>(optional)</span></label>
+				<input id="f-company" name="company" type="text" autocomplete="organization" maxlength="140">
+			</div>
+			<div class="abx-field">
+				<label for="f-phone">Phone <span>(optional)</span></label>
+				<input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+			</div>
+			<div class="abx-field">
+				<label for="f-country">Country <span>(optional)</span></label>
+				<input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="100">
+			</div>
+			<div class="abx-field">
+				<label for="f-interest">I'm interested in</label>
+				<select id="f-interest" name="interest">
+					{%- for val, label in [
+						("erpnext-implementation", "ERPNext implementation"),
+						("erpnext-customization", "ERPNext customization"),
+						("fbr-e-invoicing", "FBR e-invoicing"),
+						("cloud-hosting", "Cloud hosting for ERPNext"),
+						("support", "Support and maintenance"),
+						("abenext-ai", "Abenext AI"),
+						("other", "Something else"),
+					] %}
+					<option value="{{ val }}"{% if val == interest %} selected{% endif %}>{{ label }}</option>
+					{%- endfor %}
+				</select>
+			</div>
+			<div class="abx-field abx-field--full">
+				<label for="f-message">How can we help?</label>
+				<textarea id="f-message" name="message" required maxlength="5000" aria-describedby="err-message"></textarea>
+				<span class="abx-err" id="err-message"></span>
+			</div>
+			<div class="abx-hp" aria-hidden="true">
+				<label for="f-website">Leave this field empty</label>
+				<input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+			</div>
+			<div class="abx-form__foot">
+				<p>We use these details only to reply to your enquiry.</p>
+				<button class="abx-btn abx-btn--primary" type="submit"><span>Send enquiry</span>{{ icon("arrow-right", 18) }}</button>
+			</div>
+		</form>
+	</div>
+</section>
+{% endblock %}

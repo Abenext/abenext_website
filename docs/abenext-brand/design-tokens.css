@@ -1,0 +1,97 @@
+/* Abenext: reference tokens. Integrate into the existing project theme. */
+:root {
+  --brand-pink: #F2115C;
+  --brand-navy: #000B20;
+  --pink-deep: #C20D49;
+  --pink-dark: #A90B40;
+  --pink-soft: #FF759F;
+  --pink-tint: #FDE7EF;
+  --white: #FFFFFF;
+  --frost: #F5F7FA;
+  --cloud: #E2E8F0;
+  --silver: #A8B5C9;
+  --steel: #526178;
+  --slate-navy: #33445F;
+  --navy-surface: #0B1930;
+  --navy-elevated: #14243D;
+  --dark-border: #2B3B54;
+  --background: var(--white);
+  --background-alt: var(--frost);
+  --surface: var(--white);
+  --surface-tinted: var(--pink-tint);
+  --text-primary: var(--brand-navy);
+  --text-secondary: var(--steel);
+  --border: var(--cloud);
+  --border-interactive: var(--steel);
+  --primary: var(--pink-deep);
+  --primary-hover: var(--pink-dark);
+  --primary-foreground: var(--white);
+  --link: var(--pink-deep);
+  --focus-ring: var(--pink-deep);
+  --success: #16794B;
+  --success-bg: #E7F6EE;
+  --warning: #925400;
+  --warning-bg: #FFF3D6;
+  --error: #B42318;
+  --error-bg: #FEECEB;
+  --success-dark: #75D9A5;
+  --warning-dark: #F5C66A;
+  --error-dark: #FF9B94;
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --shadow-sm: 0 2px 8px rgba(0, 11, 32, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 11, 32, 0.06);
+  --shadow-lg: 0 16px 48px rgba(0, 11, 32, 0.08);
+  --container-width: 1280px;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 160ms;
+  --duration-ui: 240ms;
+  --duration-reveal: 650ms;
+  --duration-hero: 900ms;
+  --duration-path: 1400ms;
+  --stagger: 80ms;
+}
+/* For a limited dark section or an EXISTING dark-mode feature only. */
+[data-theme="dark"], .ab-dark-section {
+  --background: var(--brand-navy);
+  --background-alt: var(--navy-surface);
+  --surface: var(--navy-elevated);
+  --text-primary: var(--white);
+  --text-secondary: var(--silver);
+  --border: var(--dark-border);
+  --border-interactive: var(--silver);
+  --link: var(--pink-soft);
+  --focus-ring: var(--pink-soft);
+  /* Deep pink on dark is not a sufficient boundary alone. */
+  --primary: var(--brand-pink);
+  --primary-hover: var(--pink-soft);
+  --primary-foreground: var(--brand-navy);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-ui: 0ms;
+    --duration-reveal: 0ms;
+    --duration-hero: 0ms;
+    --duration-path: 0ms;
+    --stagger: 0ms;
+  }
+}

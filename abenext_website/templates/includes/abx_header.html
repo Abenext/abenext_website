@@ -1,0 +1,82 @@
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- set abx_services = [
+	("erpnext-implementation", "layers", "ERPNext implementation", "Plan, configure and launch ERPNext across your business."),
+	("erpnext-customization", "settings-2", "ERPNext customization", "Forms, reports, workflows and apps shaped to how you work."),
+	("fbr-e-invoicing", "receipt-text", "FBR e-invoicing", "Invoices posted to FBR straight from ERPNext."),
+	("cloud-hosting", "cloud", "Cloud hosting for ERPNext", "Secure, monitored servers with backups."),
+	("support", "headset", "Support and maintenance", "Upgrades, fixes and a team that knows your system."),
+] -%}
+{%- set abx_tools = [
+	("landmark", "Bank Reconciliation", "Match statements to ERPNext entries.", True),
+	("shield-check", "Audit Watchdog", "Daily checks that catch errors early.", True),
+	("wallet", "Collections Agent", "Polite, timely payment reminders.", True),
+	("message-circle", "WhatsApp Assistant", "Answers from your ERP on WhatsApp.", False),
+	("users", "Customer & Supplier Portal", "Self-service for your partners.", False),
+] -%}
+<header class="abx-header">
+	<div class="abx-container abx-header__inner">
+		<a class="abx-logo" href="/" aria-label="Abenext home">
+			<img src="/assets/abenext_website/images/abenext-logo.png" alt="Abenext" width="1024" height="266">
+		</a>
+		<nav class="abx-nav" aria-label="Main">
+			<ul class="abx-nav__list">
+				<li class="abx-nav__item">
+					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-services">Services {{ icon("chevron-down", 16) }}</button>
+					<div class="abx-menu" id="abx-menu-services">
+						<div class="abx-menu__grid">
+							{%- for id, ic, name, desc in abx_services %}
+							<a class="abx-menu__item" href="/#{{ id }}">
+								<span class="abx-chip-icon">{{ icon(ic, 20) }}</span>
+								<span><strong>{{ name }}</strong><small>{{ desc }}</small></span>
+							</a>
+							{%- endfor %}
+							<a class="abx-menu__item" href="/#abenext-ai">
+								<span class="abx-chip-icon">{{ icon("sparkles", 20) }}</span>
+								<span><strong>Abenext AI</strong><small>AI tools that work inside ERPNext.</small></span>
+							</a>
+						</div>
+						<div class="abx-menu__foot"><span>Not sure where to start?</span><a class="abx-link" href="/contact"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a></div>
+					</div>
+				</li>
+				<li class="abx-nav__item">
+					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-ai">Abenext AI {{ icon("chevron-down", 16) }}</button>
+					<div class="abx-menu" id="abx-menu-ai">
+						<div class="abx-menu__grid">
+							{%- for ic, name, desc, live in abx_tools %}
+							<a class="abx-menu__item" href="/#abenext-ai">
+								<span class="abx-chip-icon">{{ icon(ic, 20) }}</span>
+								<span><strong>{{ name }}<span class="abx-tag {{ 'abx-tag--live' if live else 'abx-tag--soon' }}">{{ "Live" if live else "Coming soon" }}</span></strong><small>{{ desc }}</small></span>
+							</a>
+							{%- endfor %}
+						</div>
+						<div class="abx-menu__foot"><span>Free and open source on GitHub</span><a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener"><span>View the code</span>{{ icon("arrow-right", 18) }}</a></div>
+					</div>
+				</li>
+				<li class="abx-nav__item"><a class="abx-nav__link" href="/#industries">Industries</a></li>
+				<li class="abx-nav__item"><a class="abx-nav__link" href="/#why-abenext">About</a></li>
+			</ul>
+		</nav>
+		<a class="abx-btn abx-btn--primary abx-btn--sm abx-header__cta" href="/contact"><span>Book a consultation</span></a>
+		<button class="abx-burger" type="button" aria-expanded="false" aria-controls="abx-mobile" aria-label="Open menu">
+			<span class="abx-ico-open">{{ icon("menu", 22) }}</span><span class="abx-ico-close" hidden>{{ icon("x", 22) }}</span>
+		</button>
+	</div>
+	<div class="abx-mobile" id="abx-mobile">
+		<details>
+			<summary>Services {{ icon("chevron-down", 18) }}</summary>
+			<div>
+				{%- for id, ic, name, desc in abx_services %}<a href="/#{{ id }}">{{ name }}</a>{% endfor %}
+			</div>
+		</details>
+		<details>
+			<summary>Abenext AI {{ icon("chevron-down", 18) }}</summary>
+			<div>
+				{%- for ic, name, desc, live in abx_tools %}<a href="/#abenext-ai">{{ name }}{% if not live %} (coming soon){% endif %}</a>{% endfor %}
+				<a href="https://github.com/Abenext/abenext_ai" rel="noopener">View on GitHub</a>
+			</div>
+		</details>
+		<a href="/#industries">Industries</a>
+		<a href="/#why-abenext">About</a>
+		<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span></a>
+	</div>
+</header>

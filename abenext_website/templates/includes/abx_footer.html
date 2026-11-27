@@ -1,0 +1,43 @@
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+<footer class="abx-footer">
+	<div class="abx-container">
+		<div class="abx-footer__grid">
+			<div class="abx-footer__brand">
+				<img src="/assets/abenext_website/images/abenext-logo.png" alt="Abenext" width="1024" height="266" loading="lazy">
+				<p>ERPNext implementation, customization, hosting and support, with AI built into the system you already use.</p>
+			</div>
+			<div>
+				<h2>Services</h2>
+				<ul>
+					<li><a href="/#erpnext-implementation">ERPNext implementation</a></li>
+					<li><a href="/#erpnext-customization">ERPNext customization</a></li>
+					<li><a href="/#fbr-e-invoicing">FBR e-invoicing</a></li>
+					<li><a href="/#cloud-hosting">Cloud hosting</a></li>
+					<li><a href="/#support">Support and maintenance</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Abenext AI</h2>
+				<ul>
+					<li><a href="/#abenext-ai">Bank Reconciliation</a></li>
+					<li><a href="/#abenext-ai">Audit Watchdog</a></li>
+					<li><a href="/#abenext-ai">Collections Agent</a></li>
+					<li><a href="https://github.com/Abenext/abenext_ai" rel="noopener">GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Company</h2>
+				<ul>
+					<li><a href="/#why-abenext">About Abenext</a></li>
+					<li><a href="/#industries">Industries</a></li>
+					<li><a href="/#approach">How we work</a></li>
+					<li><a href="/contact">Contact</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="abx-footer__base">
+			<span>© {{ abx_year or "2026" }} Abenext. All rights reserved.</span>
+			<span>Built on Frappe and ERPNext.</span>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,11 @@
+from abenext_website.website import base_context
+
+
+def get_context(context):
+	base_context(
+		context,
+		"/",
+		title="Abenext | ERPNext implementation and AI for growing businesses",
+		description="Abenext implements, customizes, hosts and supports ERPNext, integrates FBR e-invoicing, and builds AI tools such as bank reconciliation and audit checks into your ERP.",
+	)
+	return context

@@ -1,0 +1,235 @@
+/* Abenext website. Vanilla JS, progressive enhancement: the page works fully without it. */
+(function () {
+	"use strict";
+	var doc = document, root = doc.documentElement;
+	var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+	var canAnimate = "IntersectionObserver" in window && !reduce.matches;
+
+	function $(s, c) { return (c || doc).querySelector(s); }
+	function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+
+	/* Sticky header shadow */
+	var header = $(".abx-header");
+	function onScroll() { if (header) header.classList.toggle("is-scrolled", window.scrollY > 8); }
+	window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+	/* Reveal on scroll (Connect, Reveal, Resolve) */
+	if (canAnimate) {
+		root.classList.add("abx-motion-ready");
+		var groups = {};
+		$$("[data-reveal]").forEach(function (el) {
+			var g = el.parentElement; var k = groups[g] = (groups[g] || 0);
+			el.style.setProperty("--i", Math.min(k, 6)); groups[g] = k + 1;
+			el.setAttribute("data-reveal", "pending");
+		});
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				if (e.isIntersecting) { e.target.setAttribute("data-reveal", "visible"); io.unobserve(e.target); }
+			});
+		}, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+		$$("[data-reveal]").forEach(function (el) { io.observe(el); });
+	}
+
+	/* Next Path: draw the stroke when it enters view */
+	function drawPaths() {
+		$$(".abx-path path").forEach(function (p) {
+			if (!canAnimate || !p.getTotalLength) return;
+			var len = p.getTotalLength();
+			p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+			var obs = new IntersectionObserver(function (en) {
+				if (!en[0].isIntersecting) return; obs.disconnect();
+				p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+					{ duration: 1400, easing: "cubic-bezier(0.16,1,0.3,1)", fill: "forwards", delay: +(p.dataset.delay || 0) });
+			}, { threshold: 0.05 });
+			obs.observe(p);
+		});
+	}
+	drawPaths();
+
+	/* Hero choreography: workspace connects, AI panel reveals, result resolves */
+	var stage = $(".abx-stage");
+	if (stage && canAnimate && stage.animate) {
+		var E = "cubic-bezier(0.16,1,0.3,1)";
+		var win = $(".abx-win--main", stage), ai = $(".abx-win--ai", stage), chip = $(".abx-win--chip", stage);
+		if (win) win.animate([{ opacity: 0, transform: "translateY(24px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: E, fill: "backwards" });
+		$$(".abx-chart i", stage).forEach(function (b, i) {
+			b.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 650, delay: 450 + i * 60, easing: E, fill: "backwards" });
+		});
+		if (ai) ai.animate([{ opacity: 0, transform: "translateX(32px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay: 900, easing: E, fill: "backwards" });
+		$$(".abx-win--ai .abx-row", stage).forEach(function (r, i) {
+			r.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 1200 + i * 140, easing: E, fill: "backwards" });
+		});
+		if (chip) chip.animate([{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: 1800, easing: E, fill: "backwards" });
+
+		/* Pointer depth on decorative layers only, fine pointers only */
+		if (window.matchMedia("(pointer: fine)").matches) {
+			var layers = $$("[data-depth]", stage), raf = 0, tx = 0, ty = 0;
+			stage.addEventListener("pointermove", function (ev) {
+				var r = stage.getBoundingClientRect();
+				tx = (ev.clientX - r.left) / r.width - 0.5; ty = (ev.clientY - r.top) / r.height - 0.5;
+				if (!raf) raf = requestAnimationFrame(apply);
+			});
+			stage.addEventListener("pointerleave", function () { tx = ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+			function apply() {
+				raf = 0;
+				layers.forEach(function (l) { var d = +l.dataset.depth || 6; l.style.transform = "translate3d(" + (tx * d) + "px," + (ty * d) + "px,0)"; });
+			}
+			layers.forEach(function (l) { l.style.transition = "transform 240ms cubic-bezier(0.4,0,0.2,1)"; });
+		}
+	}
+
+	/* Desktop dropdowns: click or Enter, Escape closes, arrow keys move */
+	var triggers = $$("[data-menu]");
+	function closeAll(except) {
+		triggers.forEach(function (t) {
+			if (t === except) return;
+			t.setAttribute("aria-expanded", "false");
+			var m = doc.getElementById(t.getAttribute("aria-controls")); if (m) m.classList.remove("is-open");
+		});
+	}
+	triggers.forEach(function (t) {
+		var menu = doc.getElementById(t.getAttribute("aria-controls"));
+		if (!menu) return;
+		function open(focusFirst) {
+			closeAll(t); t.setAttribute("aria-expanded", "true"); menu.classList.add("is-open");
+			if (focusFirst) { var f = $("a", menu); if (f) f.focus(); }
+		}
+		function close(ret) { t.setAttribute("aria-expanded", "false"); menu.classList.remove("is-open"); if (ret) t.focus(); }
+		t.addEventListener("click", function () { t.getAttribute("aria-expanded") === "true" ? close() : open(false); });
+		t.addEventListener("keydown", function (e) { if (e.key === "ArrowDown") { e.preventDefault(); open(true); } });
+		menu.addEventListener("keydown", function (e) {
+			var links = $$("a", menu), i = links.indexOf(doc.activeElement);
+			if (e.key === "Escape") { e.preventDefault(); close(true); }
+			else if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+			else if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+		});
+		menu.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+		var item = t.parentElement, hoverT;
+		if (window.matchMedia("(hover: hover)").matches) {
+			item.addEventListener("mouseenter", function () { clearTimeout(hoverT); open(false); });
+			item.addEventListener("mouseleave", function () { hoverT = setTimeout(close, 160); });
+		}
+		item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) close(); });
+	});
+	doc.addEventListener("click", function (e) { if (!e.target.closest(".abx-nav__item")) closeAll(); });
+	doc.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+
+	/* Mobile menu */
+	var burger = $(".abx-burger"), mobile = $("#abx-mobile");
+	if (burger && mobile) {
+		function setMobile(open) {
+			burger.setAttribute("aria-expanded", open ? "true" : "false");
+			burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+			$(".abx-ico-open", burger).hidden = open; $(".abx-ico-close", burger).hidden = !open;
+			mobile.classList.toggle("is-open", open); doc.body.classList.toggle("abx-menu-open", open);
+			if (open) { mobile.removeAttribute("inert"); var f = $("summary, a", mobile); if (f) f.focus(); }
+			else mobile.setAttribute("inert", "");
+		}
+		mobile.setAttribute("inert", "");
+		burger.addEventListener("click", function () { setMobile(burger.getAttribute("aria-expanded") !== "true"); });
+		mobile.addEventListener("click", function (e) { if (e.target.closest("a")) setMobile(false); });
+		doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && mobile.classList.contains("is-open")) { setMobile(false); burger.focus(); } });
+		window.addEventListener("resize", function () { if (window.innerWidth > 1080 && mobile.classList.contains("is-open")) setMobile(false); });
+	}
+
+	/* Abenext AI tabs (WAI-ARIA tabs pattern) */
+	$$("[role=tablist]").forEach(function (list) {
+		var tabs = $$("[role=tab]", list);
+		function select(tab, focus) {
+			tabs.forEach(function (t) {
+				var on = t === tab; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+				var p = doc.getElementById(t.getAttribute("aria-controls")); if (p) p.hidden = !on;
+			});
+			if (focus) tab.focus();
+			var panel = doc.getElementById(tab.getAttribute("aria-controls"));
+			if (panel && canAnimate && panel.animate) panel.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.16,1,0.3,1)" });
+		}
+		tabs.forEach(function (t, i) {
+			t.addEventListener("click", function () { select(t); });
+			t.addEventListener("keydown", function (e) {
+				var n = null, horiz = window.innerWidth <= 960;
+				if (e.key === (horiz ? "ArrowRight" : "ArrowDown")) n = tabs[(i + 1) % tabs.length];
+				if (e.key === (horiz ? "ArrowLeft" : "ArrowUp")) n = tabs[(i - 1 + tabs.length) % tabs.length];
+				if (e.key === "Home") n = tabs[0]; if (e.key === "End") n = tabs[tabs.length - 1];
+				if (n) { e.preventDefault(); select(n, true); }
+			});
+		});
+	});
+
+	/* Approach timeline: progress follows scroll */
+	var tl = $(".abx-timeline");
+	if (tl) {
+		var steps = $$(".abx-step", tl), fill = $(".abx-timeline__fill", tl);
+		if (!canAnimate) { steps.forEach(function (s) { s.classList.add("is-on"); }); }
+		else {
+			var ticking = false, maxP = 0;
+			function update() {
+				ticking = false;
+				var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+				var p = Math.max(0, Math.min(1, (vh * 0.78 - r.top) / (r.height + vh * 0.3)));
+				if (window.innerWidth > 900) p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5)));
+				p = maxP = Math.max(maxP, p);
+				fill.style.setProperty("--progress", p.toFixed(3));
+				steps.forEach(function (s, i) { s.classList.toggle("is-on", p >= (i + 0.2) / steps.length); });
+			}
+			window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+			window.addEventListener("resize", update); update();
+		}
+	}
+
+	/* Contact form: posts to the server, confirms only after the server does */
+	var form = $("#abx-enquiry");
+	if (form) {
+		var status = $("#abx-form-status"), btn = $("button[type=submit]", form);
+		function showStatus(ok, msg) {
+			status.hidden = false;
+			status.className = "abx-status " + (ok ? "abx-status--ok" : "abx-status--err");
+			$(".abx-status__text", status).textContent = msg;
+			$(".abx-ico-ok", status).hidden = !ok; $(".abx-ico-err", status).hidden = ok;
+			status.focus();
+		}
+		function fieldError(name, msg) {
+			var el = form.elements[name], err = doc.getElementById("err-" + name);
+			if (!el) return;
+			el.setAttribute("aria-invalid", msg ? "true" : "false");
+			if (err) err.textContent = msg || "";
+		}
+		function validate() {
+			var ok = true, first = null;
+			[["full_name", "Please enter your name."], ["email", "Please enter your work email."], ["message", "Please tell us a little about what you need."]].forEach(function (f) {
+				var v = (form.elements[f[0]].value || "").trim(), m = v ? "" : f[1];
+				if (f[0] === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) m = "Please enter a valid email address.";
+				fieldError(f[0], m); if (m) { ok = false; first = first || form.elements[f[0]]; }
+			});
+			if (first) first.focus();
+			return ok;
+		}
+		form.addEventListener("submit", function (e) {
+			e.preventDefault();
+			if (!validate()) return;
+			var data = new FormData(form), body = new URLSearchParams();
+			data.forEach(function (v, k) { body.append(k, v); });
+			btn.disabled = true; var label = btn.querySelector("span"), orig = label.textContent; label.textContent = "Sending…";
+			fetch("/api/method/abenext_website.api.submit_enquiry", {
+				method: "POST",
+				headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded", "X-Frappe-CSRF-Token": form.dataset.csrf || "" },
+				body: body.toString(), credentials: "same-origin"
+			}).then(function (r) {
+				return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+			}).then(function (res) {
+				if (res.ok && res.j.message && res.j.message.ok) {
+					form.reset();
+					showStatus(true, "Thank you. Your enquiry has reached our team, and we'll reply to your email soon.");
+				} else if (res.status === 429) {
+					showStatus(false, "Too many enquiries were sent from this connection. Please try again in an hour.");
+				} else {
+					var msg = "We couldn't send your enquiry. Please check the details and try again.";
+					try { if (res.j._server_messages) msg = JSON.parse(JSON.parse(res.j._server_messages)[0]).message.replace(/<[^>]+>/g, ""); } catch (x) {}
+					showStatus(false, msg);
+				}
+			}).catch(function () {
+				showStatus(false, "We couldn't reach the server. Please check your connection and try again.");
+			}).then(function () { btn.disabled = false; label.textContent = orig; });
+		});
+	}
+})();

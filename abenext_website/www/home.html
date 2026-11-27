@@ -1,0 +1,302 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% block abx_content %}
+<!-- Hero -->
+<section class="abx-hero" aria-labelledby="hero-title">
+	<svg class="abx-path abx-hero__path" viewBox="0 0 600 700" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+		<path d="M20 640 C 180 640, 230 520, 300 420 S 420 180, 590 110" stroke="#F2115C" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+		<path d="M120 690 C 260 660, 330 560, 380 470 S 480 260, 600 230" stroke="#C20D49" stroke-width="1.5" stroke-linecap="round" opacity=".18" data-delay="250"/>
+	</svg>
+	<div class="abx-container">
+		<div class="abx-hero__grid">
+			<div>
+				<p class="abx-eyebrow" data-reveal>ERPNext partner</p>
+				<h1 id="hero-title" data-reveal>Your business, connected. <span class="abx-accent">Intelligence</span> built in.</h1>
+				<p class="abx-lead" data-reveal>Abenext implements, customizes, hosts and supports ERPNext, and adds AI tools that reconcile banks, catch errors and follow up on payments inside the ERP you already use.</p>
+				<div class="abx-hero__ctas" data-reveal>
+					<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span>{{ icon("arrow-right", 18) }}</a>
+					<a class="abx-btn abx-btn--secondary" href="#abenext-ai"><span>Explore Abenext AI</span></a>
+				</div>
+			</div>
+
+			<div class="abx-stage" role="img" aria-label="Illustration of an ERPNext workspace with an Abenext AI panel matching bank transactions">
+				<div class="abx-win abx-win--main" data-depth="4" aria-hidden="true">
+					<div class="abx-win__bar"><i></i><i></i><i></i><span>erp / accounts</span></div>
+					<div class="abx-side">
+						<span>Home</span><span class="is-on">Accounting</span><span>Selling</span><span>Buying</span><span>Stock</span><span>Manufacturing</span><span>HR</span>
+					</div>
+					<div class="abx-main">
+						<h5>Accounts overview</h5>
+						<div class="abx-kpis">
+							<div class="abx-kpi"><small>Receivables</small><b>PKR 4.2M</b></div>
+							<div class="abx-kpi"><small>Payables</small><b>PKR 2.7M</b></div>
+							<div class="abx-kpi"><small>Cash</small><b>PKR 1.9M</b></div>
+						</div>
+						<div class="abx-chart"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i></div>
+					</div>
+				</div>
+				<div class="abx-win abx-win--ai" data-depth="10" aria-hidden="true">
+					<header><span class="abx-chip-icon">{{ icon("sparkles", 15) }}</span>Abenext AI · Bank Reconciliation</header>
+					<div class="abx-row"><span>Customer payment · INV-0412</span><em class="ok">Matched</em></div>
+					<div class="abx-row"><span>Supplier transfer · PO-0187</span><em class="ok">Matched</em></div>
+					<div class="abx-row"><span>Bank charges</span><em class="ok">Entry created</em></div>
+					<div class="abx-row"><span>Unknown deposit</span><em class="rev">Review</em></div>
+				</div>
+				<div class="abx-win abx-win--chip" data-depth="14" aria-hidden="true">
+					<span class="abx-chip-icon">{{ icon("shield-check", 16) }}</span>
+					<span>Audit check passed<small>Morning report sent</small></span>
+				</div>
+				<span class="abx-sample" aria-hidden="true">Illustrative · sample data</span>
+			</div>
+		</div>
+
+		<ul class="abx-caps" aria-label="What we do">
+			<li data-reveal><a href="#erpnext-implementation">{{ icon("layers", 24) }}<span>ERPNext implementation</span></a></li>
+			<li data-reveal><a href="#erpnext-customization">{{ icon("settings-2", 24) }}<span>Customization</span></a></li>
+			<li data-reveal><a href="#fbr-e-invoicing">{{ icon("receipt-text", 24) }}<span>FBR e-invoicing</span></a></li>
+			<li data-reveal><a href="#cloud-hosting">{{ icon("cloud", 24) }}<span>Cloud hosting</span></a></li>
+			<li data-reveal><a href="#abenext-ai">{{ icon("sparkles", 24) }}<span>Abenext AI</span></a></li>
+		</ul>
+	</div>
+</section>
+
+<!-- Solutions -->
+<section class="abx-section" id="solutions" aria-labelledby="solutions-title">
+	<div class="abx-container">
+		<div class="abx-section-head">
+			<div>
+				<p class="abx-eyebrow" data-reveal>Services</p>
+				<h2 id="solutions-title" data-reveal>One technology partner.<br>Connected solutions.</h2>
+				<p class="abx-lead" data-reveal>From the first workshop to years of support, one team owns your ERPNext system end to end.</p>
+			</div>
+		</div>
+		<div class="abx-solutions">
+			<article class="abx-card abx-card--feature" id="erpnext-implementation" data-reveal>
+				<span class="abx-chip-icon">{{ icon("layers", 20) }}</span>
+				<h3>ERPNext implementation</h3>
+				<p>We map how your business runs, configure ERPNext around it, move your data across and train your team, so you go live with confidence.</p>
+				<ul class="abx-ticks">
+					<li>{{ icon("check", 18) }}<span>Process workshops and a clear implementation plan</span></li>
+					<li>{{ icon("check", 18) }}<span>Chart of accounts, opening balances and master data</span></li>
+					<li>{{ icon("check", 18) }}<span>User roles, approvals and training</span></li>
+					<li>{{ icon("check", 18) }}<span>Go-live support while your team settles in</span></li>
+				</ul>
+				<div class="abx-modules" aria-label="Areas we implement">
+					<span>Accounting</span><span>Selling</span><span>Buying</span><span>Stock</span><span>Manufacturing</span><span>HR and payroll</span><span>Projects</span><span>CRM</span>
+				</div>
+				<a class="abx-link" href="/contact?interest=erpnext-implementation"><span>Plan your implementation</span>{{ icon("arrow-right", 18) }}</a>
+			</article>
+			<article class="abx-card" id="erpnext-customization" data-reveal>
+				<span class="abx-chip-icon">{{ icon("settings-2", 20) }}</span>
+				<h3>ERPNext customization</h3>
+				<p>Custom forms, reports, print formats, workflows and apps built on Frappe, so ERPNext fits the way your team actually works.</p>
+				<a class="abx-link" href="/contact?interest=erpnext-customization"><span>Discuss your requirements</span>{{ icon("arrow-right", 18) }}</a>
+			</article>
+			<article class="abx-card" id="fbr-e-invoicing" data-reveal>
+				<span class="abx-chip-icon">{{ icon("receipt-text", 20) }}</span>
+				<h3>FBR e-invoicing integration</h3>
+				<p>Sales invoices sent to FBR directly from ERPNext, with the FBR invoice number saved back on each invoice.</p>
+				<a class="abx-link" href="/contact?interest=fbr-e-invoicing"><span>Get FBR-ready</span>{{ icon("arrow-right", 18) }}</a>
+			</article>
+			<article class="abx-card" id="cloud-hosting" data-reveal>
+				<span class="abx-chip-icon">{{ icon("cloud", 20) }}</span>
+				<h3>Cloud hosting for ERPNext</h3>
+				<p>Managed servers set up for ERPNext, with SSL, regular backups, monitoring and updates handled for you.</p>
+				<a class="abx-link" href="/contact?interest=cloud-hosting"><span>Talk about hosting</span>{{ icon("arrow-right", 18) }}</a>
+			</article>
+			<article class="abx-card" id="support" data-reveal>
+				<span class="abx-chip-icon">{{ icon("headset", 20) }}</span>
+				<h3>Support and maintenance</h3>
+				<p>Fixes, upgrades and new requests handled by people who know your system, so small issues never become big ones.</p>
+				<a class="abx-link" href="/contact?interest=support"><span>Get support</span>{{ icon("arrow-right", 18) }}</a>
+			</article>
+		</div>
+	</div>
+</section>
+
+<!-- Abenext AI -->
+<section class="abx-section abx-ai" id="abenext-ai" aria-labelledby="ai-title">
+	<div class="abx-container">
+		<div class="abx-section-head">
+			<div>
+				<p class="abx-eyebrow" data-reveal>Abenext AI</p>
+				<h2 id="ai-title" data-reveal>Intelligence built into your ERP.</h2>
+				<p class="abx-lead" data-reveal>AI tools that run inside ERPNext and do the repetitive work: matching, checking and following up. Your team stays in control of every entry.</p>
+			</div>
+		</div>
+
+		<div class="abx-ai__panel" data-reveal>
+			<div class="abx-tabs" role="tablist" aria-label="Abenext AI tools" aria-orientation="vertical">
+				<button class="abx-tab" role="tab" id="tab-bank" aria-selected="true" aria-controls="panel-bank" type="button"><span class="abx-chip-icon">{{ icon("landmark", 18) }}</span>Bank Reconciliation<span class="abx-tag abx-tag--live">Live</span></button>
+				<button class="abx-tab" role="tab" id="tab-watchdog" aria-selected="false" aria-controls="panel-watchdog" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span>Audit Watchdog<span class="abx-tag abx-tag--live">Live</span></button>
+				<button class="abx-tab" role="tab" id="tab-collections" aria-selected="false" aria-controls="panel-collections" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("wallet", 18) }}</span>Collections Agent<span class="abx-tag abx-tag--live">Live</span></button>
+				<button class="abx-tab" role="tab" id="tab-whatsapp" aria-selected="false" aria-controls="panel-whatsapp" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("message-circle", 18) }}</span>WhatsApp Assistant<span class="abx-tag abx-tag--soon">Soon</span></button>
+				<button class="abx-tab" role="tab" id="tab-portal" aria-selected="false" aria-controls="panel-portal" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("users", 18) }}</span>Partner Portal<span class="abx-tag abx-tag--soon">Soon</span></button>
+			</div>
+
+			<div class="abx-tabpanel" role="tabpanel" id="panel-bank" aria-labelledby="tab-bank" tabindex="0">
+				<div>
+					<h3>Bank Reconciliation</h3>
+					<p class="abx-muted">Upload your bank statement. Abenext AI reads it, matches each line to payments and invoices in ERPNext, and suggests entries for the rest.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>Ready-made formats for common banks, and new formats added by mapping</span></li>
+						<li>{{ icon("check", 18) }}<span>Matches by amount, date and reference</span></li>
+						<li>{{ icon("check", 18) }}<span>Nothing posts until your team approves it</span></li>
+					</ul>
+				</div>
+				<div class="abx-demo" aria-hidden="true">
+					<div class="abx-demo__head"><span>Statement · 48 lines</span><span class="abx-mono">sample</span></div>
+					<div class="abx-row"><span>Received from customer</span><em class="ok">Matched</em></div>
+					<div class="abx-row"><span>Paid to supplier</span><em class="ok">Matched</em></div>
+					<div class="abx-row"><span>Monthly bank charges</span><em class="ok">Entry suggested</em></div>
+					<div class="abx-row"><span>Unidentified deposit</span><em class="rev">Needs review</em></div>
+				</div>
+			</div>
+
+			<div class="abx-tabpanel" role="tabpanel" id="panel-watchdog" aria-labelledby="tab-watchdog" tabindex="0" hidden>
+				<div>
+					<h3>Audit Watchdog</h3>
+					<p class="abx-muted">Runs daily checks across your books and stock and flags what needs attention, before it reaches month-end or an auditor.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>13 built-in checks across accounts and stock</span></li>
+						<li>{{ icon("check", 18) }}<span>A dashboard and a morning report by email</span></li>
+						<li>{{ icon("check", 18) }}<span>Explain with AI: a plain-language reason and a suggested fix</span></li>
+					</ul>
+				</div>
+				<div class="abx-demo" aria-hidden="true">
+					<div class="abx-demo__head"><span>Morning report</span><span class="abx-mono">sample</span></div>
+					<div class="abx-row"><span>Possible duplicate invoice</span><em class="rev">Review</em></div>
+					<div class="abx-row"><span>Stock below zero</span><em class="rev">Review</em></div>
+					<div class="abx-row"><span>Unbalanced entries</span><em class="ok">None found</em></div>
+					<div class="abx-row"><span>Unpaid overdue bills</span><em class="ok">None found</em></div>
+				</div>
+			</div>
+
+			<div class="abx-tabpanel" role="tabpanel" id="panel-collections" aria-labelledby="tab-collections" tabindex="0" hidden>
+				<div>
+					<h3>Collections Agent</h3>
+					<p class="abx-muted">Sends polite, well-timed payment reminders for overdue invoices, written to suit each customer, so cash comes in without awkward calls.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>Email reminders on a schedule you set</span></li>
+						<li>{{ icon("check", 18) }}<span>AI-written wording that stays courteous</span></li>
+						<li>{{ icon("check", 18) }}<span>Test mode to review every message before customers see it</span></li>
+					</ul>
+				</div>
+				<div class="abx-demo" aria-hidden="true">
+					<div class="abx-demo__head"><span>Today's reminders</span><span class="abx-mono">sample</span></div>
+					<div class="abx-row"><span>Invoice 7 days overdue</span><em class="ok">Sent</em></div>
+					<div class="abx-row"><span>Invoice 15 days overdue</span><em class="ok">Sent</em></div>
+					<div class="abx-row"><span>Invoice 30 days overdue</span><em class="rev">Awaiting approval</em></div>
+				</div>
+			</div>
+
+			<div class="abx-tabpanel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" tabindex="0" hidden>
+				<div>
+					<h3>WhatsApp Assistant <span class="abx-tag abx-tag--soon">Coming soon</span></h3>
+					<p class="abx-muted">Ask your ERP a question on WhatsApp and get an answer back: balances, stock levels and pending orders, for the people you allow.</p>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Ask about early access</span>{{ icon("arrow-right", 18) }}</a>
+				</div>
+				<div class="abx-demo" aria-hidden="true">
+					<div class="abx-demo__head"><span>In development</span>{{ icon("message-circle", 18) }}</div>
+					<div class="abx-row"><span>Questions answered from live ERP data</span><em class="rev">Soon</em></div>
+				</div>
+			</div>
+
+			<div class="abx-tabpanel" role="tabpanel" id="panel-portal" aria-labelledby="tab-portal" tabindex="0" hidden>
+				<div>
+					<h3>Customer &amp; Supplier Portal <span class="abx-tag abx-tag--soon">Coming soon</span></h3>
+					<p class="abx-muted">A self-service portal where customers and suppliers see their statements, invoices and orders, so your team answers fewer routine questions.</p>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Ask about early access</span>{{ icon("arrow-right", 18) }}</a>
+				</div>
+				<div class="abx-demo" aria-hidden="true">
+					<div class="abx-demo__head"><span>In development</span>{{ icon("users", 18) }}</div>
+					<div class="abx-row"><span>Statements and invoices on demand</span><em class="rev">Soon</em></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="abx-ai__foot" data-reveal>
+			<span>The tools are free and open source, with optional paid AI plans.</span>
+			<code>bench get-app https://github.com/Abenext/abenext_ai --branch version-15</code>
+			<a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener">{{ icon("git-branch", 18) }}<span>View on GitHub</span></a>
+		</div>
+	</div>
+</section>
+
+<!-- Industries -->
+<section class="abx-section abx-section--alt" id="industries" aria-labelledby="ind-title">
+	<div class="abx-container">
+		<div class="abx-section-head">
+			<div>
+				<p class="abx-eyebrow" data-reveal>Industries</p>
+				<h2 id="ind-title" data-reveal>Built around how your industry works.</h2>
+				<p class="abx-lead" data-reveal>ERPNext set up for the processes, costing and reporting each sector depends on.</p>
+			</div>
+		</div>
+		<div class="abx-industries">
+			<div class="abx-industry" data-reveal><span class="abx-chip-icon">{{ icon("factory", 20) }}</span><h3>Manufacturing and textiles</h3><p>Production planning, BOMs, job costing and stock across every stage.</p></div>
+			<div class="abx-industry" data-reveal><span class="abx-chip-icon">{{ icon("utensils", 20) }}</span><h3>Food and FMCG</h3><p>Batches, expiry dates, distribution and daily sales registers.</p></div>
+			<div class="abx-industry" data-reveal><span class="abx-chip-icon">{{ icon("wheat", 20) }}</span><h3>Poultry and agriculture</h3><p>Flocks, daily production, feed consumption and farm-level costing.</p></div>
+			<div class="abx-industry" data-reveal><span class="abx-chip-icon">{{ icon("pill", 20) }}</span><h3>Pharmaceuticals</h3><p>Batch tracking, field force orders and controlled distribution.</p></div>
+			<div class="abx-industry" data-reveal><span class="abx-chip-icon">{{ icon("hospital", 20) }}</span><h3>Healthcare and hospitals</h3><p>Patients, appointments, procedures, billing and financial reporting.</p></div>
+			<div class="abx-industry" data-reveal><span class="abx-chip-icon">{{ icon("building-2", 20) }}</span><h3>Real estate and property</h3><p>Bookings, instalments, transfers and maintenance billing.</p></div>
+		</div>
+	</div>
+</section>
+
+<!-- Approach -->
+<section class="abx-section" id="approach" aria-labelledby="approach-title">
+	<div class="abx-container">
+		<div class="abx-section-head">
+			<div>
+				<p class="abx-eyebrow" data-reveal>How we work</p>
+				<h2 id="approach-title" data-reveal>A clear path from first call to go-live.</h2>
+			</div>
+		</div>
+		<ol class="abx-timeline" role="list">
+			<li class="abx-timeline__track" aria-hidden="true"><span class="abx-timeline__fill"></span></li>
+			<li class="abx-step" data-reveal><b>01</b><h3>Discover</h3><p>We learn how your business runs today and what has to change.</p></li>
+			<li class="abx-step" data-reveal><b>02</b><h3>Design</h3><p>A plan for modules, data, roles and any custom work, agreed up front.</p></li>
+			<li class="abx-step" data-reveal><b>03</b><h3>Build</h3><p>Configuration, customization and data migration, tested with your team.</p></li>
+			<li class="abx-step" data-reveal><b>04</b><h3>Launch</h3><p>Training, go-live and close support through the first closing cycle.</p></li>
+			<li class="abx-step" data-reveal><b>05</b><h3>Evolve</h3><p>Ongoing support, upgrades and AI tools as your business grows.</p></li>
+		</ol>
+	</div>
+</section>
+
+<!-- Why Abenext -->
+<section class="abx-section abx-section--alt" id="why-abenext" aria-labelledby="why-title">
+	<div class="abx-container abx-why">
+		<div>
+			<p class="abx-eyebrow" data-reveal>Why Abenext</p>
+			<h2 id="why-title" data-reveal>ERPNext is our focus. Not a side line.</h2>
+			<p class="abx-lead" data-reveal style="margin-top:16px">We work on ERPNext and Frappe every day, from implementations to custom apps and our own AI tools. That depth shows in every project.</p>
+		</div>
+		<div class="abx-why__list">
+			<div class="abx-why__item" data-reveal><span class="abx-chip-icon">{{ icon("compass", 20) }}</span><div><h3>One team, end to end</h3><p>The people who plan your system also build, host and support it.</p></div></div>
+			<div class="abx-why__item" data-reveal><span class="abx-chip-icon">{{ icon("pencil-ruler", 20) }}</span><div><h3>Fitted to your processes</h3><p>We customize ERPNext where it matters and keep it standard where it doesn't, so upgrades stay simple.</p></div></div>
+			<div class="abx-why__item" data-reveal><span class="abx-chip-icon">{{ icon("sparkles", 20) }}</span><div><h3>AI that does real work</h3><p>Our own tools reconcile, check and follow up inside ERPNext, with your team approving every step.</p></div></div>
+			<div class="abx-why__item" data-reveal><span class="abx-chip-icon">{{ icon("lock", 20) }}</span><div><h3>Your data stays yours</h3><p>Open-source software on servers you control, with regular backups.</p></div></div>
+		</div>
+	</div>
+</section>
+
+<!-- CTA -->
+<section class="abx-section" aria-labelledby="cta-title" style="padding-bottom:0">
+	<div class="abx-container">
+		<div class="abx-cta" data-reveal>
+			<svg class="abx-path abx-cta__path" viewBox="0 0 500 400" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+				<path d="M10 380 C 140 380, 190 290, 250 210 S 360 40, 495 30" stroke="#F2115C" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+			</svg>
+			<div>
+				<h2 id="cta-title">Let's build what's next.</h2>
+				<p class="abx-lead">Tell us where your business is today. We'll show you what ERPNext and Abenext AI can do for it.</p>
+			</div>
+			<div class="abx-hero__ctas">
+				<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span>{{ icon("arrow-right", 18) }}</a>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
