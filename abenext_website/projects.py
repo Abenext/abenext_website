@@ -1,6 +1,8 @@
 """Project case studies shown on the website.
 
-Clients are described generically, except The Threads Co, which has agreed to be named.
+Clients are described generically, except The Threads Co (agreed to be named) and Design 360 Tshirts (our own business).
+Never name suppliers.
+Screenshots for a gallery: public/images/projects/<slug>/*.webp|png|jpg, shown in file-name order.
 Step kinds: "std" standard ERPNext, "custom" built by Abenext, "auto" automation, "report" report or print.
 Only list what was actually delivered.
 Photos: public/images/projects/<slug>.webp is used if present, otherwise "image" (shared industry photo), otherwise the gradient.
@@ -32,6 +34,34 @@ PROJECTS = [
 			"Separate operator screens and roles for the shop floor",
 		],
 		"result": "Dyeing production running in ERPNext, live since November 2026.",
+	},
+	{
+		"slug": "design-360",
+		"image": "",
+		"fallback": "linear-gradient(135deg,#151515,#FF641E)",
+		"tab": "Design 360 Tshirts",
+		"icon": "printer",
+		"featured": True,
+		"industry": "Custom printing, Dubai",
+		"title": "Website and order management for Design 360 Tshirts",
+		"challenge": "A Dubai T-shirt printing business was getting enquiries on WhatsApp, Facebook and Instagram, but slow replies and manual follow-ups meant most of them never became orders.",
+		"steps": [
+			{"icon": "pencil-ruler", "kind": "custom", "title": "Design online", "text": "Customers pick a garment, upload artwork and see live prices for their quantity."},
+			{"icon": "message-circle", "kind": "custom", "title": "One inbox", "text": "WhatsApp, Facebook and Instagram messages arrive as leads in one inbox, with auto replies."},
+			{"icon": "clipboard-check", "kind": "custom", "title": "Proof and approval", "text": "Mockups shared on WhatsApp, revisions tracked until the customer approves."},
+			{"icon": "banknote", "kind": "std", "title": "50% advance", "text": "Advance recorded before printing starts."},
+			{"icon": "printer", "kind": "custom", "title": "Production", "text": "Order sent to the production partner, with status updated in the order system."},
+			{"icon": "truck", "kind": "custom", "title": "Delivery and tracking", "text": "Courier tracking number saved and shared; customers can check on Track Order."},
+			{"icon": "chart", "kind": "report", "title": "Balance and profit", "text": "Balance on delivery and profit per order in ERPNext accounts."},
+		],
+		"delivered": [
+			"New website, design360tshirts.ae, with 22 service pages",
+			"Online designer with live quantity pricing",
+			"WhatsApp connected to the system and still usable on phones",
+			"Order management system as a custom Frappe app",
+		],
+		"result": "Website and order system live, from first message to delivery.",
+		"link": "https://design360tshirts.ae/",
 	},
 	{
 		"slug": "aluminium",

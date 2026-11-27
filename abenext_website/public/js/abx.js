@@ -369,4 +369,20 @@
 		}, { threshold: 0.2 });
 		po.observe(projSec);
 	}
+
+	/* Screenshot lightbox (falls back to opening the image if <dialog> is unsupported) */
+	var lb = $("#abx-lightbox");
+	if (lb && typeof lb.showModal === "function") {
+		var lbImg = $("img", lb), lastShot = null;
+		doc.addEventListener("click", function (e) {
+			var a = e.target.closest && e.target.closest("[data-lightbox]");
+			if (!a) return;
+			e.preventDefault(); lastShot = a;
+			lbImg.src = a.getAttribute("href"); lbImg.alt = $("img", a).alt;
+			lb.showModal();
+		});
+		$(".abx-lightbox__close", lb).addEventListener("click", function () { lb.close(); });
+		lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+		lb.addEventListener("close", function () { if (lastShot) lastShot.focus(); });
+	}
 })();

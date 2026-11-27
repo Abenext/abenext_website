@@ -11,5 +11,9 @@ def get_context(context):
 	)
 	context.abx_imgs = existing_images()
 	context.abx_projects = PROJECTS
+	context.abx_gallery = {
+		p["slug"]: sorted(i for i in context.abx_imgs if i.startswith("projects/%s/" % p["slug"]))
+		for p in PROJECTS
+	}
 	context.abx_kinds = KINDS
 	return context
