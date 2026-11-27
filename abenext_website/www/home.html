@@ -111,16 +111,19 @@
 			</ul>
 		</div>
 	</div>
+	<svg class="abx-divider" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+		<defs>
+			<linearGradient id="abx-div-grad" x1="0" x2="1" y1="0" y2="0">
+				<stop offset="0" stop-color="#F2115C" stop-opacity="0"/>
+				<stop offset=".25" stop-color="#F2115C" stop-opacity=".55"/>
+				<stop offset=".6" stop-color="#C20D49" stop-opacity=".9"/>
+				<stop offset="1" stop-color="#FF759F" stop-opacity="0"/>
+			</linearGradient>
+		</defs>
+		<path class="abx-divider__fill" d="M0 70 C 300 110, 560 20, 860 40 S 1260 95, 1440 55 V110 H0 Z"/>
+		<g class="abx-path"><path id="abx-div-line" d="M0 70 C 300 110, 560 20, 860 40 S 1260 95, 1440 55" stroke="url(#abx-div-grad)" stroke-width="2" stroke-linecap="round"/></g>
+	</svg>
 </section>
-
-<!-- Module strip -->
-{%- set abx_strip = ["Accounting", "Selling", "Buying", "Stock", "Manufacturing", "HR and payroll", "Projects", "CRM", "FBR e-invoicing", "Bank reconciliation", "Audit checks", "Payment reminders", "Cloud hosting", "Custom reports"] %}
-<div class="abx-marquee" role="region" aria-label="Areas we cover">
-	<div class="abx-marquee__track">
-		<ul>{% for m in abx_strip %}<li>{{ m }}</li>{% endfor %}</ul>
-		<ul aria-hidden="true">{% for m in abx_strip %}<li>{{ m }}</li>{% endfor %}</ul>
-	</div>
-</div>
 
 <!-- Solutions -->
 <section class="abx-section" id="solutions" aria-labelledby="solutions-title">

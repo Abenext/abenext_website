@@ -526,3 +526,15 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
 	.abx-caps-wrap, .abx-cap__icon::after, .abx-caps li { animation: none !important; }
 }
+
+/* Hero bottom: curved Next Path divider instead of a strip */
+.abx-hero { padding-bottom: clamp(96px, 9vw, 140px); }
+.abx-divider { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(60px, 7vw, 110px); z-index: 1; pointer-events: none; }
+.abx-divider__fill { fill: var(--frost); }
+.abx-divider .abx-path { position: static; }
+.abx-hero { background: radial-gradient(900px 520px at 85% 10%, rgba(242, 17, 92, .13), transparent 60%), radial-gradient(700px 480px at 0% 100%, rgba(242, 17, 92, .06), transparent 60%), linear-gradient(180deg, #fff 0%, #FBF1F5 70%, #F9EAF0 100%); }
+
+/* Service panel: arrow floats in the corner, no reserved space */
+.abx-caps a { padding: 26px 14px 26px; }
+.abx-cap__go { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; }
+.abx-caps .abx-cap__go .abx-icon { width: 14px; height: 14px; }
