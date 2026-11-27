@@ -1,4 +1,4 @@
-from abenext_website.website import base_context
+from abenext_website.website import base_context, existing_images
 
 
 def get_context(context):
@@ -8,4 +8,5 @@ def get_context(context):
 		title="Abenext | ERPNext implementation and AI for growing businesses",
 		description="Abenext implements, customizes, hosts and supports ERPNext, integrates FBR e-invoicing, and builds AI tools such as bank reconciliation and audit checks into your ERP.",
 	)
+	context.abx_imgs = existing_images()
 	return context

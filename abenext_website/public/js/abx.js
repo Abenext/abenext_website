@@ -56,9 +56,6 @@
 			b.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 650, delay: 450 + i * 60, easing: E, fill: "backwards" });
 		});
 		if (ai) ai.animate([{ opacity: 0, transform: "translateX(32px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay: 900, easing: E, fill: "backwards" });
-		$$(".abx-win--ai .abx-row", stage).forEach(function (r, i) {
-			r.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 1200 + i * 140, easing: E, fill: "backwards" });
-		});
 		if (chip) chip.animate([{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: 1800, easing: E, fill: "backwards" });
 
 		/* Pointer depth on decorative layers only, fine pointers only */
@@ -231,5 +228,126 @@
 				showStatus(false, "We couldn't reach the server. Please check your connection and try again.");
 			}).then(function () { btn.disabled = false; label.textContent = orig; });
 		});
+	}
+
+	/* ---------- Colour and motion layer ---------- */
+
+	/* Status rows resolve one by one: "Checking" -> final state. Final state is in the HTML. */
+	function runRows(box, startDelay) {
+		var timers = [];
+		$$(".abx-row em", box).forEach(function (em, i) {
+			if (!em.dataset.cls) { em.dataset.cls = em.className; em.dataset.txt = em.textContent; }
+			em.className = "wait"; em.textContent = "Checking";
+			em.parentElement.classList.remove("is-done");
+			timers.push(setTimeout(function () {
+				em.className = em.dataset.cls; em.textContent = em.dataset.txt;
+				em.parentElement.classList.add("is-done");
+			}, (startDelay || 500) + i * 520));
+		});
+		return timers;
+	}
+	function clearTimers(t) { (t || []).forEach(clearTimeout); }
+
+	var paused = false;
+	var pauseBtn = $("[data-pause]");
+
+	/* Rotating headline word */
+	var rot = $(".abx-rotator");
+	var rotTimer = null;
+	if (rot && canAnimate) {
+		var words = $$("span", rot), wi = 0;
+		rotTimer = setInterval(function () {
+			if (paused || document.hidden) return;
+			var cur = words[wi]; wi = (wi + 1) % words.length; var nx = words[wi];
+			cur.classList.remove("is-on"); cur.classList.add("is-out");
+			nx.classList.remove("is-out"); nx.classList.add("is-on");
+			setTimeout(function () { cur.classList.remove("is-out"); }, 650);
+		}, 2600);
+	}
+
+	/* KPI count-up, once */
+	if (canAnimate) {
+		$$("[data-count]").forEach(function (el) {
+			var to = parseFloat(el.dataset.count), t0 = null, dur = 1400;
+			function step(ts) {
+				t0 = t0 || ts; var k = Math.min(1, (ts - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+				el.textContent = "PKR " + (to * k).toFixed(1) + "M";
+				if (k < 1) requestAnimationFrame(step);
+			}
+			setTimeout(function () { requestAnimationFrame(step); }, 500);
+		});
+	}
+
+	/* Hero AI panel: cycles Bank Reconciliation -> Audit Watchdog -> Collections Agent */
+	var heroStage = $("[data-hero-stage]");
+	var sceneTimer = null, rowTimers = [], si = 0;
+	var scenes = heroStage ? $$("[data-scene]", heroStage) : [];
+	var dots = heroStage ? $$(".abx-dots i", heroStage) : [];
+	function showScene(n) {
+		clearTimers(rowTimers);
+		scenes.forEach(function (sc, k) { sc.hidden = k !== n; sc.classList.remove("is-leaving"); });
+		dots.forEach(function (d, k) {
+			d.classList.remove("is-on"); void d.offsetWidth; if (k === n) d.classList.add("is-on");
+		});
+		rowTimers = runRows(scenes[n], 350);
+	}
+	function nextScene() {
+		if (paused || document.hidden) return;
+		var cur = scenes[si]; cur.classList.add("is-leaving");
+		setTimeout(function () { si = (si + 1) % scenes.length; showScene(si); }, 360);
+	}
+	if (scenes.length && canAnimate) {
+		setTimeout(function () { showScene(0); sceneTimer = setInterval(nextScene, 5500); }, 1100);
+		if (pauseBtn) pauseBtn.hidden = false;
+	}
+
+	/* Pause or play all looping motion (WCAG 2.2.2) */
+	if (pauseBtn) {
+		pauseBtn.addEventListener("click", function () {
+			paused = !paused;
+			root.classList.toggle("abx-paused", paused);
+			pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+			$("span", pauseBtn).textContent = paused ? "Play animation" : "Pause animation";
+			pauseBtn.querySelector("svg").innerHTML = paused
+				? '<path d="M7 5v14l12-7z"/>'
+				: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+			var svg = $(".abx-hero__path"); if (svg && svg.pauseAnimations) { paused ? svg.pauseAnimations() : svg.unpauseAnimations(); }
+		});
+	}
+
+	/* Pointer spotlight on cards */
+	if (window.matchMedia("(pointer: fine)").matches) {
+		doc.addEventListener("pointermove", function (e) {
+			var el = e.target.closest && e.target.closest("[data-spot]");
+			if (!el) return;
+			var r = el.getBoundingClientRect();
+			el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+			el.style.setProperty("--my", (e.clientY - r.top) + "px");
+		}, { passive: true });
+	}
+
+	/* Abenext AI demos: rows resolve when a tab opens; Replay runs it again */
+	if (canAnimate) {
+		var demoTimers = [];
+		function playPanel(panel) {
+			var demo = panel && $(".abx-demo", panel);
+			if (!demo || !$(".abx-row em", demo)) return;
+			clearTimers(demoTimers); demoTimers = runRows(demo, 300);
+		}
+		$$("[data-replay]").forEach(function (b) {
+			b.hidden = false;
+			b.addEventListener("click", function () { playPanel(b.closest("[role=tabpanel]")); });
+		});
+		$$("[role=tab]").forEach(function (t) {
+			t.addEventListener("click", function () { playPanel(doc.getElementById(t.getAttribute("aria-controls"))); });
+		});
+		var aiSec = $("#abenext-ai");
+		if (aiSec) {
+			var aio = new IntersectionObserver(function (en) {
+				if (!en[0].isIntersecting) return; aio.disconnect();
+				playPanel($("[role=tabpanel]:not([hidden])", aiSec));
+			}, { threshold: 0.35 });
+			aio.observe(aiSec);
+		}
 	}
 })();
