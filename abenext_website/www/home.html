@@ -415,7 +415,7 @@
 				{%- for p in abx_projects %}
 				{%- set photo = ("projects/" ~ p.slug ~ ".webp") if ("projects/" ~ p.slug ~ ".webp") in abx_imgs else (p.image if p.image and p.image in abx_imgs else "") %}
 				<article class="abx-pdetail" role="tabpanel" id="ppanel-{{ p.slug }}" aria-labelledby="ptab-{{ p.slug }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
-					<header class="abx-pbanner" style="--fallback:{{ p.fallback }}">
+					<header class="abx-pbanner{% if p.banner_left %} abx-pbanner--split{% endif %}" style="--fallback:{{ p.fallback }};--focus:{{ p.focus or 'center 35%' }}">
 						{% if photo %}<img src="/assets/abenext_website/images/{{ photo }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 220) }}</span>{% endif %}
 						<div class="abx-pbanner__text">
 							<span class="abx-pbanner__chip">{{ icon(p.icon, 15) }}{{ p.industry }}</span>

@@ -5,6 +5,7 @@ Never name suppliers.
 Screenshots for a gallery: public/images/projects/<slug>/*.webp|png|jpg, shown in file-name order.
 Step kinds: "std" standard ERPNext, "custom" built by Abenext, "auto" automation, "report" report or print.
 Only list what was actually delivered.
+Banner: "focus" sets the CSS object-position (default "center 35%"); "banner_left" keeps the photo on the right and the title on a solid left panel.
 Photos: public/images/projects/<slug>.webp is used if present, otherwise "image" (shared industry photo), otherwise the gradient.
 """
 
@@ -39,6 +40,8 @@ PROJECTS = [
 		"slug": "design-360",
 		"image": "",
 		"fallback": "linear-gradient(135deg,#151515,#FF641E)",
+		"focus": "right top",
+		"banner_left": True,
 		"tab": "Design 360 Tshirts",
 		"icon": "printer",
 		"featured": True,

@@ -592,7 +592,7 @@ p { margin: 0; }
 .abx-motion-ready .abx-pdetail.is-in { animation: abx-panel-in 500ms var(--ease-entrance) both; }
 @keyframes abx-panel-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .abx-pbanner { position: relative; aspect-ratio: 16 / 5.6; background: var(--fallback); overflow: hidden; display: flex; align-items: flex-end; }
-.abx-pbanner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.abx-pbanner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center 35%); }
 .abx-motion-ready .abx-pdetail.is-in .abx-pbanner img { animation: abx-kenburns 9s ease-out both; }
 @keyframes abx-kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
 .abx-pbanner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 11, 32, .82) 0%, rgba(0, 11, 32, .45) 55%, rgba(0, 11, 32, .1) 100%); }
@@ -708,3 +708,19 @@ p { margin: 0; }
 .abx-lightbox__close { position: absolute; top: -18px; right: -18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--brand-navy); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-md); }
 .abx-lightbox[open] { animation: abx-pop 300ms var(--ease-entrance); }
 @media (max-width: 760px) { .abx-gallery__grid { grid-template-columns: 1fr 1fr; } .abx-lightbox__close { top: 8px; right: 8px; } }
+
+/* Split banner: title on a solid panel on the left, photo uncovered on the right */
+.abx-pbanner--split { aspect-ratio: 16 / 6.4; background: #151515; }
+.abx-pbanner--split img { left: 42%; width: 58%; }
+.abx-pbanner--split::after { background: linear-gradient(90deg, #151515 0%, #151515 42%, rgba(21, 21, 21, .55) 50%, rgba(21, 21, 21, 0) 62%); }
+.abx-pbanner--split .abx-pbanner__text { max-width: 46%; align-self: center; }
+@media (max-width: 760px) {
+	.abx-pbanner--split { aspect-ratio: auto; flex-direction: column; align-items: stretch; }
+	.abx-pbanner--split img { position: relative; left: 0; width: 100%; height: auto; aspect-ratio: 16 / 10; order: -1; }
+	.abx-pbanner--split::after { display: none; }
+	.abx-pbanner--split .abx-pbanner__text { max-width: none; }
+}
+
+/* Gallery: show each picture complete, no cropping */
+.abx-shot { aspect-ratio: 1 / 1; background: #EEF0F3; }
+.abx-shot img { object-fit: contain; object-position: center; }
