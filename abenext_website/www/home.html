@@ -289,63 +289,101 @@
 </section>
 
 <!-- Industries -->
-<section class="abx-section" id="industries" aria-labelledby="ind-title">
+<section class="abx-section abx-ind-section" id="industries" aria-labelledby="ind-title">
+	<svg class="abx-path abx-ind-section__path" viewBox="0 0 400 300" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMin meet">
+		<path d="M10 290 C 120 280, 200 200, 260 130 S 340 30, 395 8" stroke="#F2115C" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+	</svg>
 	<div class="abx-container">
-		<div class="abx-section-head">
-			<div>
-				<p class="abx-eyebrow" data-reveal>Industries</p>
-				<h2 id="ind-title" data-reveal>Built around how your industry works.</h2>
-				<p class="abx-lead" data-reveal>ERPNext set up for the processes, costing and reporting each sector depends on.</p>
-			</div>
+		<div class="abx-center-head">
+			<span class="abx-center-head__line" aria-hidden="true" data-reveal></span>
+			<p class="abx-eyebrow abx-eyebrow--plain" data-reveal>Industries</p>
+			<h2 id="ind-title" data-reveal>Built around how your industry works.</h2>
+			<p class="abx-lead" data-reveal>ERPNext set up for the processes, costing and reporting each sector depends on.</p>
 		</div>
 		<div class="abx-ind-grid">
-			<article class="abx-ind-card" data-reveal style="--fallback:linear-gradient(135deg,#14243D,#33445F)">
-				{% if "industries/manufacturing.webp" in abx_imgs %}<span class="abx-ind-card__img" style="--img:url('/assets/abenext_website/images/industries/manufacturing.webp')" aria-hidden="true"></span>{% endif %}
-				<span class="abx-ind-card__ghost" aria-hidden="true">{{ icon("factory", 200) }}</span>
-				<span class="abx-chip-icon">{{ icon("factory", 20) }}</span>
-				<h3>Manufacturing and textiles</h3>
-				<p>Production planning, BOMs, job costing and stock across every stage.</p>
-				<span class="abx-ind-card__bar" aria-hidden="true"></span>
+			<article class="abx-ind" data-reveal data-spot>
+				<div class="abx-ind__photo" style="--fallback:linear-gradient(135deg,#14243D,#33445F)">
+					{% if "industries/manufacturing.webp" in abx_imgs %}<img src="/assets/abenext_website/images/industries/manufacturing.webp" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon("factory", 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon("factory", 26) }}</span>
+					<h3>Manufacturing and textiles</h3>
+					<p>Production planning, BOMs, job costing and stock across every stage.</p>
+					<div class="abx-ind__foot">
+						<span class="abx-ind__bar" aria-hidden="true"></span>
+						<a class="abx-ind__go" href="/contact?interest=erpnext-implementation" aria-label="Talk to us about manufacturing and textiles">{{ icon("arrow-right", 20) }}</a>
+					</div>
+				</div>
 			</article>
-			<article class="abx-ind-card" data-reveal style="--fallback:linear-gradient(135deg,#A90B40,#F2115C)">
-				{% if "industries/food.webp" in abx_imgs %}<span class="abx-ind-card__img" style="--img:url('/assets/abenext_website/images/industries/food.webp')" aria-hidden="true"></span>{% endif %}
-				<span class="abx-ind-card__ghost" aria-hidden="true">{{ icon("utensils", 200) }}</span>
-				<span class="abx-chip-icon">{{ icon("utensils", 20) }}</span>
-				<h3>Food and FMCG</h3>
-				<p>Batches, expiry dates, distribution and daily sales registers.</p>
-				<span class="abx-ind-card__bar" aria-hidden="true"></span>
+			<article class="abx-ind" data-reveal data-spot>
+				<div class="abx-ind__photo" style="--fallback:linear-gradient(135deg,#A90B40,#F2115C)">
+					{% if "industries/food.webp" in abx_imgs %}<img src="/assets/abenext_website/images/industries/food.webp" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon("utensils", 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon("utensils", 26) }}</span>
+					<h3>Food and FMCG</h3>
+					<p>Batches, expiry dates, distribution and daily sales registers.</p>
+					<div class="abx-ind__foot">
+						<span class="abx-ind__bar" aria-hidden="true"></span>
+						<a class="abx-ind__go" href="/contact?interest=erpnext-implementation" aria-label="Talk to us about food and fmcg">{{ icon("arrow-right", 20) }}</a>
+					</div>
+				</div>
 			</article>
-			<article class="abx-ind-card" data-reveal style="--fallback:linear-gradient(135deg,#0B1930,#526178)">
-				{% if "industries/poultry.webp" in abx_imgs %}<span class="abx-ind-card__img" style="--img:url('/assets/abenext_website/images/industries/poultry.webp')" aria-hidden="true"></span>{% endif %}
-				<span class="abx-ind-card__ghost" aria-hidden="true">{{ icon("wheat", 200) }}</span>
-				<span class="abx-chip-icon">{{ icon("wheat", 20) }}</span>
-				<h3>Poultry and agriculture</h3>
-				<p>Flocks, daily production, feed consumption and farm-level costing.</p>
-				<span class="abx-ind-card__bar" aria-hidden="true"></span>
+			<article class="abx-ind" data-reveal data-spot>
+				<div class="abx-ind__photo" style="--fallback:linear-gradient(135deg,#0B1930,#526178)">
+					{% if "industries/poultry.webp" in abx_imgs %}<img src="/assets/abenext_website/images/industries/poultry.webp" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon("wheat", 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon("wheat", 26) }}</span>
+					<h3>Poultry and agriculture</h3>
+					<p>Flocks, daily production, feed consumption and farm-level costing.</p>
+					<div class="abx-ind__foot">
+						<span class="abx-ind__bar" aria-hidden="true"></span>
+						<a class="abx-ind__go" href="/contact?interest=erpnext-implementation" aria-label="Talk to us about poultry and agriculture">{{ icon("arrow-right", 20) }}</a>
+					</div>
+				</div>
 			</article>
-			<article class="abx-ind-card" data-reveal style="--fallback:linear-gradient(135deg,#C20D49,#FF759F)">
-				{% if "industries/pharma.webp" in abx_imgs %}<span class="abx-ind-card__img" style="--img:url('/assets/abenext_website/images/industries/pharma.webp')" aria-hidden="true"></span>{% endif %}
-				<span class="abx-ind-card__ghost" aria-hidden="true">{{ icon("pill", 200) }}</span>
-				<span class="abx-chip-icon">{{ icon("pill", 20) }}</span>
-				<h3>Pharmaceuticals</h3>
-				<p>Batch tracking, field force orders and controlled distribution.</p>
-				<span class="abx-ind-card__bar" aria-hidden="true"></span>
+			<article class="abx-ind" data-reveal data-spot>
+				<div class="abx-ind__photo" style="--fallback:linear-gradient(135deg,#C20D49,#FF759F)">
+					{% if "industries/pharma.webp" in abx_imgs %}<img src="/assets/abenext_website/images/industries/pharma.webp" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon("pill", 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon("pill", 26) }}</span>
+					<h3>Pharmaceuticals</h3>
+					<p>Batch tracking, field force orders and controlled distribution.</p>
+					<div class="abx-ind__foot">
+						<span class="abx-ind__bar" aria-hidden="true"></span>
+						<a class="abx-ind__go" href="/contact?interest=erpnext-implementation" aria-label="Talk to us about pharmaceuticals">{{ icon("arrow-right", 20) }}</a>
+					</div>
+				</div>
 			</article>
-			<article class="abx-ind-card" data-reveal style="--fallback:linear-gradient(135deg,#33445F,#A8B5C9)">
-				{% if "industries/healthcare.webp" in abx_imgs %}<span class="abx-ind-card__img" style="--img:url('/assets/abenext_website/images/industries/healthcare.webp')" aria-hidden="true"></span>{% endif %}
-				<span class="abx-ind-card__ghost" aria-hidden="true">{{ icon("hospital", 200) }}</span>
-				<span class="abx-chip-icon">{{ icon("hospital", 20) }}</span>
-				<h3>Healthcare and hospitals</h3>
-				<p>Patients, appointments, procedures, billing and financial reporting.</p>
-				<span class="abx-ind-card__bar" aria-hidden="true"></span>
+			<article class="abx-ind" data-reveal data-spot>
+				<div class="abx-ind__photo" style="--fallback:linear-gradient(135deg,#33445F,#A8B5C9)">
+					{% if "industries/healthcare.webp" in abx_imgs %}<img src="/assets/abenext_website/images/industries/healthcare.webp" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon("hospital", 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon("hospital", 26) }}</span>
+					<h3>Healthcare and hospitals</h3>
+					<p>Patients, appointments, procedures, billing and financial reporting.</p>
+					<div class="abx-ind__foot">
+						<span class="abx-ind__bar" aria-hidden="true"></span>
+						<a class="abx-ind__go" href="/contact?interest=erpnext-implementation" aria-label="Talk to us about healthcare and hospitals">{{ icon("arrow-right", 20) }}</a>
+					</div>
+				</div>
 			</article>
-			<article class="abx-ind-card" data-reveal style="--fallback:linear-gradient(135deg,#000B20,#A90B40)">
-				{% if "industries/real-estate.webp" in abx_imgs %}<span class="abx-ind-card__img" style="--img:url('/assets/abenext_website/images/industries/real-estate.webp')" aria-hidden="true"></span>{% endif %}
-				<span class="abx-ind-card__ghost" aria-hidden="true">{{ icon("building-2", 200) }}</span>
-				<span class="abx-chip-icon">{{ icon("building-2", 20) }}</span>
-				<h3>Real estate and property</h3>
-				<p>Bookings, instalments, transfers and maintenance billing.</p>
-				<span class="abx-ind-card__bar" aria-hidden="true"></span>
+			<article class="abx-ind" data-reveal data-spot>
+				<div class="abx-ind__photo" style="--fallback:linear-gradient(135deg,#000B20,#A90B40)">
+					{% if "industries/real-estate.webp" in abx_imgs %}<img src="/assets/abenext_website/images/industries/real-estate.webp" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon("building-2", 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon("building-2", 26) }}</span>
+					<h3>Real estate and property</h3>
+					<p>Bookings, instalments, transfers and maintenance billing.</p>
+					<div class="abx-ind__foot">
+						<span class="abx-ind__bar" aria-hidden="true"></span>
+						<a class="abx-ind__go" href="/contact?interest=erpnext-implementation" aria-label="Talk to us about real estate and property">{{ icon("arrow-right", 20) }}</a>
+					</div>
+				</div>
 			</article>
 		</div>
 	</div>
