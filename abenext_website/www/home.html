@@ -336,31 +336,74 @@
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" tabindex="0" hidden>
  <div><h3>WhatsApp Assistant</h3><p class="abx-muted">A menu-driven WhatsApp bot that connects authorized clients to documents, tasks and support.</p><ul class="abx-ticks"><li>{{ icon("check", 18) }}<span>Identity verification</span></li><li>{{ icon("check", 18) }}<span>Document Center and document intake</span></li><li>{{ icon("check", 18) }}<span>My Tasks, notifications and contact team</span></li></ul><a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a></div>
- <div class="abx-app" data-demo="whatsapp" aria-label="WhatsApp Assistant demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">WhatsApp Bot · Client menu</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-product-demo">
- <div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Menu request received</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div><div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Identity verified</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
- <div class="abx-specific abx-wa"><div class="abx-specific-head"><span class="abx-chip-icon">{{ icon("message-circle", 20) }}</span><b>WhatsApp Bot</b><small>Sample conversation</small></div><div class="abx-wa-bubble abx-wa-user">Hi</div><div class="abx-wa-bubble abx-wa-bot" data-explain><strong>Welcome to the client portal</strong><p data-type>Welcome. Please choose an option:
+ <div class="abx-app" data-demo="whatsapp" aria-label="WhatsApp Assistant demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">WhatsApp Bot · Client menu</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-co abx-co--product">
+  <div class="abx-co__list">
+   <div class="abx-co__inv" data-inv><b>Document Center</b><small>Upload and view documents</small><span>01</span></div>
+   <div class="abx-co__inv is-sel" data-inv><b>My Tasks</b><small>Assigned client tasks</small><span>02</span></div>
+   <div class="abx-co__inv" data-inv><b>Notifications</b><small>Updates and contact team</small><span>03</span></div>
+  </div>
+  <div class="abx-co__mail" data-mail>
+   <div class="abx-co__meta"><small>From</small><span>Authorized client</span></div>
+   <div class="abx-co__meta"><small>Message</small><span>Hi · Client menu</span></div>
+   <p data-type>Welcome to the client portal.
 1. Document Center
 2. My Tasks
 3. Notifications
-4. Contact Team</p></div></div></div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
+4. Contact Team</p>
+   <div class="abx-co__foot"><em class="abx-st abx-st--ok">Menu ready</em><span class="abx-co__btn">Bot response</span></div>
+  </div>
+ </div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-portal" aria-labelledby="tab-portal" tabindex="0" hidden>
  <div><h3>Partner Portal</h3><p class="abx-muted">A dedicated client workspace for documents, assigned tasks and authorized financial information.</p><ul class="abx-ticks"><li>{{ icon("check", 18) }}<span>Authorized client dashboard</span></li><li>{{ icon("check", 18) }}<span>Document management and file access</span></li><li>{{ icon("check", 18) }}<span>Tasks, financial information and support</span></li></ul><a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a></div>
- <div class="abx-app" data-demo="portal" aria-label="Partner Portal demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Client Portal · My workspace</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-product-demo">
- <div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Client access checked</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div><div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Workspace loaded</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
- <div class="abx-specific abx-portal"><div class="abx-specific-head"><span class="abx-chip-icon">{{ icon("users", 20) }}</span><b>Client Portal</b><small>Example client</small></div><div class="abx-specific-grid"><div><span class="abx-chip-icon">{{ icon("layers", 18) }}</span><strong>Document Center</strong></div><div><span class="abx-chip-icon">{{ icon("check", 18) }}</span><strong>My Tasks</strong></div><div><span class="abx-chip-icon">{{ icon("wallet", 18) }}</span><strong>Financial information</strong></div><div><span class="abx-chip-icon">{{ icon("headset", 18) }}</span><strong>Contact Team</strong></div></div><div class="abx-au__explain" data-explain><b>Document Center</b><p data-type>Documents organized by category. Review assigned tasks, access authorized financial information and contact your support team.</p></div></div></div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
+ <div class="abx-app" data-demo="portal" aria-label="Partner Portal demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Client Portal · My workspace</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-co abx-co--product">
+  <div class="abx-co__list">
+   <div class="abx-co__inv" data-inv><b>Document Center</b><small>Files and categories</small><span>Files</span></div>
+   <div class="abx-co__inv is-sel" data-inv><b>My Tasks</b><small>Assigned client work</small><span>Tasks</span></div>
+   <div class="abx-co__inv" data-inv><b>Contact Team</b><small>Support and financial access</small><span>Help</span></div>
+  </div>
+  <div class="abx-co__mail" data-mail>
+   <div class="abx-co__meta"><small>Client</small><span>Example client</span></div>
+   <div class="abx-co__meta"><small>Section</small><span>My Tasks</span></div>
+   <p data-type>Review your assigned tasks, open related documents and share the requested information. Your authorized financial records remain available in the client workspace.</p>
+   <div class="abx-co__foot"><em class="abx-st abx-st--ok">Client access</em><span class="abx-co__btn">View tasks</span></div>
+  </div>
+ </div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-connect" aria-labelledby="tab-connect" tabindex="0" hidden>
  <div><h3>Abenext Connect</h3><p class="abx-muted">Connect your accounting systems, documents and client communications in one workspace.</p><ul class="abx-ticks"><li>{{ icon("check", 18) }}<span>QuickBooks Desktop and Online integration</span></li><li>{{ icon("check", 18) }}<span>OCR, document review and accounting approvals</span></li><li>{{ icon("check", 18) }}<span>ShareFile, client portal, WhatsApp and email</span></li></ul><a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a></div>
- <div class="abx-app" data-demo="connect" aria-label="Abenext Connect demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">QuickBooks · Document approval</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-product-demo">
- <div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>OCR extraction</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div><div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Accounting review</span><em class="abx-st abx-st--rev" data-status data-final="Review required">Review required</em></div>
- <div class="abx-specific"><div class="abx-specific-head"><span class="abx-chip-icon">{{ icon("layers", 20) }}</span><b>Document Review</b><small>Example invoice</small></div><div class="abx-specific-grid"><div><span class="abx-chip-icon">{{ icon("receipt-text", 18) }}</span><strong>Invoice · EX-2048</strong></div><div><span class="abx-chip-icon">{{ icon("sparkles", 18) }}</span><strong>OCR · Extract fields</strong></div><div><span class="abx-chip-icon">{{ icon("settings-2", 18) }}</span><strong>Mapping · Review</strong></div><div><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><strong>QuickBooks · Approval</strong></div></div><div class="abx-au__explain" data-explain><b>Accounting approval</b><p data-type>OCR extracted supplier, invoice date and amount. Review customer and account mapping, check duplicates and approve before QuickBooks synchronization.</p></div></div></div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
+ <div class="abx-app" data-demo="connect" aria-label="Abenext Connect demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">QuickBooks · Document approval</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-co abx-co--product">
+  <div class="abx-co__list">
+   <div class="abx-co__inv" data-inv><b>Document Upload</b><small>Supplier invoice EX-2048</small><span>OCR</span></div>
+   <div class="abx-co__inv is-sel" data-inv><b>Accounting Review</b><small>Extracted invoice fields</small><span>Review</span></div>
+   <div class="abx-co__inv" data-inv><b>QuickBooks</b><small>Approved sync queue</small><span>Sync</span></div>
+  </div>
+  <div class="abx-co__mail" data-mail>
+   <div class="abx-co__meta"><small>Invoice</small><span>EX-2048</span></div>
+   <div class="abx-co__meta"><small>Supplier</small><span>Example Supplies</span></div>
+   <div class="abx-co__meta"><small>Amount</small><span>PKR 28,500</span></div>
+   <p data-type>OCR extracted the invoice date, supplier and amount. Review account mapping and duplicate checks before approving the document for QuickBooks synchronization.</p>
+   <div class="abx-co__foot"><em class="abx-st abx-st--rev">Awaiting approval</em><span class="abx-co__btn">Review invoice</span></div>
+  </div>
+ </div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-engage" aria-labelledby="tab-engage" tabindex="0" hidden>
  <div><h3>Abenext Engage</h3><p class="abx-muted">Configure AI voice agents, test conversations and manage customer follow-ups with controlled calling.</p><ul class="abx-ticks"><li>{{ icon("check", 18) }}<span>AI agent and provider configuration</span></li><li>{{ icon("check", 18) }}<span>Microphone conversation and voice testing</span></li><li>{{ icon("check", 18) }}<span>Call policy, authorized call setup and follow-ups</span></li></ul><a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a></div>
- <div class="abx-app" data-demo="engage" aria-label="Abenext Engage demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Voice Studio · AI agent</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-product-demo">
- <div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Voice configuration</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div><div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Follow-up prepared</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
- <div class="abx-specific"><div class="abx-specific-head"><span class="abx-chip-icon">{{ icon("headset", 20) }}</span><b>Voice Studio</b><small>Sample AI agent</small></div><div class="abx-voice-wave" aria-hidden="true"><i style="--wave:12px;--delay:0ms"></i><i style="--wave:29px;--delay:35ms"></i><i style="--wave:46px;--delay:70ms"></i><i style="--wave:27px;--delay:105ms"></i><i style="--wave:44px;--delay:140ms"></i><i style="--wave:25px;--delay:175ms"></i><i style="--wave:42px;--delay:210ms"></i><i style="--wave:23px;--delay:245ms"></i><i style="--wave:40px;--delay:280ms"></i><i style="--wave:21px;--delay:315ms"></i><i style="--wave:38px;--delay:350ms"></i><i style="--wave:19px;--delay:385ms"></i><i style="--wave:36px;--delay:420ms"></i><i style="--wave:17px;--delay:455ms"></i><i style="--wave:34px;--delay:490ms"></i><i style="--wave:15px;--delay:525ms"></i><i style="--wave:32px;--delay:560ms"></i><i style="--wave:13px;--delay:595ms"></i><i style="--wave:30px;--delay:630ms"></i><i style="--wave:47px;--delay:665ms"></i><i style="--wave:28px;--delay:700ms"></i><i style="--wave:45px;--delay:735ms"></i><i style="--wave:26px;--delay:770ms"></i><i style="--wave:43px;--delay:805ms"></i><i style="--wave:24px;--delay:840ms"></i></div><div class="abx-specific-grid"><div><strong>AI Agent</strong><small>Customer support</small></div><div><strong>Call Policy</strong><small>Authorization required</small></div></div><div class="abx-au__explain" data-explain><b>Follow-up summary</b><p data-type>Sample conversation: the customer requested a callback. Review the call summary and schedule an authorized follow-up.</p></div></div></div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
+ <div class="abx-app" data-demo="engage" aria-label="Abenext Engage demonstration with sample data"><div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Voice Studio · AI agent</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div><div class="abx-app__body abx-co abx-co--product">
+  <div class="abx-co__list">
+   <div class="abx-co__inv" data-inv><b>AI Agent</b><small>Customer support agent</small><span>Agent</span></div>
+   <div class="abx-co__inv is-sel" data-inv><b>Voice Studio</b><small>Voice and call policy</small><span>Voice</span></div>
+   <div class="abx-co__inv" data-inv><b>Follow-ups</b><small>Conversation review</small><span>Task</span></div>
+  </div>
+  <div class="abx-co__mail" data-mail>
+   <div class="abx-co__meta"><small>Agent</small><span>Customer Support</span></div>
+   <div class="abx-co__meta"><small>Session</small><span>Sample voice conversation</span></div>
+   <p data-type>Agent: How can I help you today?
+Customer: Please arrange a callback tomorrow.
+Agent: I can prepare a follow-up for your team to review.</p>
+   <div class="abx-co__foot"><em class="abx-st abx-st--rev">Review required</em><span class="abx-co__btn">Follow-up</span></div>
+  </div>
+ </div><p class="abx-app__note">Illustrative demo · sample data. No real messages, calls or transactions are executed.</p></div></div>
 
 		</div>
 
