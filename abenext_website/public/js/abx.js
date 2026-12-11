@@ -423,7 +423,23 @@
 					});
 				});
 				at(500 + rows.length * 520 + 300, function () { ex.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
-			} else if (["whatsapp", "portal", "connect", "engage"].indexOf(kind) !== -1) {
+			} else if (kind === "portal") {
+				var portalRows = $(".abx-portal-ai-row", app), output = $("[data-explain]", app), auth = $("[data-portal-auth]", app);
+				output.classList.add("is-hidden"); typer.textContent = ""; typer.classList.remove("abx-caret");
+				setStatus(auth, "wait", "Checking");
+				portalRows.forEach(function (r) { r.classList.remove("is-run"); setStatus($("[data-status]", r), "wait", "Waiting"); });
+				meter.style.width = "0%"; count.textContent = "0";
+				portalRows.forEach(function (r, i) {
+					var t = 250 + i * 700;
+					at(t, function () { r.classList.add("is-run"); setStatus($("[data-status]", r), "wait", "Checking"); });
+					at(t + 470, function () {
+						r.classList.remove("is-run"); var em = $("[data-status]", r); setStatus(em, em.dataset.cls, em.dataset.final);
+						if (i === 0) setStatus(auth, "ok", "Authorized");
+						count.textContent = String(i + 1); meter.style.width = ((i + 1) / portalRows.length * 100) + "%";
+					});
+				});
+				at(450 + portalRows.length * 700, function () { output.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
+			} else if (["whatsapp", "connect", "engage"].indexOf(kind) !== -1) {
 				var stages = $("[data-stage]", app);
 				stages.forEach(function (el) { el.classList.add("abx-stage-wait"); });
 				if (typer) { typer.textContent = ""; typer.classList.remove("abx-caret"); }
