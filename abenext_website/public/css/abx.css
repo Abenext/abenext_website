@@ -966,35 +966,10 @@ p { margin: 0; }
 .abx-contact-direct a, .abx-contact-direct li > span > span { font-weight: 600; color: var(--text-primary); text-decoration: none; }
 .abx-contact-direct a:hover { color: var(--pink-deep); }
 
-/* Product demo input and animated results share the existing app preview system. */
-.abx-product-demo { min-height: 245px; display: grid; gap: 8px; align-content: start; }
-.abx-product-demo__input { display: flex; gap: 12px; align-items: center; background: var(--frost); border: 1px solid var(--cloud); border-radius: 12px; padding: 14px; margin-bottom: 6px; }
-.abx-product-demo__input > div { min-width: 0; display: grid; gap: 4px; }
-.abx-product-demo__input small { color: var(--steel); font-size: 12px; }
-.abx-product-demo__input strong { color: var(--text-primary); font-size: 14px; overflow-wrap: anywhere; }
-.abx-product-demo .abx-au__row { min-width: 0; grid-template-columns: 18px minmax(0, 1fr) auto; font-size: 12px; }
-.abx-product-demo .abx-au__explain { margin-top: 8px; min-height: 110px; }
-.abx-product-demo .abx-au__explain p { overflow-wrap: anywhere; }
 
-/* Product-specific sample workflows */
-.abx-specific{border:1px solid var(--cloud);border-radius:12px;overflow:hidden;background:#fff;min-width:0}
-.abx-specific-head{display:flex;gap:9px;align-items:center;padding:12px;background:var(--frost);border-bottom:1px solid var(--cloud);flex-wrap:wrap}
-.abx-specific-head b{font-size:13px;color:var(--text-primary)}
-.abx-specific-head small{margin-left:auto;color:var(--steel);font-size:11px}
-.abx-specific-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
-.abx-specific-grid>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px;border:1px solid var(--cloud);border-radius:9px;background:var(--white);min-width:0}
-.abx-specific-grid strong{font-size:12px;overflow-wrap:anywhere}
-.abx-specific-grid small{font-size:11px;color:var(--steel)}
-.abx-specific .abx-au__explain{margin:0 12px 12px}
-.abx-specific.abx-wa{background:#eef5f0}
-.abx-wa .abx-specific-head{background:#e4f1e8}
-.abx-wa-bubble{margin:12px;padding:10px 13px;border-radius:10px;max-width:88%;font-size:13px;color:#143b2d;box-shadow:0 1px 3px #0000000a}
-.abx-wa-user{background:#d7efdc;margin-left:auto;width:fit-content}
-.abx-wa-bot{background:#fff;margin-right:auto}
-.abx-wa-bot p{white-space:pre-line;margin:6px 0 0;line-height:1.6}
-.abx-voice-wave{display:flex;justify-content:center;align-items:center;gap:4px;height:72px;background:var(--frost);padding:12px;overflow:hidden}
-.abx-voice-wave i{height:var(--wave);width:4px;background:var(--brand-pink);border-radius:8px;opacity:.75;flex-shrink:1}
-.abx-product-demo:has(.is-run) .abx-voice-wave i{animation:abx-demo-wave .65s ease-in-out var(--delay) infinite alternate}
-@keyframes abx-demo-wave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.abx-product-demo .abx-voice-wave i{animation:none!important}}
-@media(max-width:480px){.abx-specific-grid{grid-template-columns:1fr}.abx-specific-head small{margin-left:0}}
+/* Reuse Collections Agent component styles, with multiline product responses. */
+.abx-co--product .abx-co__mail p { white-space: pre-line; overflow-wrap: anywhere; }
+.abx-co--product .abx-co__inv { min-width: 0; }
+.abx-co--product .abx-co__inv b, .abx-co--product .abx-co__inv small { overflow-wrap: anywhere; min-width: 0; }
+.abx-co--product .abx-co__foot { flex-wrap: wrap; }
+.abx-co--product .abx-co__btn { white-space: nowrap; }
