@@ -212,7 +212,7 @@
 			<div>
 				<p class="abx-eyebrow" data-reveal>Abenext AI</p>
 				<h2 id="ai-title" data-reveal>Intelligence built into your ERP.</h2>
-				<p class="abx-lead" data-reveal>AI tools that run inside ERPNext and do the repetitive work: matching, checking and following up. Your team stays in control of every entry.</p>
+				<p class="abx-lead" data-reveal>AI tools for ERPNext, connected accounting workflows and customer engagement. Your team stays in control of approvals and authorized actions.</p>
 			</div>
 		</div>
 
@@ -223,6 +223,8 @@
 				<button class="abx-tab" role="tab" id="tab-collections" aria-selected="false" aria-controls="panel-collections" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("wallet", 18) }}</span>Collections Agent<span class="abx-tag abx-tag--live">Live</span></button>
 				<button class="abx-tab" role="tab" id="tab-whatsapp" aria-selected="false" aria-controls="panel-whatsapp" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("message-circle", 18) }}</span>WhatsApp Assistant<span class="abx-tag abx-tag--soon">Soon</span></button>
 				<button class="abx-tab" role="tab" id="tab-portal" aria-selected="false" aria-controls="panel-portal" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("users", 18) }}</span>Partner Portal<span class="abx-tag abx-tag--soon">Soon</span></button>
+				<button class="abx-tab" role="tab" id="tab-connect" aria-selected="false" aria-controls="panel-connect" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("layers", 18) }}</span>Abenext Connect</button>
+				<button class="abx-tab" role="tab" id="tab-engage" aria-selected="false" aria-controls="panel-engage" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("headset", 18) }}</span>Abenext Engage</button>
 			</div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-bank" aria-labelledby="tab-bank" tabindex="0">
@@ -355,10 +357,53 @@
 					<div class="abx-row"><span>Statements and invoices on demand</span><em class="rev">Soon</em></div>
 				</div>
 			</div>
+			<div class="abx-tabpanel" role="tabpanel" id="panel-connect" aria-labelledby="tab-connect" tabindex="0" hidden>
+				<div>
+					<h3>Abenext Connect</h3>
+					<p class="abx-muted">Connect accounting workflows, client documents and communication in one workspace.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>QuickBooks and accounting integration workflows</span></li>
+						<li>{{ icon("check", 18) }}<span>Document capture, review and approval</span></li>
+						<li>{{ icon("check", 18) }}<span>Secure file sharing and client portal</span></li>
+					</ul>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a Connect demo</span>{{ icon("arrow-right", 18) }}</a>
+				</div>
+				<div class="abx-app" aria-label="Abenext Connect workflow overview">
+					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Abenext Connect · Workflow overview</span></div>
+					<div class="abx-app__body">
+						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("settings-2", 18) }}</span><span>Connect accounts and documents</span><em class="abx-st abx-st--sug">Step 1</em></div>
+						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><span>Review and approve information</span><em class="abx-st abx-st--sug">Step 2</em></div>
+						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("check", 18) }}</span><span>Share and follow up</span><em class="abx-st abx-st--sug">Step 3</em></div>
+					</div>
+					<p class="abx-app__note">Workflow overview · availability depends on configuration and verification.</p>
+				</div>
+			</div>
+
+			<div class="abx-tabpanel" role="tabpanel" id="panel-engage" aria-labelledby="tab-engage" tabindex="0" hidden>
+				<div>
+					<h3>Abenext Engage</h3>
+					<p class="abx-muted">An AI-powered customer engagement workspace for voice and messaging, with configurable agents and controlled calling.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>AI agent configuration and voice testing</span></li>
+						<li>{{ icon("check", 18) }}<span>Customer conversations and follow-up workflows</span></li>
+						<li>{{ icon("check", 18) }}<span>Authorized incoming and outgoing calling setup</span></li>
+					</ul>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a Engage demo</span>{{ icon("arrow-right", 18) }}</a>
+				</div>
+				<div class="abx-app" aria-label="Abenext Engage workflow overview">
+					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Abenext Engage · Workflow overview</span></div>
+					<div class="abx-app__body">
+						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("settings-2", 18) }}</span><span>Configure an AI agent</span><em class="abx-st abx-st--sug">Step 1</em></div>
+						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><span>Verify voice and call settings</span><em class="abx-st abx-st--sug">Step 2</em></div>
+						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("check", 18) }}</span><span>Manage customer engagement</span><em class="abx-st abx-st--sug">Step 3</em></div>
+					</div>
+					<p class="abx-app__note">Workflow overview · availability depends on configuration and verification.</p>
+				</div>
+			</div>
 		</div>
 
 		<div class="abx-ai__foot" data-reveal>
-			<span>The tools are free and open source, with optional paid AI plans.</span>
+			<span>Abenext AI's ERPNext tools are free and open source, with optional paid AI plans. Ask us about Connect and Engage.</span>
 			<code>bench get-app https://github.com/Abenext/abenext_ai --branch version-15</code>
 			<a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener">{{ icon("git-branch", 18) }}<span>View on GitHub</span></a>
 		</div>
