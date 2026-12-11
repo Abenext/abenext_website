@@ -382,6 +382,8 @@
 		function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
 		function finish() {
 			stop();
+			app.classList.remove("abx-demo-playing");
+			$(".abx-stage-wait", app).forEach(function (el) { el.classList.remove("abx-stage-wait"); });
 			rows.forEach(function (r) {
 				var em = $("[data-status]", r); setStatus(em, em.dataset.cls, em.dataset.final);
 				r.classList.remove("is-scan", "is-run"); var m = $("[data-match]", r); if (m) m.classList.remove("is-hidden");
@@ -421,7 +423,19 @@
 					});
 				});
 				at(500 + rows.length * 520 + 300, function () { ex.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
-			} else if (["collections", "whatsapp", "portal", "connect", "engage"].indexOf(kind) !== -1) {
+			} else if (["whatsapp", "portal", "connect", "engage"].indexOf(kind) !== -1) {
+				var stages = $("[data-stage]", app);
+				stages.forEach(function (el) { el.classList.add("abx-stage-wait"); });
+				if (typer) { typer.textContent = ""; typer.classList.remove("abx-caret"); }
+				app.classList.add("abx-demo-playing");
+				stages.forEach(function (el, i) {
+					at(180 + i * (kind === "connect" ? 440 : 650), function () { el.classList.remove("abx-stage-wait"); });
+				});
+				at(250 + stages.length * (kind === "connect" ? 440 : 650), function () {
+					app.classList.remove("abx-demo-playing");
+					if (typer) typeInto(typer, fullText, 20, timers);
+				});
+			} else if (kind === "collections") {
 				var invs = $$("[data-inv]", app), mail = $("[data-mail]", app);
 				invs.forEach(function (x) { x.classList.remove("is-sel"); }); mail.classList.add("is-hidden"); typer.textContent = "";
 				invs.forEach(function (x, i) { at(300 + i * 350, function () { invs.forEach(function (y) { y.classList.remove("is-sel"); }); x.classList.add("is-sel"); }); });
