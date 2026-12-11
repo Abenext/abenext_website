@@ -378,6 +378,38 @@
 		var rows = $$("[data-row]", app), meter = $("[data-meter]", app), count = $("[data-count]", app);
 		rows.forEach(function (r) { var em = $("[data-status]", r); em.dataset.cls = em.className.replace("abx-st abx-st--", ""); });
 		var typer = $("[data-type]", app), fullText = typer ? typer.textContent.trim() : "";
+		var flowChoices = $$("[data-flow-choice]", app), flowScenes = $$("[data-flow-scene]", app);
+		var flowKey = flowChoices.length ? flowChoices[0].dataset.flowChoice : "";
+		function selectFlow(key, animate) {
+			flowKey = key;
+			flowChoices.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.flowChoice === key)); });
+			var scene = null;
+			flowScenes.forEach(function (el) {
+				el.hidden = el.dataset.flowScene !== key;
+				if (!el.hidden) scene = el;
+			});
+			if (!scene) return 0;
+			var steps = $$("[data-flow-step]", scene);
+			steps.forEach(function (el) { el.classList.toggle("abx-stage-wait", animate); });
+			if (!animate) return 0;
+			app.classList.add("abx-demo-playing");
+			steps.forEach(function (el, i) { at(120 + i * 620, function () { el.classList.remove("abx-stage-wait"); }); });
+			var duration = 120 + steps.length * 620 + 1500;
+			at(duration - 800, function () { app.classList.remove("abx-demo-playing"); });
+			return duration;
+		}
+		function playFlows(startKey, auto) {
+			var index = flowChoices.findIndex(function (b) { return b.dataset.flowChoice === startKey; });
+			if (index < 0) index = 0;
+			function next(i) {
+				var duration = selectFlow(flowChoices[i].dataset.flowChoice, canAnimate);
+				if (auto && canAnimate && i + 1 < flowChoices.length) at(duration + 250, function () { next(i + 1); });
+			}
+			if (flowChoices.length) next(index);
+		}
+		flowChoices.forEach(function (b) {
+			b.addEventListener("click", function () { finish(); playFlows(b.dataset.flowChoice, false); });
+		});
 		function stop() { timers.forEach(clearTimeout); timers = []; }
 		function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
 		function finish() {
@@ -394,9 +426,12 @@
 			if (count) count.textContent = kind === "bank" ? "4" : String(rows.length);
 			$$(".is-hidden", app).forEach(function (h) { h.classList.remove("is-hidden"); });
 			if (typer) { typer.textContent = fullText; typer.classList.remove("abx-caret"); }
+			if (flowChoices.length) selectFlow(flowKey, false);
 		}
 		function play() {
 			stop();
+			if (!canAnimate) { finish(); return; }
+			if (flowChoices.length && kind !== "portal") { playFlows(flowChoices[0].dataset.flowChoice, true); return; }
 			var resolved = 0;
 			if (kind === "bank") {
 				rows.forEach(function (r) { r.classList.remove("is-scan"); $("[data-match]", r).classList.add("is-hidden"); setStatus($("[data-status]", r), "wait", "Waiting"); });
@@ -427,6 +462,7 @@
 			} else if (kind === "portal") {
 				var portalRows = $$(".abx-portal-ai-row", app), output = $("[data-explain]", app), auth = $("[data-portal-auth]", app);
 				output.classList.add("is-hidden"); typer.textContent = ""; typer.classList.remove("abx-caret");
+				var preview = $("[data-portal-preview]", app); if (preview) preview.classList.add("abx-stage-wait");
 				setStatus(auth, "wait", "Checking");
 				portalRows.forEach(function (r) { r.classList.remove("is-run"); setStatus($("[data-status]", r), "wait", "Waiting"); });
 				meter.style.width = "0%"; count.textContent = "0";
@@ -439,7 +475,7 @@
 						count.textContent = String(i + 1); meter.style.width = ((i + 1) / portalRows.length * 100) + "%";
 					});
 				});
-				at(450 + portalRows.length * 700, function () { output.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
+				at(450 + portalRows.length * 700, function () { output.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); if (preview) preview.classList.remove("abx-stage-wait"); if (flowChoices.length) playFlows(flowChoices[0].dataset.flowChoice, false); });
 			} else if (["whatsapp", "connect", "engage"].indexOf(kind) !== -1) {
 				var stages = $$("[data-stage]", app);
 				stages.forEach(function (el) { el.classList.add("abx-stage-wait"); });
@@ -461,11 +497,11 @@
 				at(300 + invs.length * 350 + 800, function () { typeInto(typer, fullText, 16, timers); });
 			}
 		}
-		if (btn) { btn.hidden = false; btn.addEventListener("click", play); }
+		if (btn && canAnimate) { btn.hidden = false; btn.addEventListener("click", play); }
 		return { play: play, finish: finish, stop: stop };
 	}
+	$$("[data-demo]").forEach(function (app) { demos[app.dataset.demo] = makeDemo(app); });
 	if (canAnimate) {
-		$$("[data-demo]").forEach(function (app) { demos[app.dataset.demo] = makeDemo(app); });
 		function playIn(panel) {
 			var app = panel && $("[data-demo]", panel);
 			Object.keys(demos).forEach(function (k) { demos[k].finish(); });
