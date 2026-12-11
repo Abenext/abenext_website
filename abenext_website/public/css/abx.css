@@ -1048,3 +1048,25 @@ p { margin: 0; }
 .abx-portal-ai-row.is-run .abx-portal-ai-icon{animation:abx-portal-check .65s ease-in-out infinite alternate}
 @keyframes abx-portal-check{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.abx-portal-ai-row.is-run .abx-portal-ai-icon{animation:none}}
+
+/* Interactive sample workflows: choices select local illustrative scenes only. */
+.abx-demo-choices{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 8px}
+.abx-demo-choices button{font:600 11px/1.4 var(--font-body);padding:7px 10px;border:1px solid var(--cloud);border-radius:7px;background:#fff;color:var(--slate-navy);cursor:pointer}
+.abx-demo-choices button[aria-pressed=true]{background:var(--pink-tint);color:var(--pink-deep);border-color:var(--brand-pink)}
+.abx-demo-choices button:focus-visible,.abx-chat-menu button:focus-visible{outline:2px solid var(--pink-deep);outline-offset:2px}
+.abx-flow-scene{display:grid;gap:10px;min-width:0}
+.abx-flow-scene[hidden]{display:none!important}
+.abx-new-demo [data-flow-step],.abx-portal-preview{transition:opacity .35s var(--ease-entrance),transform .35s var(--ease-entrance)}
+.abx-chat-menu button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:7px 4px;border:0;border-bottom:1px solid #e0e9e3;background:transparent;color:#16794b;font:600 12px/1.5 var(--font-body);text-align:left;cursor:pointer}
+.abx-chat-menu button[aria-pressed=true]{background:#e7f6ee;border-radius:5px}
+.abx-chat-stream>.abx-flow-scene{display:flex;flex-direction:column;gap:8px}
+.abx-chat-stream>.abx-flow-scene[hidden]{display:none!important}
+.abx-portal-preview{border-top:1px solid var(--cloud);padding-top:10px;min-width:0}
+.abx-flow-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.abx-flow-kpis>div{display:grid;gap:3px;background:var(--frost);border:1px solid var(--cloud);border-radius:7px;padding:9px;min-width:0}
+.abx-flow-kpis b{font-size:20px;color:var(--pink-deep);line-height:1.2}
+.abx-intake{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--cloud);border-radius:10px;background:#fff;min-width:0}
+.abx-intake>div{display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}
+.abx-qb-destination .abx-demo-avatar{background:#e7f6ee;color:#16794b;font-size:17px;font-weight:700}
+.abx-voice-demo .abx-chat-stream{border:1px solid var(--cloud);border-radius:10px;background:#eef4ef}
+@media(prefers-reduced-motion:reduce){.abx-new-demo [data-flow-step],.abx-portal-preview{transition:none}}
