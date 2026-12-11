@@ -168,6 +168,14 @@
 			}
 			if (panel && canAnimate && panel.animate && !panel.classList.contains("abx-pdetail")) panel.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.16,1,0.3,1)" });
 		}
+		function selectLinkedProduct() {
+			var hash = window.location.hash;
+			if (hash !== "#tab-connect" && hash !== "#tab-engage") return;
+			var linked = tabs.find(function (t) { return "#" + t.id === hash; });
+			if (linked) select(linked);
+		}
+		window.addEventListener("hashchange", selectLinkedProduct);
+		selectLinkedProduct();
 		tabs.forEach(function (t, i) {
 			t.addEventListener("click", function () { select(t); });
 			t.addEventListener("keydown", function (e) {
