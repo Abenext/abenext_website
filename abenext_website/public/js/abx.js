@@ -421,17 +421,7 @@
 					});
 				});
 				at(500 + rows.length * 520 + 300, function () { ex.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
-			} else if (["whatsapp", "portal", "connect", "engage"].indexOf(kind) !== -1) {
-				var output = $("[data-explain]", app);
-				output.classList.add("is-hidden"); typer.textContent = ""; typer.classList.remove("abx-caret");
-				rows.forEach(function (r) { r.classList.remove("is-run"); setStatus($("[data-status]", r), "wait", "Waiting"); });
-				rows.forEach(function (r, i) {
-					var start = 300 + i * 850;
-					at(start, function () { r.classList.add("is-run"); setStatus($("[data-status]", r), "wait", "Processing"); });
-					at(start + 550, function () { r.classList.remove("is-run"); var em = $("[data-status]", r); setStatus(em, em.dataset.cls, em.dataset.final); });
-				});
-				at(300 + rows.length * 850, function () { output.classList.remove("is-hidden"); typeInto(typer, fullText, 20, timers); });
-			} else if (kind === "collections") {
+			} else if (["collections", "whatsapp", "portal", "connect", "engage"].indexOf(kind) !== -1) {
 				var invs = $$("[data-inv]", app), mail = $("[data-mail]", app);
 				invs.forEach(function (x) { x.classList.remove("is-sel"); }); mail.classList.add("is-hidden"); typer.textContent = "";
 				invs.forEach(function (x, i) { at(300 + i * 350, function () { invs.forEach(function (y) { y.classList.remove("is-sel"); }); x.classList.add("is-sel"); }); });
