@@ -965,3 +965,13 @@ p { margin: 0; }
 .abx-contact-direct small { display: block; font-size: 12px; color: var(--text-secondary); }
 .abx-contact-direct a, .abx-contact-direct li > span > span { font-weight: 600; color: var(--text-primary); text-decoration: none; }
 .abx-contact-direct a:hover { color: var(--pink-deep); }
+
+/* Product demo input and animated results share the existing app preview system. */
+.abx-product-demo { min-height: 245px; display: grid; gap: 8px; align-content: start; }
+.abx-product-demo__input { display: flex; gap: 12px; align-items: center; background: var(--frost); border: 1px solid var(--cloud); border-radius: 12px; padding: 14px; margin-bottom: 6px; }
+.abx-product-demo__input > div { min-width: 0; display: grid; gap: 4px; }
+.abx-product-demo__input small { color: var(--steel); font-size: 12px; }
+.abx-product-demo__input strong { color: var(--text-primary); font-size: 14px; overflow-wrap: anywhere; }
+.abx-product-demo .abx-au__row { min-width: 0; grid-template-columns: 18px minmax(0, 1fr) auto; font-size: 12px; }
+.abx-product-demo .abx-au__explain { margin-top: 8px; min-height: 110px; }
+.abx-product-demo .abx-au__explain p { overflow-wrap: anywhere; }
