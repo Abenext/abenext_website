@@ -10,8 +10,8 @@
 	("landmark", "Bank Reconciliation", "Match statements to ERPNext entries.", True),
 	("shield-check", "Audit Watchdog", "Daily checks that catch errors early.", True),
 	("wallet", "Collections Agent", "Polite, timely payment reminders.", True),
-	("message-circle", "WhatsApp Assistant", "Answers from your ERP on WhatsApp.", False),
-	("users", "Customer & Supplier Portal", "Self-service for your partners.", False),
+	("message-circle", "WhatsApp Assistant", "Answers from your ERP on WhatsApp.", True),
+	("users", "Customer & Supplier Portal", "Self-service for your partners.", True),
 ] -%}
 <header class="abx-header">
 	<div class="abx-container abx-header__inner">
@@ -48,8 +48,8 @@
 								<span><strong>{{ name }}<span class="abx-tag {{ 'abx-tag--live' if live else 'abx-tag--soon' }}">{{ "Live" if live else "Coming soon" }}</span></strong><small>{{ desc }}</small></span>
 							</a>
 							{%- endfor %}
-							<a class="abx-menu__item" href="/#tab-connect"><span class="abx-chip-icon">{{ icon("layers", 20) }}</span><span><strong>Abenext Connect</strong><small>Accounting, documents and client collaboration.</small></span></a>
-							<a class="abx-menu__item" href="/#tab-engage"><span class="abx-chip-icon">{{ icon("headset", 20) }}</span><span><strong>Abenext Engage</strong><small>AI agents, voice and customer engagement.</small></span></a>
+							<a class="abx-menu__item" href="/#tab-connect"><span class="abx-chip-icon">{{ icon("layers", 20) }}</span><span><strong>Abenext Connect<span class="abx-tag abx-tag--live">Live</span></strong><small>Accounting, documents and client collaboration.</small></span></a>
+							<a class="abx-menu__item" href="/#tab-engage"><span class="abx-chip-icon">{{ icon("headset", 20) }}</span><span><strong>Abenext Engage<span class="abx-tag abx-tag--live">Live</span></strong><small>AI agents, voice and customer engagement.</small></span></a>
 						</div>
 						<div class="abx-menu__foot"><span>Abenext AI ERPNext tools on GitHub</span><a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener"><span>View the code</span>{{ icon("arrow-right", 18) }}</a></div>
 					</div>
