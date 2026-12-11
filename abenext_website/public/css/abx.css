@@ -1043,3 +1043,8 @@ p { margin: 0; }
 .abx-portal-ai-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:7px;background:var(--pink-tint);color:var(--pink-deep)}
 .abx-portal-ai .abx-au__explain{margin:0}
 .abx-portal-ai .abx-st{white-space:normal;text-align:center}
+
+.abx-portal-ai-row.is-run{background:var(--frost);border-radius:7px}
+.abx-portal-ai-row.is-run .abx-portal-ai-icon{animation:abx-portal-check .65s ease-in-out infinite alternate}
+@keyframes abx-portal-check{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.abx-portal-ai-row.is-run .abx-portal-ai-icon{animation:none}}
