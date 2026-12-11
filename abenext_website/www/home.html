@@ -221,10 +221,10 @@
 				<button class="abx-tab" role="tab" id="tab-bank" aria-selected="true" aria-controls="panel-bank" type="button"><span class="abx-chip-icon">{{ icon("landmark", 18) }}</span>Bank Reconciliation<span class="abx-tag abx-tag--live">Live</span></button>
 				<button class="abx-tab" role="tab" id="tab-watchdog" aria-selected="false" aria-controls="panel-watchdog" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span>Audit Watchdog<span class="abx-tag abx-tag--live">Live</span></button>
 				<button class="abx-tab" role="tab" id="tab-collections" aria-selected="false" aria-controls="panel-collections" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("wallet", 18) }}</span>Collections Agent<span class="abx-tag abx-tag--live">Live</span></button>
-				<button class="abx-tab" role="tab" id="tab-whatsapp" aria-selected="false" aria-controls="panel-whatsapp" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("message-circle", 18) }}</span>WhatsApp Assistant<span class="abx-tag abx-tag--soon">Soon</span></button>
-				<button class="abx-tab" role="tab" id="tab-portal" aria-selected="false" aria-controls="panel-portal" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("users", 18) }}</span>Partner Portal<span class="abx-tag abx-tag--soon">Soon</span></button>
-				<button class="abx-tab" role="tab" id="tab-connect" aria-selected="false" aria-controls="panel-connect" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("layers", 18) }}</span>Abenext Connect</button>
-				<button class="abx-tab" role="tab" id="tab-engage" aria-selected="false" aria-controls="panel-engage" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("headset", 18) }}</span>Abenext Engage</button>
+				<button class="abx-tab" role="tab" id="tab-whatsapp" aria-selected="false" aria-controls="panel-whatsapp" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("message-circle", 18) }}</span>WhatsApp Assistant<span class="abx-tag abx-tag--live">Live</span></button>
+				<button class="abx-tab" role="tab" id="tab-portal" aria-selected="false" aria-controls="panel-portal" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("users", 18) }}</span>Partner Portal<span class="abx-tag abx-tag--live">Live</span></button>
+				<button class="abx-tab" role="tab" id="tab-connect" aria-selected="false" aria-controls="panel-connect" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("layers", 18) }}</span>Abenext Connect<span class="abx-tag abx-tag--live">Live</span></button>
+				<button class="abx-tab" role="tab" id="tab-engage" aria-selected="false" aria-controls="panel-engage" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("headset", 18) }}</span>Abenext Engage<span class="abx-tag abx-tag--live">Live</span></button>
 			</div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-bank" aria-labelledby="tab-bank" tabindex="0">
@@ -336,70 +336,96 @@
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" tabindex="0" hidden>
 				<div>
-					<h3>WhatsApp Assistant <span class="abx-tag abx-tag--soon">Coming soon</span></h3>
-					<p class="abx-muted">Ask your ERP a question on WhatsApp and get an answer back: balances, stock levels and pending orders, for the people you allow.</p>
-					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Ask about early access</span>{{ icon("arrow-right", 18) }}</a>
+					<h3>WhatsApp Assistant</h3>
+					<p class="abx-muted">Ask questions about balances, stock and orders from WhatsApp.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>Authorized access to ERP information</span></li>
+						<li>{{ icon("check", 18) }}<span>Quick answers to routine business questions</span></li>
+						<li>{{ icon("check", 18) }}<span>Responses based on connected ERP records</span></li>
+					</ul>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
-				<div class="abx-demo" aria-hidden="true">
-					<div class="abx-demo__head"><span>In development</span>{{ icon("message-circle", 18) }}</div>
-					<div class="abx-row"><span>Questions answered from live ERP data</span><em class="rev">Soon</em></div>
+				<div class="abx-app" data-demo="whatsapp" aria-label="WhatsApp Assistant demonstration with sample data">
+					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">WhatsApp Assistant · ERP WhatsApp conversation</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+					<div class="abx-app__body abx-product-demo">
+						<div class="abx-product-demo__input"><span class="abx-chip-icon">{{ icon("message-circle", 20) }}</span><div><small>Authorized user</small><strong>What is the outstanding balance for our account?</strong></div></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Access verified</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>ERP response</span><em class="abx-st abx-st--ok" data-status data-final="Ready">Ready</em></div>
+						<div class="abx-au__explain" data-explain><div class="abx-au__explain-head">{{ icon("sparkles", 15) }}<b>Account summary</b></div><p data-type>Outstanding balance: PKR 45,800. Two invoices are open. The next payment is due on 20 December.</p></div>
+					</div>
+					<p class="abx-app__note">Demonstration · sample data. No actual messages, calls or transactions are sent.</p>
 				</div>
 			</div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-portal" aria-labelledby="tab-portal" tabindex="0" hidden>
 				<div>
-					<h3>Customer &amp; Supplier Portal <span class="abx-tag abx-tag--soon">Coming soon</span></h3>
-					<p class="abx-muted">A self-service portal where customers and suppliers see their statements, invoices and orders, so your team answers fewer routine questions.</p>
-					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Ask about early access</span>{{ icon("arrow-right", 18) }}</a>
+					<h3>Partner Portal</h3>
+					<p class="abx-muted">Give customers and suppliers self-service access to statements, invoices and orders.</p>
+					<ul class="abx-ticks">
+						<li>{{ icon("check", 18) }}<span>Customer and supplier access</span></li>
+						<li>{{ icon("check", 18) }}<span>Statements and invoices</span></li>
+						<li>{{ icon("check", 18) }}<span>Order information in one place</span></li>
+					</ul>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
-				<div class="abx-demo" aria-hidden="true">
-					<div class="abx-demo__head"><span>In development</span>{{ icon("users", 18) }}</div>
-					<div class="abx-row"><span>Statements and invoices on demand</span><em class="rev">Soon</em></div>
+				<div class="abx-app" data-demo="portal" aria-label="Partner Portal demonstration with sample data">
+					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Partner Portal · Customer & Supplier Portal</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+					<div class="abx-app__body abx-product-demo">
+						<div class="abx-product-demo__input"><span class="abx-chip-icon">{{ icon("users", 20) }}</span><div><small>Customer account</small><strong>Statement of account</strong></div></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Access verified</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Statement ready</span><em class="abx-st abx-st--ok" data-status data-final="Ready">Ready</em></div>
+						<div class="abx-au__explain" data-explain><div class="abx-au__explain-head">{{ icon("sparkles", 15) }}<b>Account documents</b></div><p data-type>Your statement is ready. Invoice INV-0547: PKR 45,800 outstanding. Order SO-1024: processing.</p></div>
+					</div>
+					<p class="abx-app__note">Demonstration · sample data. No actual messages, calls or transactions are sent.</p>
 				</div>
 			</div>
+
 			<div class="abx-tabpanel" role="tabpanel" id="panel-connect" aria-labelledby="tab-connect" tabindex="0" hidden>
 				<div>
 					<h3>Abenext Connect</h3>
 					<p class="abx-muted">Connect accounting workflows, client documents and communication in one workspace.</p>
 					<ul class="abx-ticks">
-						<li>{{ icon("check", 18) }}<span>QuickBooks and accounting integration workflows</span></li>
+						<li>{{ icon("check", 18) }}<span>QuickBooks and accounting integration</span></li>
 						<li>{{ icon("check", 18) }}<span>Document capture, review and approval</span></li>
 						<li>{{ icon("check", 18) }}<span>Secure file sharing and client portal</span></li>
 					</ul>
-					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a Connect demo</span>{{ icon("arrow-right", 18) }}</a>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
-				<div class="abx-app" aria-label="Abenext Connect workflow overview">
-					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Abenext Connect · Workflow overview</span></div>
-					<div class="abx-app__body">
-						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("settings-2", 18) }}</span><span>Connect accounts and documents</span><em class="abx-st abx-st--sug">Step 1</em></div>
-						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><span>Review and approve information</span><em class="abx-st abx-st--sug">Step 2</em></div>
-						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("check", 18) }}</span><span>Share and follow up</span><em class="abx-st abx-st--sug">Step 3</em></div>
+				<div class="abx-app" data-demo="connect" aria-label="Abenext Connect demonstration with sample data">
+					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Abenext Connect · Accounting & document review</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+					<div class="abx-app__body abx-product-demo">
+						<div class="abx-product-demo__input"><span class="abx-chip-icon">{{ icon("layers", 20) }}</span><div><small>Invoice upload</small><strong>Supplier invoice · INV-2048</strong></div></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Document received</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Review required</span><em class="abx-st abx-st--rev" data-status data-final="Pending approval">Pending approval</em></div>
+						<div class="abx-au__explain" data-explain><div class="abx-au__explain-head">{{ icon("sparkles", 15) }}<b>Document review</b></div><p data-type>Supplier: Example Supplies. Invoice total: PKR 28,500. Suggested accounting fields are ready for your review before posting.</p></div>
 					</div>
-					<p class="abx-app__note">Workflow overview · availability depends on configuration and verification.</p>
+					<p class="abx-app__note">Demonstration · sample data. No actual messages, calls or transactions are sent.</p>
 				</div>
 			</div>
 
 			<div class="abx-tabpanel" role="tabpanel" id="panel-engage" aria-labelledby="tab-engage" tabindex="0" hidden>
 				<div>
 					<h3>Abenext Engage</h3>
-					<p class="abx-muted">An AI-powered customer engagement workspace for voice and messaging, with configurable agents and controlled calling.</p>
+					<p class="abx-muted">Manage AI-powered voice and messaging with configurable agents and controlled calling.</p>
 					<ul class="abx-ticks">
-						<li>{{ icon("check", 18) }}<span>AI agent configuration and voice testing</span></li>
-						<li>{{ icon("check", 18) }}<span>Customer conversations and follow-up workflows</span></li>
-						<li>{{ icon("check", 18) }}<span>Authorized incoming and outgoing calling setup</span></li>
+						<li>{{ icon("check", 18) }}<span>AI agents and voice testing</span></li>
+						<li>{{ icon("check", 18) }}<span>Customer conversations and follow-ups</span></li>
+						<li>{{ icon("check", 18) }}<span>Authorized incoming and outgoing call setup</span></li>
 					</ul>
-					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a Engage demo</span>{{ icon("arrow-right", 18) }}</a>
+					<a class="abx-link" href="/contact?interest=abenext-ai"><span>Request a demo</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
-				<div class="abx-app" aria-label="Abenext Engage workflow overview">
-					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Abenext Engage · Workflow overview</span></div>
-					<div class="abx-app__body">
-						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("settings-2", 18) }}</span><span>Configure an AI agent</span><em class="abx-st abx-st--sug">Step 1</em></div>
-						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><span>Verify voice and call settings</span><em class="abx-st abx-st--sug">Step 2</em></div>
-						<div class="abx-au__row"><span class="abx-chip-icon">{{ icon("check", 18) }}</span><span>Manage customer engagement</span><em class="abx-st abx-st--sug">Step 3</em></div>
+				<div class="abx-app" data-demo="engage" aria-label="Abenext Engage demonstration with sample data">
+					<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Abenext Engage · AI voice & follow-up</span><span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+					<div class="abx-app__body abx-product-demo">
+						<div class="abx-product-demo__input"><span class="abx-chip-icon">{{ icon("headset", 20) }}</span><div><small>AI agent</small><strong>Customer follow-up call</strong></div></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Agent configured</span><em class="abx-st abx-st--ok" data-status data-final="Complete">Complete</em></div>
+						<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Follow-up ready</span><em class="abx-st abx-st--ok" data-status data-final="Ready">Ready</em></div>
+						<div class="abx-au__explain" data-explain><div class="abx-au__explain-head">{{ icon("sparkles", 15) }}<b>Conversation summary</b></div><p data-type>The customer requested a callback tomorrow. The agent recorded the request and prepared a follow-up for review.</p></div>
 					</div>
-					<p class="abx-app__note">Workflow overview · availability depends on configuration and verification.</p>
+					<p class="abx-app__note">Demonstration · sample data. No actual messages, calls or transactions are sent.</p>
 				</div>
 			</div>
+
 		</div>
 
 		<div class="abx-ai__foot" data-reveal>
