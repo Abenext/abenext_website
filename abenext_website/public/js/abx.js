@@ -302,7 +302,7 @@
 
 	/* KPI count-up, once */
 	if (canAnimate) {
-		$$("[data-count]").forEach(function (el) {
+		$$("[data-count]").filter(function (el) { return !el.closest("[data-demo]"); }).forEach(function (el) {
 			var to = parseFloat(el.dataset.count), t0 = null, dur = 1400;
 			function step(ts) {
 				t0 = t0 || ts; var k = Math.min(1, (ts - t0) / dur); k = 1 - Math.pow(1 - k, 3);
@@ -383,7 +383,8 @@
 		function finish() {
 			stop();
 			app.classList.remove("abx-demo-playing");
-			$(".abx-stage-wait", app).forEach(function (el) { el.classList.remove("abx-stage-wait"); });
+			if (kind === "portal") setStatus($("[data-portal-auth]", app), "ok", "Authorized");
+			$$(".abx-stage-wait", app).forEach(function (el) { el.classList.remove("abx-stage-wait"); });
 			rows.forEach(function (r) {
 				var em = $("[data-status]", r); setStatus(em, em.dataset.cls, em.dataset.final);
 				r.classList.remove("is-scan", "is-run"); var m = $("[data-match]", r); if (m) m.classList.remove("is-hidden");
@@ -424,7 +425,7 @@
 				});
 				at(500 + rows.length * 520 + 300, function () { ex.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
 			} else if (kind === "portal") {
-				var portalRows = $(".abx-portal-ai-row", app), output = $("[data-explain]", app), auth = $("[data-portal-auth]", app);
+				var portalRows = $$(".abx-portal-ai-row", app), output = $("[data-explain]", app), auth = $("[data-portal-auth]", app);
 				output.classList.add("is-hidden"); typer.textContent = ""; typer.classList.remove("abx-caret");
 				setStatus(auth, "wait", "Checking");
 				portalRows.forEach(function (r) { r.classList.remove("is-run"); setStatus($("[data-status]", r), "wait", "Waiting"); });
@@ -440,7 +441,7 @@
 				});
 				at(450 + portalRows.length * 700, function () { output.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); });
 			} else if (["whatsapp", "connect", "engage"].indexOf(kind) !== -1) {
-				var stages = $("[data-stage]", app);
+				var stages = $$("[data-stage]", app);
 				stages.forEach(function (el) { el.classList.add("abx-stage-wait"); });
 				if (typer) { typer.textContent = ""; typer.classList.remove("abx-caret"); }
 				app.classList.add("abx-demo-playing");
