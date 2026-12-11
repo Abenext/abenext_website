@@ -994,20 +994,9 @@ p { margin: 0; }
 .abx-chat-menu>div:last-child{border-bottom:0;padding-bottom:0}
 .abx-chat-compose{display:flex;align-items:center;justify-content:space-between;background:#fff;margin:0 12px 12px;padding:8px 12px;border-radius:18px;color:var(--steel);border:1px solid #dbe7de}
 /* Partner Portal: compact application dashboard */
-.abx-portal-demo{display:grid;grid-template-columns:112px minmax(0,1fr);padding:0;min-height:320px}
-.abx-portal-side{background:var(--brand-navy);padding:14px 8px;color:#e2e8f0;display:flex;flex-direction:column;gap:6px}
-.abx-portal-side>b{font-size:12px;padding:3px 5px 12px;color:white}
-.abx-portal-side>div{display:flex;align-items:center;gap:6px;padding:8px 5px;font-size:10px;border-radius:6px}
-.abx-portal-side>div svg{width:13px;height:13px;flex:0 0 13px}
-.abx-portal-side .active{background:var(--pink-deep);color:white}
-.abx-portal-main{background:var(--frost);padding:12px;display:grid;gap:10px;min-width:0;align-content:start}
 .abx-demo-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .abx-demo-head>div{display:grid;gap:3px}
 .abx-demo-head strong{font-size:13px}
-.abx-portal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.abx-portal-kpis>div{background:white;border:1px solid var(--cloud);border-radius:8px;padding:8px;display:grid;gap:5px;min-width:0}
-.abx-portal-kpis small{overflow-wrap:anywhere}
-.abx-portal-kpis b{font-size:20px;line-height:1.2;color:var(--pink-deep)}
 /* Connect: scan an invoice, extract structured fields, then review */
 .abx-ocr-demo{display:grid;gap:12px;background:var(--frost)}
 .abx-ocr-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
@@ -1042,5 +1031,15 @@ p { margin: 0; }
 .abx-transcript p:nth-of-type(2) b{color:var(--steel)}
 .abx-voice-follow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .abx-voice-follow p{flex:0 0 100%;margin:0}
-@media(max-width:460px){.abx-portal-demo{grid-template-columns:38px minmax(0,1fr)}.abx-portal-side{padding:8px 4px}.abx-portal-side>b,.abx-portal-side>div span{display:none}.abx-portal-side>div{justify-content:center}.abx-ocr-columns{grid-template-columns:1fr}.abx-chat-top .abx-st,.abx-voice-profile .abx-st{white-space:normal}.abx-portal-kpis>div{padding:6px}}
+@media(max-width:460px){.abx-ocr-columns{grid-template-columns:1fr}.abx-chat-top .abx-st,.abx-voice-profile .abx-st{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.abx-new-demo [data-stage]{transition:none}.abx-demo-playing .abx-voice-bars i,.abx-demo-playing .abx-ocr-scan{animation:none!important}}
+
+/* Partner Portal: AI workflow rather than an application dashboard mockup. */
+.abx-portal-ai{display:grid;gap:12px;background:#fff}
+.abx-portal-ai-head{display:flex;align-items:center;gap:10px;background:var(--frost);border:1px solid var(--cloud);border-radius:10px;padding:12px}
+.abx-portal-ai-head>div{display:grid;gap:3px;flex:1;min-width:0}
+.abx-portal-ai-flow{display:grid;gap:4px}
+.abx-portal-ai-row{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--frost);font-weight:600}
+.abx-portal-ai-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:7px;background:var(--pink-tint);color:var(--pink-deep)}
+.abx-portal-ai .abx-au__explain{margin:0}
+.abx-portal-ai .abx-st{white-space:normal;text-align:center}
