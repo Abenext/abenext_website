@@ -1,0 +1,114 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% block abx_content %}
+<section class="abx-pricing-hero" aria-labelledby="pricing-title">
+	<svg class="abx-path abx-pricing-hero__path" viewBox="0 0 1440 420" fill="none" aria-hidden="true" preserveAspectRatio="none">
+		<path d="M-20 400 C 300 390, 420 260, 640 220 S 1100 80, 1460 40" stroke="#F2115C" stroke-width="2" stroke-linecap="round" opacity=".22"/>
+		<path d="M200 430 C 460 400, 600 300, 820 270 S 1200 160, 1460 140" stroke="#C20D49" stroke-width="1.2" stroke-linecap="round" opacity=".12" data-delay="250"/>
+	</svg>
+	<div class="abx-container abx-pricing-hero__inner">
+		<p class="abx-eyebrow" data-reveal>Pricing</p>
+		<h1 id="pricing-title" data-reveal>Powerful applications. <span class="abx-grad-text">Simple pricing.</span></h1>
+		<p class="abx-lead" data-reveal>Choose the complete application your business needs. One licence per application, per site.</p>
+		<div class="abx-pricing__toggles" id="abx-pricing-toggles" hidden>
+			<div class="abx-seg" role="group" aria-label="Billing period">
+				<button type="button" data-period="month" aria-pressed="true">Monthly</button>
+				<button type="button" data-period="year" aria-pressed="false">Yearly</button>
+			</div>
+			<div class="abx-seg" role="group" aria-label="Currency">
+				<button type="button" data-currency="PKR" aria-pressed="{{ 'true' if currency == 'PKR' else 'false' }}">PKR</button>
+				<button type="button" data-currency="USD" aria-pressed="{{ 'true' if currency == 'USD' else 'false' }}">USD</button>
+			</div>
+		</div>
+		<p class="abx-pricing__note">PKR for customers in Pakistan, USD everywhere else. Checkout confirms your currency.</p>
+	</div>
+</section>
+
+<section class="abx-pricing" aria-label="Products" data-currency="{{ currency }}" data-period="month">
+	<div class="abx-container abx-pricing__grid">
+		{% for p in products %}
+		<article class="abx-price-card{% if not p.available %} is-soon{% endif %}" data-reveal>
+			<div class="abx-price-card__top">
+				<span class="abx-chip-icon">{{ icon(p.icon, 22) }}</span>
+				<span class="abx-pill abx-pill--{{ 'ok' if p.available else 'off' }}">{{ "Available" if p.available else "Coming soon" }}</span>
+			</div>
+			<div>
+				<h2>{{ (p.name)|e }}</h2>
+				{% if p.summary %}<p class="abx-price-card__value">{{ (p.summary)|e }}</p>{% endif %}
+			</div>
+			{% if p.available %}
+			<form class="abx-price-card__form" action="/checkout" method="get">
+				<input type="hidden" name="period" value="month" data-period-input>
+				{% if p.plans|length > 1 %}
+				<fieldset class="abx-price-card__plans"><legend class="sr-only">Plan for {{ (p.name)|e }}</legend>
+					{% for pl in p.plans %}<label class="abx-period"><input type="radio" name="plan" value="{{ (pl.plan)|e }}"{% if loop.first %} checked{% endif %}><span><strong>{{ (pl.name)|e }}</strong></span></label>{% endfor %}
+				</fieldset>
+				{% else %}<input type="hidden" name="plan" value="{{ (p.first.plan)|e }}">{% endif %}
+				<div class="abx-price-card__price">
+					{% for pl in p.plans %}
+					<div data-plan-price="{{ (pl.plan)|e }}"{% if not loop.first %} hidden{% endif %}>
+						{% for cur in ["PKR", "USD"] %}{% for per in ["month", "year"] %}
+						{%- set amount = pl.prices[cur].get(per) -%}
+						<p data-cur="{{ cur }}" data-per="{{ per }}"{% if not (cur == currency and per == "month") %} hidden{% endif %}>
+							{% if amount %}<strong>{{ money(amount, cur) }}</strong><span>{{ "per month" if per == "month" else "per year" }} · one site</span>
+							{% else %}<strong class="abx-price-card__na">Not offered</strong><span>{{ "Monthly" if per == "month" else "Yearly" }} billing isn't available in {{ cur }}</span>{% endif %}
+						</p>
+						{% endfor %}{% endfor %}
+					</div>
+					{% endfor %}
+				</div>
+				{% if p.first.usage_labels %}
+				<ul class="abx-price-card__usage">
+					{% for label in p.first.usage_labels %}<li>{{ icon("check", 16) }}<span>{{ label }}</span></li>{% endfor %}
+				</ul>
+				{% endif %}
+				<div class="abx-price-card__cta">
+					{% if trial_days and p.first.allow_trial %}<button class="abx-btn abx-btn--primary" type="submit" name="mode" value="trial"><span>Start {{ trial_days }}-day free trial</span></button>{% endif %}
+					<button class="abx-btn abx-btn--{{ 'secondary' if trial_days and p.first.allow_trial else 'primary' }}" type="submit" name="mode" value="subscribe"><span>Subscribe</span></button>
+				</div>
+			</form>
+			{% else %}
+			<div class="abx-price-card__price"><p><strong class="abx-price-card__na">Not on sale yet</strong><span>Prices are published at release</span></p></div>
+			<div class="abx-price-card__cta"><a class="abx-btn abx-btn--secondary" href="/contact?interest=other"><span>Ask about early access</span></a></div>
+			{% endif %}
+		</article>
+		{% endfor %}
+	</div>
+</section>
+
+{% if compare_rows|length > 1 %}
+<section class="abx-section" aria-labelledby="compare-title">
+	<div class="abx-container">
+		<h2 id="compare-title" class="abx-pricing__h2">Compare what each plan includes</h2>
+		<p class="abx-pricing__sub">Usage allowances reset each month. Each application needs its own licence.</p>
+		<div class="abx-table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+			<table class="abx-table abx-table--compare">
+				<thead><tr><th scope="col">Included</th>{% for p in products %}<th scope="col">{{ (p.name)|replace("Abenext ", "")|e }}</th>{% endfor %}</tr></thead>
+				<tbody>{% for label, vals in compare_rows %}<tr><th scope="row">{{ label }}</th>{% for p in products %}<td>{{ vals[p.product] }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+{% endif %}
+
+<section class="abx-section abx-section--alt" aria-label="How licensing works">
+	<div class="abx-container abx-pricing__trust">
+		<div class="abx-trust"><span class="abx-chip-icon">{{ icon("shield-check", 20) }}</span><div><h3>Bound to your site</h3><p>Each licence activates on one ERPNext site with a single-use code.</p></div></div>
+		<div class="abx-trust"><span class="abx-chip-icon">{{ icon("database", 20) }}</span><div><h3>Your data stays yours</h3><p>If a licence lapses you can still view, report and export your records.</p></div></div>
+		<div class="abx-trust"><span class="abx-chip-icon">{{ icon("landmark", 20) }}</span><div><h3>Pay by bank transfer</h3><p>You get an invoice with bank details. The licence turns on when we confirm payment.</p></div></div>
+		<div class="abx-trust"><span class="abx-chip-icon">{{ icon("message-circle", 20) }}</span><div><h3>Questions first?</h3><p><a href="/contact">Book a consultation</a> and we'll help you choose.</p></div></div>
+	</div>
+</section>
+
+<section class="abx-section" aria-labelledby="faq-title">
+	<div class="abx-container abx-pricing__faq">
+		<h2 id="faq-title" class="abx-pricing__h2">Licensing questions</h2>
+		<details><summary>What does one licence cover?</summary><p>One complete application on one ERPNext site. Each Abenext application is licensed separately.</p></details>
+		{% if trial_days %}<details><summary>Is the free trial charged automatically?</summary><p>No. The {{ trial_days }}-day trial ends on its date and nothing is charged. You subscribe when you're ready. One trial per product.</p></details>{% endif %}
+		<details><summary>What happens if a payment is late?</summary><p>Everything keeps working during the grace period. After it, the application becomes read-only: you can still view, report and export, but not create or change records, until you renew. Your ERPNext itself is never affected.</p></details>
+		<details><summary>How do I pay?</summary><p>By bank transfer. Your invoice shows our bank details. Send us the transfer reference from your account and we confirm the payment.</p></details>
+		{% if terms.refund %}<details><summary>Can I cancel or get a refund?</summary><p>You can stop renewing at any time from your account. Refunds follow our <a href="{{ (terms.refund)|e }}">refund and cancellation policy</a>.</p></details>{% endif %}
+	</div>
+</section>
+{% endblock %}

@@ -13,6 +13,8 @@ def get_context(context):
 		raise frappe.Redirect
 	context.update(data)
 	context.money = money
+	context.terms = portal.terms_links()
+	context.request_id = frappe.generate_hash(length=24)
 	context.selected = (frappe.form_dict.get("product") or "").strip()
 	context.site_by_product = {lic["product"]: lic["site_domain"] for lic in data["licences"]}
 	return context

@@ -14,6 +14,14 @@ no_cache = 1
 
 
 def get_context(context):
+	if (
+		frappe.session.user != "Guest"
+		and not frappe.form_dict.get("redirect-to")
+		and frappe.session.data.user_type == "Website User"
+		and "abenext_server" in frappe.get_installed_apps()
+	):
+		frappe.local.flags.redirect_location = "/portal"
+		raise frappe.Redirect
 	frappe_login.get_context(context)  # raises a redirect when already signed in
 	base_context(
 		context,

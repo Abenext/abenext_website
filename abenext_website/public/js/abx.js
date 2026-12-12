@@ -480,6 +480,131 @@
 		fromHash(false);
 	}
 
+	/* ---------- Pricing: period and currency switches (/pricing) ---------- */
+	var pricing = $(".abx-pricing"), toggles = $("#abx-pricing-toggles");
+	if (pricing && toggles) {
+		toggles.hidden = false;
+		function applyPricing() {
+			var cur = pricing.dataset.currency, per = pricing.dataset.period;
+			$$("[data-cur]", pricing).forEach(function (el) { el.hidden = !(el.dataset.cur === cur && el.dataset.per === per); });
+			$$("[data-period-input]", pricing).forEach(function (el) { el.value = per; });
+			$$("[data-period]", toggles).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.period === per ? "true" : "false"); });
+			$$("[data-currency]", toggles).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.currency === cur ? "true" : "false"); });
+		}
+		toggles.addEventListener("click", function (e) {
+			var b = e.target.closest("button"); if (!b) return;
+			if (b.dataset.period) pricing.dataset.period = b.dataset.period;
+			if (b.dataset.currency) pricing.dataset.currency = b.dataset.currency;
+			applyPricing();
+		});
+		$$(".abx-price-card__plans input", pricing).forEach(function (r) {
+			r.addEventListener("change", function () {
+				var card = r.closest(".abx-price-card");
+				$$("[data-plan-price]", card).forEach(function (el) { el.hidden = el.dataset.planPrice !== r.value; });
+			});
+		});
+		applyPricing();
+	}
+
+	/* ---------- Checkout (/checkout): steps over the portal's own server functions ---------- */
+	var co = $("#abx-checkout");
+	if (co) {
+		var site = "", siteLater = false;
+		function step(n, quiet) {
+			co.dataset.step = n;
+			$$("[data-co-step]", co).forEach(function (s) { s.hidden = +s.dataset.coStep !== n; });
+			$$("[data-step-dot]").forEach(function (d) {
+				var k = +d.dataset.stepDot;
+				d.className = k < n ? "is-done" : k === n ? "is-current" : "";
+				if (k === n) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+			});
+			var h = $('[data-co-step="' + n + '"] h1', co); if (h && !quiet) { h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: canAnimate ? "smooth" : "auto" }); }
+		}
+		function coStatus(form, ok, msg) { portalStatus(form, ok, msg); }
+		function call(method, data) {
+			var body = new FormData(); Object.keys(data).forEach(function (k) { if (data[k] != null) body.append(k, data[k]); });
+			return fetch("/api/method/" + method, { method: "POST", credentials: "same-origin", headers: { "Accept": "application/json", "X-Frappe-CSRF-Token": co.dataset.csrf || "" }, body: body })
+				.then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+		}
+		function busy(form, on) { $$("button", form).forEach(function (b) { b.disabled = on; }); var s = $("button[type=submit]", form); if (s) s.classList.toggle("is-busy", on); }
+		function missing(form) {
+			var m = $$("[required]", form).filter(function (el) { return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim(); });
+			$$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+			m.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
+			if (m.length) { m[0].focus(); coStatus(form, false, "Please complete the highlighted fields."); }
+			return m.length > 0;
+		}
+		var later = $("[data-site-later]", co), siteInput = $("[data-site-input]", co), summarySite = $("[data-summary-site]");
+		function syncSite() {
+			siteLater = later && later.checked; site = siteLater ? "" : (siteInput ? siteInput.value.trim() : "");
+			if (siteInput) siteInput.disabled = siteLater;
+			if (summarySite) summarySite.textContent = site || "Not set yet";
+		}
+		if (later) later.addEventListener("change", syncSite);
+		if (siteInput) siteInput.addEventListener("input", syncSite);
+		syncSite();
+		$$("[data-co-period]").forEach(function (b) {
+			b.addEventListener("click", function () {
+				co.dataset.period = b.dataset.coPeriod;
+				$$("[data-co-period]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+				$$("[data-co-price]").forEach(function (x) { x.hidden = x.dataset.coPrice !== co.dataset.period; });
+			});
+		});
+		var back = $("[data-co-back]", co); if (back) back.addEventListener("click", function () { step(2); });
+
+		var forms = {
+			signup: function (form) {
+				var here = window.location.pathname + window.location.search;
+				return call("frappe.core.doctype.user.user.sign_up", { email: form.elements.email.value.trim(), full_name: form.elements.full_name.value.trim(), redirect_to: here }).then(function (res) {
+					var m = res.j.message;
+					if (res.ok && m && +m[0] === 1) { coStatus(form, true, "Check your email: the link sets your password and brings you back here."); return; }
+					if (res.ok && m && +m[0] === 0) { coStatus(form, false, String(m[1] || "") + ". Sign in instead, and we'll bring you back."); return; }
+					coStatus(form, false, serverMessage(res.j, "We couldn't create your account. Please try again."));
+				});
+			},
+			company: function (form) {
+				syncSite();
+				if (!siteLater && site && !/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(site.replace(/^https?:\/\//, "").split("/")[0])) {
+					siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, "Enter your ERPNext site's domain, for example erp.example.com."); return Promise.resolve();
+				}
+				if (!siteLater && !site) { siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, "Enter your site, or tick \"My site isn't ready yet\"."); return Promise.resolve(); }
+				if (co.dataset.hasCustomer === "1") { step(3); return Promise.resolve(); }
+				var d = {}; ["company_name", "country", "address_line", "city", "phone", "tax_id", "billing_email"].forEach(function (k) { if (form.elements[k]) d[k] = form.elements[k].value.trim(); });
+				return call("abenext_server.customer_portal.portal.register_account", d).then(function (res) {
+					if (res.ok) { co.dataset.hasCustomer = "1"; step(3); return; }
+					coStatus(form, false, serverMessage(res.j, "We couldn't save your company details. Please check them and try again."));
+				});
+			},
+			confirm: function (form) {
+				var mode = (form.querySelector("input[name=mode]:checked") || {}).value || "subscribe";
+				var terms = form.elements.accept_terms;
+				var d = { plan: co.dataset.plan, site_domain: site || null, accept_terms: terms && terms.checked ? 1 : 0, request_id: co.dataset.request };
+				if (mode === "subscribe") d.billing_period = co.dataset.period;
+				var method = "abenext_server.customer_portal.portal." + (mode === "trial" ? "start_trial" : "subscribe");
+				return call(method, d).then(function (res) {
+					if (res.ok) {
+						var m = res.j.message || {};
+						coStatus(form, true, mode === "trial" ? "Your trial has started. Taking you to your account…" : "Your invoice is ready. Taking you there…");
+						window.location.assign(m.invoice ? "/portal/invoice?name=" + encodeURIComponent(m.invoice) : "/portal");
+						return true;
+					}
+					coStatus(form, false, res.status === 403 ? "Your session has ended. Please sign in again." : serverMessage(res.j, "That didn't work. Please try again."));
+				});
+			}
+		};
+		$$("form[data-co]", co).forEach(function (form) {
+			form.addEventListener("submit", function (e) {
+				e.preventDefault();
+				if (missing(form)) return;
+				busy(form, true);
+				forms[form.dataset.co](form).then(function (leaving) { if (!leaving) busy(form, false); }, function () {
+					coStatus(form, false, "We couldn't reach the server. Please check your connection and try again."); busy(form, false);
+				});
+			});
+		});
+		step(+co.dataset.step || 1, true);
+	}
+
 	/* ---------- Colour and motion layer ---------- */
 
 	/* Status rows resolve one by one: "Checking" -> final state. Final state is in the HTML. */
