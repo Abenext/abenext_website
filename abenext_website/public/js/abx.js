@@ -265,6 +265,81 @@
 		});
 	}
 
+	/* ---------- Customer portal forms (/portal) ----------
+	   Each form names its server method in data-portal (a submit button may override it with data-method).
+	   Success: data-done="code" shows the activation code; data-next goes to that page; otherwise reload. */
+	function portalStatus(form, ok, msg) {
+		var st = $(".abx-status", form);
+		if (!st) { if (!ok) window.alert(msg); return; }
+		st.hidden = false;
+		st.className = "abx-status " + (ok ? "abx-status--ok" : "abx-status--err");
+		$(".abx-status__text", st).textContent = msg;
+		$(".abx-ico-ok", st).hidden = !ok; $(".abx-ico-err", st).hidden = ok;
+		st.focus();
+	}
+	function serverMessage(j, fallback) {
+		try {
+			if (j._server_messages) return JSON.parse(JSON.parse(j._server_messages)[0]).message.replace(/<[^>]+>/g, "");
+		} catch (x) {}
+		return (j && typeof j.exception === "string" && j.exception.split(": ").slice(1).join(": ")) || fallback;
+	}
+	$$("form[data-portal]").forEach(function (form) {
+		form.addEventListener("submit", function (e) {
+			e.preventDefault();
+			var submitter = e.submitter || $("button[type=submit]", form);
+			if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) return;
+			var missing = $$("[required]", form).filter(function (el) { return !String(el.value || "").trim(); });
+			$$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+			if (missing.length) {
+				missing.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
+				missing[0].focus();
+				portalStatus(form, false, "Please fill in the highlighted fields.");
+				return;
+			}
+			var method = (submitter && submitter.dataset.method) || form.dataset.portal;
+			var label = submitter && submitter.querySelector("span"), orig = label ? label.textContent : "";
+			$$("button", form).forEach(function (b) { b.disabled = true; });
+			if (label) label.textContent = "Working…";
+			fetch("/api/method/" + method, {
+				method: "POST",
+				headers: { "Accept": "application/json", "X-Frappe-CSRF-Token": form.dataset.csrf || "" },
+				body: new FormData(form), credentials: "same-origin"
+			}).then(function (r) {
+				return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+			}).then(function (res) {
+				if (!res.ok) {
+					var fallback = res.status === 403 ? "Your session has ended. Please sign in again." : "That didn't work. Please check the details and try again.";
+					portalStatus(form, false, serverMessage(res.j, fallback));
+					return;
+				}
+				var m = res.j.message || {};
+				if (form.dataset.done === "code" && m.code) {
+					var box = $(".abx-code", form);
+					$("[data-code]", box).textContent = m.code;
+					$("[data-code-site]", box).textContent = m.site_domain;
+					var st = $(".abx-status", form); if (st) st.hidden = true;
+					box.hidden = false;
+					$("[data-copy]", box).focus();
+					return;
+				}
+				portalStatus(form, true, "Done. Updating…");
+				window.location.assign(form.dataset.next || window.location.href);
+			}).catch(function () {
+				portalStatus(form, false, "We couldn't reach the server. Please check your connection and try again.");
+			}).then(function () {
+				$$("button", form).forEach(function (b) { b.disabled = false; });
+				if (label) label.textContent = orig;
+			});
+		});
+	});
+	$$("[data-copy]").forEach(function (btn) {
+		btn.addEventListener("click", function () {
+			var code = $("[data-code]", btn.closest(".abx-code")).textContent, label = btn.querySelector("span");
+			function done() { label.textContent = "Copied"; setTimeout(function () { label.textContent = "Copy"; }, 1800); }
+			if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+		});
+	});
+
 	/* ---------- Colour and motion layer ---------- */
 
 	/* Status rows resolve one by one: "Checking" -> final state. Final state is in the HTML. */

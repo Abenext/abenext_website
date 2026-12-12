@@ -1,0 +1,75 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% block abx_content %}
+<section class="abx-section abx-portal" aria-labelledby="sub-title">
+	<div class="abx-container">
+		<div class="abx-portal__head">
+			<div>
+				<p class="abx-eyebrow">Products</p>
+				<h1 id="sub-title">Choose a product</h1>
+				<p class="abx-lead">Each product is one complete application for one ERPNext site. Prices are in {{ (currency)|e }} and billed in advance.</p>
+			</div>
+			<div class="abx-portal__head-actions">
+				<a class="abx-btn abx-btn--secondary abx-btn--sm" href="/portal"><span>Back to your account</span></a>
+			</div>
+		</div>
+
+		{% if not catalogue %}
+		<div class="abx-portal__empty">
+			<span class="abx-chip-icon">{{ icon("circle-alert", 20) }}</span>
+			<div><p><strong>No products are available in {{ (currency)|e }} yet.</strong> Please contact us and we'll set up your subscription.</p>
+			<a class="abx-link" href="/contact"><span>Contact us</span>{{ icon("arrow-right", 18) }}</a></div>
+		</div>
+		{% endif %}
+
+		{% for product in catalogue %}
+		{%- set has_licence = product.product in products_with_licence -%}
+		<section class="abx-product{% if selected == product.product %} is-selected{% endif %}" id="{{ product.product }}" aria-labelledby="prod-{{ loop.index }}">
+			<div class="abx-product__head">
+				<h2 id="prod-{{ loop.index }}">{{ (product.name)|e }}</h2>
+				{% if product.summary %}<p>{{ (product.summary)|e }}</p>{% endif %}
+			</div>
+			<div class="abx-plans">
+				{% for plan in product.plans %}
+				{%- set fid = "f-" ~ plan.plan -%}
+				<form class="abx-plan" data-portal="abenext_server.customer_portal.portal.subscribe" data-csrf="{{ csrf_token }}" data-next="/portal" novalidate>
+					<input type="hidden" name="plan" value="{{ (plan.plan)|e }}">
+					<h3>{{ (plan.name)|e }}</h3>
+					<fieldset class="abx-plan__periods">
+						<legend class="sr-only">Billing period for {{ (plan.name)|e }}</legend>
+						{% for period, label in [("month", "Monthly"), ("year", "Yearly")] if plan.prices.get(period) %}
+						<label class="abx-period">
+							<input type="radio" name="billing_period" value="{{ period }}"{% if loop.first %} checked{% endif %}>
+							<span><strong>{{ money(plan.prices[period], currency) }}</strong> {{ "a month" if period == "month" else "a year" }}</span>
+						</label>
+						{% endfor %}
+					</fieldset>
+					{% if plan.included_usage %}
+					<ul class="abx-plan__usage">
+						{% for meter, qty in plan.included_usage.items() %}<li>{{ icon("check", 16) }}<span>{{ qty }} {{ (meter.split(".")[-1].replace("_", " "))|e }} a month included</span></li>{% endfor %}
+					</ul>
+					{% endif %}
+					<div class="abx-field">
+						<label for="{{ fid }}-site">Your ERPNext site</label>
+						<input id="{{ fid }}-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com" maxlength="253" value="{{ (site_by_product.get(product.product) or '')|e }}" required>
+					</div>
+					<div class="abx-status" role="status" aria-live="polite" tabindex="-1" hidden>
+						<span class="abx-ico-ok">{{ icon("check", 20) }}</span><span class="abx-ico-err" hidden>{{ icon("circle-alert", 20) }}</span>
+						<span class="abx-status__text"></span>
+					</div>
+					<div class="abx-plan__actions">
+						<button class="abx-btn abx-btn--primary" type="submit"><span>Subscribe</span>{{ icon("arrow-right", 18) }}</button>
+						{% if plan.allow_trial and trial_days and not has_licence %}
+						<button class="abx-btn abx-btn--secondary" type="submit" data-method="abenext_server.customer_portal.portal.start_trial"><span>Try free for {{ trial_days }} days</span></button>
+						{% endif %}
+					</div>
+					<p class="abx-plan__fine">Subscribing creates your first invoice now. Your licence turns on when the payment is confirmed{% if has_licence %}. A running trial continues until its end date{% endif %}.</p>
+				</form>
+				{% endfor %}
+			</div>
+		</section>
+		{% endfor %}
+	</div>
+</section>
+{% endblock %}
