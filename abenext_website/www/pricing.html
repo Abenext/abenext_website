@@ -31,12 +31,19 @@
 		<article class="abx-price-card{% if not p.available %} is-soon{% endif %}" data-reveal>
 			<div class="abx-price-card__top">
 				<span class="abx-chip-icon">{{ icon(p.icon, 22) }}</span>
-				<span class="abx-pill abx-pill--{{ 'ok' if p.available else 'off' }}">{{ "Available" if p.available else "Coming soon" }}</span>
+				<span class="abx-pill abx-pill--{{ 'ok' if p.released else 'off' }}">{{ "Available" if p.released else "Coming soon" }}</span>
 			</div>
 			<div>
 				<h2>{{ (p.name)|e }}</h2>
 				{% if p.summary %}<p class="abx-price-card__value">{{ (p.summary)|e }}</p>{% endif %}
 			</div>
+			{%- macro highlights(p) -%}
+			{% if p.highlights %}
+			<ul class="abx-price-card__usage abx-price-card__features">
+				{% for h in p.highlights %}{% set planned = h.lower().startswith("planned:") %}<li class="{{ 'is-planned' if planned else '' }}">{{ icon("clock" if planned else "check", 16) }}<span>{{ (h)|e }}</span></li>{% endfor %}
+			</ul>
+			{% endif %}
+			{%- endmacro -%}
 			{% if p.available %}
 			<form class="abx-price-card__form" action="/checkout" method="get">
 				<input type="hidden" name="period" value="month" data-period-input>
@@ -58,6 +65,7 @@
 					</div>
 					{% endfor %}
 				</div>
+				{{ highlights(p) }}
 				{% if p.first.usage_labels %}
 				<ul class="abx-price-card__usage">
 					{% for label in p.first.usage_labels %}<li>{{ icon("check", 16) }}<span>{{ label }}</span></li>{% endfor %}
@@ -68,8 +76,13 @@
 					<button class="abx-btn abx-btn--{{ 'secondary' if trial_days and p.first.allow_trial else 'primary' }}" type="submit" name="mode" value="subscribe"><span>Subscribe</span></button>
 				</div>
 			</form>
+			{% elif p.released %}
+			<div class="abx-price-card__price"><p><strong class="abx-price-card__na">Pricing on request</strong><span>Talk to us about your site and usage</span></p></div>
+			{{ highlights(p) }}
+			<div class="abx-price-card__cta"><a class="abx-btn abx-btn--primary" href="/contact?interest=other"><span>Ask for a quote</span></a></div>
 			{% else %}
 			<div class="abx-price-card__price"><p><strong class="abx-price-card__na">Not on sale yet</strong><span>Prices are published at release</span></p></div>
+			{{ highlights(p) }}
 			<div class="abx-price-card__cta"><a class="abx-btn abx-btn--secondary" href="/contact?interest=other"><span>Ask about early access</span></a></div>
 			{% endif %}
 		</article>

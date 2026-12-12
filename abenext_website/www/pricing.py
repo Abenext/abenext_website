@@ -42,7 +42,7 @@ def get_context(context):
 	context.currency = (
 		frappe.db.get_value("Customer", customer, "default_currency") if customer else None
 	) or "PKR"
-	rows = [("One site per licence", {p["product"]: ("Yes" if p["available"] else "At release") for p in products})]
+	rows = [("One site per licence", {p["product"]: ("Yes" if p["released"] else "At release") for p in products})]
 	for meter, label, div in METERS:
 		vals = {}
 		for p in products:
