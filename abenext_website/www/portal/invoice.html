@@ -14,7 +14,7 @@
 				</p>
 			</div>
 			<div class="abx-portal__head-actions">
-				<a class="abx-btn abx-btn--secondary abx-btn--sm" href="/printview?doctype=Sales%20Invoice&amp;name={{ invoice.name|urlencode }}" target="_blank" rel="noopener"><span>Print or save as PDF</span></a>
+				<a class="abx-btn abx-btn--secondary abx-btn--sm" href="/api/method/abenext_server.customer_portal.portal.invoice_pdf?name={{ invoice.name|urlencode }}"><span>Download PDF</span></a>
 				<a class="abx-btn abx-btn--secondary abx-btn--sm" href="/portal"><span>Back to your account</span></a>
 			</div>
 		</div>
