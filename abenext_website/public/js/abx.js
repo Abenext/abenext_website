@@ -340,6 +340,146 @@
 		});
 	});
 
+	/* ---------- Sign in / create account (/login) ----------
+	   Posts to Frappe's own endpoints: login (with two-factor), sign_up, reset_password, send_login_link. */
+	var auth = $("#abx-auth");
+	if (auth) {
+		var authStatus = $("#auth-status", auth), tabs = $(".abx-auth__tabs", auth), tmpId = null;
+		function say(ok, msg) {
+			if (!msg) { authStatus.hidden = true; return; }
+			authStatus.hidden = false;
+			authStatus.className = "abx-status " + (ok ? "abx-status--ok" : "abx-status--err");
+			$(".abx-status__text", authStatus).textContent = msg;
+			$(".abx-ico-ok", authStatus).hidden = !ok; $(".abx-ico-err", authStatus).hidden = ok;
+		}
+		function show(view, focus) {
+			if (!$('[data-panel="' + view + '"]', auth)) view = "login";
+			$$("[data-panel]", auth).forEach(function (p) { p.hidden = p.dataset.panel !== view; });
+			if (tabs) {
+				tabs.dataset.active = view === "signup" ? "signup" : "login";
+				$$("[role=tab]", tabs).forEach(function (t) {
+					var on = t.dataset.view === tabs.dataset.active;
+					t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+				});
+				tabs.hidden = view === "otp";
+			}
+			say(true, "");
+			if (focus !== false) { var f = $('[data-panel="' + view + '"] input', auth); if (f) f.focus(); }
+		}
+		function redirectTarget(data) {
+			var q = new URLSearchParams(window.location.search).get("redirect-to") || "";
+			var safe = q && q.charAt(0) === "/" && q.charAt(1) !== "/" ? q : "";
+			if (safe) return safe;
+			if (data.message === "No App") return auth.dataset.home || data.home_page || "/";
+			return data.home_page || "/app";
+		}
+		function messageFrom(j, fallback) {
+			try {
+				if (j._server_messages) return JSON.parse(JSON.parse(j._server_messages)[0]).message.replace(/<[^>]+>/g, "");
+			} catch (x) {}
+			return fallback;
+		}
+		function post(method, data) {
+			var body = new URLSearchParams();
+			Object.keys(data).forEach(function (k) { if (data[k] != null) body.append(k, data[k]); });
+			return fetch("/api/method/" + method, {
+				method: "POST", credentials: "same-origin",
+				headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+				body: body.toString()
+			}).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+		}
+		var handlers = {
+			login: function (d) {
+				return post("login", { usr: d.usr.trim(), pwd: d.pwd }).then(function (res) {
+					if (res.ok && res.j.verification && res.j.message !== "Logged In") {
+						tmpId = res.j.tmp_id;
+						var v = res.j.verification;
+						$("[data-otp-prompt]", auth).textContent = v.prompt || (v.method === "OTP App" ? "Enter the code from your authenticator app." : "Enter the verification code we sent you.");
+						var qr = $("[data-otp-qr]", auth);
+						if (v.setup && v.qrcode) { qr.innerHTML = v.qrcode; qr.hidden = false; } else { qr.hidden = true; }
+						show("otp"); return;
+					}
+					if (res.ok && (res.j.message === "Logged In" || res.j.message === "No App")) {
+						say(true, "Signed in. Taking you there…");
+						window.location.assign(redirectTarget(res.j)); return true;
+					}
+					say(false, res.status === 401 || res.status === 417 ? "That email and password don't match." : res.status === 429 ? "Too many attempts. Please wait a few minutes and try again." : messageFrom(res.j, "We couldn't sign you in. Please try again."));
+				});
+			},
+			otp: function (d) {
+				return post("login", { cmd: "login", otp: d.otp.trim(), tmp_id: tmpId }).then(function (res) {
+					if (res.ok && (res.j.message === "Logged In" || res.j.message === "No App")) {
+						say(true, "Verified. Taking you there…"); window.location.assign(redirectTarget(res.j)); return true;
+					}
+					say(false, messageFrom(res.j, "That code didn't work. Please try again."));
+				});
+			},
+			signup: function (d) {
+				return post("frappe.core.doctype.user.user.sign_up", { email: d.email.trim(), full_name: d.full_name.trim(), redirect_to: auth.dataset.home || "/" }).then(function (res) {
+					var m = res.j.message;
+					if (res.ok && m && +m[0] === 1) { say(true, (m[1] || "Please check your email to finish creating your account.").replace(/<[^>]+>/g, "")); return; }
+					if (res.ok && m && +m[0] === 0) { say(false, String(m[1] || "").replace(/<[^>]+>/g, "") + (String(m[1]).indexOf("Already") === 0 ? " Sign in, or reset your password." : "")); return; }
+					say(false, res.status === 429 ? "Too many sign-ups from this connection. Please try again later." : messageFrom(res.j, "We couldn't create your account. Please try again."));
+				});
+			},
+			forgot: function (d) {
+				return post("frappe.core.doctype.user.user.reset_password", { user: d.user.trim() }).then(function (res) {
+					if (res.status === 429) { say(false, "Too many requests. Please try again later."); return; }
+					say(true, "If an account exists for that email, we've sent a link to reset the password.");
+				});
+			},
+			"email-link": function (d) {
+				return post("frappe.www.login.send_login_link", { email: d.email.trim() }).then(function (res) {
+					if (res.status === 429) { say(false, "Too many requests. Please try again later."); return; }
+					say(true, "If an account exists for that email, we've sent a sign-in link.");
+				});
+			}
+		};
+		$$("form[data-action]", auth).forEach(function (form) {
+			form.addEventListener("submit", function (e) {
+				e.preventDefault();
+				var missing = $$("[required]", form).filter(function (el) { return !el.value.trim(); });
+				$$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+				if (missing.length) { missing.forEach(function (el) { el.setAttribute("aria-invalid", "true"); }); missing[0].focus(); say(false, "Please fill in the highlighted fields."); return; }
+				var email = form.querySelector("input[type=email]");
+				if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { email.setAttribute("aria-invalid", "true"); email.focus(); say(false, "Please enter a valid email address."); return; }
+				var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
+				var btn = $(".abx-auth__submit", form); btn.disabled = true; btn.classList.add("is-busy");
+				handlers[form.dataset.action](data).then(function (leaving) {
+					if (!leaving) { btn.disabled = false; btn.classList.remove("is-busy"); }
+				}, function () {
+					say(false, "We couldn't reach the server. Please check your connection and try again.");
+					btn.disabled = false; btn.classList.remove("is-busy");
+				});
+			});
+		});
+		$$("[data-view]", auth).forEach(function (el) {
+			el.addEventListener("click", function (e) {
+				e.preventDefault();
+				var v = el.dataset.view; history.replaceState(null, "", "#" + v); show(v);
+			});
+		});
+		if (tabs) tabs.addEventListener("keydown", function (e) {
+			if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+			var next = tabs.dataset.active === "login" ? "signup" : "login";
+			history.replaceState(null, "", "#" + next); show(next, false); $('[data-view="' + next + '"]', tabs).focus();
+		});
+		$$("[data-toggle-pwd]", auth).forEach(function (b) {
+			b.addEventListener("click", function () {
+				var input = doc.getElementById(b.dataset.togglePwd), on = input.type === "password";
+				input.type = on ? "text" : "password"; input.setAttribute("data-pwd", "1");
+				b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", on ? "true" : "false");
+				b.setAttribute("aria-label", on ? "Hide password" : "Show password");
+			});
+		});
+		function fromHash(focus) {
+			var v = (window.location.hash || "#login").slice(1);
+			show(v === "signup" && auth.dataset.signup !== "1" ? "login" : v, focus);
+		}
+		window.addEventListener("hashchange", function () { fromHash(true); });
+		fromHash(false);
+	}
+
 	/* ---------- Colour and motion layer ---------- */
 
 	/* Status rows resolve one by one: "Checking" -> final state. Final state is in the HTML. */

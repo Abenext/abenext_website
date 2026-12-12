@@ -23,7 +23,13 @@
 			</div>
 		</div>
 
-		{% if not customer %}
+		{% if not customer and is_staff %}
+		<div class="abx-portal__empty">
+			<span class="abx-chip-icon">{{ icon("circle-alert", 20) }}</span>
+			<div><p><strong>This is a staff account.</strong> The customer portal is for customer accounts. Manage licences, plans and payment notices in Desk, or sign in with a customer email to test the portal.</p>
+			<a class="abx-link" href="/app/abenext-product-licence"><span>Open licences in Desk</span>{{ icon("arrow-right", 18) }}</a></div>
+		</div>
+		{% elif not customer %}
 		<form class="abx-form abx-portal__setup" data-portal="abenext_server.customer_portal.portal.register_account" data-csrf="{{ csrf_token }}" novalidate>
 			{{ status("setup") }}
 			<div class="abx-field abx-field--full">
