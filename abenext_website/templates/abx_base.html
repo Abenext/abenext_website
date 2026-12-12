@@ -24,11 +24,11 @@
 </head>
 <body class="{{ abx_body_class or '' }}">
 	<a class="abx-skip" href="#main">Skip to content</a>
-	{% include "abenext_website/templates/includes/abx_header.html" %}
+	{% block abx_header %}{% include "abenext_website/templates/includes/abx_header.html" %}{% endblock %}
 	<main id="main" tabindex="-1">
 		{% block abx_content %}{% endblock %}
 	</main>
-	{% include "abenext_website/templates/includes/abx_footer.html" %}
+	{% block abx_footer %}{% include "abenext_website/templates/includes/abx_footer.html" %}{% endblock %}
 	<script src="/assets/abenext_website/js/abx.js?v={{ abx_v }}" defer></script>
 </body>
 </html>

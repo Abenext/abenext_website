@@ -1,0 +1,173 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% block abx_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block abx_header %}
+<header class="abx-auth-top">
+	<a class="abx-auth-top__logo" href="/" aria-label="Abenext home"><img src="/assets/abenext_website/images/abenext-logo.png" alt="Abenext" width="170" height="48"></a>
+	<a class="abx-link abx-auth-top__back" href="/" aria-label="Back to website"><span>Back to website</span>{{ icon("arrow-right", 16) }}</a>
+</header>
+{% endblock %}
+
+{% block abx_footer %}{% endblock %}
+
+{% block abx_content %}
+<section class="abx-auth" aria-labelledby="auth-title">
+	<div class="abx-auth__stage" aria-hidden="true">
+		<span class="abx-auth__aurora abx-auth__aurora--a"></span>
+		<span class="abx-auth__aurora abx-auth__aurora--b"></span>
+		<span class="abx-auth__grid"></span>
+		<svg class="abx-path abx-auth__path" viewBox="0 0 900 900" fill="none" preserveAspectRatio="xMidYMid slice">
+			<defs>
+				<linearGradient id="abx-auth-grad" x1="0" y1="1" x2="1" y2="0">
+					<stop offset="0" stop-color="#F2115C" stop-opacity="0"/>
+					<stop offset=".35" stop-color="#F2115C" stop-opacity=".7"/>
+					<stop offset="1" stop-color="#C20D49"/>
+				</linearGradient>
+			</defs>
+			<path id="abx-auth-line" d="M-20 820 C 200 800, 260 640, 380 520 S 620 260, 920 160" stroke="url(#abx-auth-grad)" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+			<path d="M60 900 C 280 860, 380 700, 470 600 S 700 380, 920 330" stroke="#C20D49" stroke-width="1.4" stroke-linecap="round" opacity=".22" data-delay="300"/>
+			<path d="M-40 700 C 140 690, 200 600, 280 500 S 460 300, 700 230" stroke="#33445F" stroke-width="1" stroke-linecap="round" opacity=".14" data-delay="500"/>
+			<circle class="abx-signal" r="5" cx="0" cy="0" opacity="0">
+				<animateMotion dur="6s" begin="1.4s" repeatCount="indefinite" rotate="auto"><mpath href="#abx-auth-line"/></animateMotion>
+				<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6s" begin="1.4s" repeatCount="indefinite"/>
+			</circle>
+		</svg>
+	</div>
+
+	<div class="abx-auth__wrap">
+		<div class="abx-auth__story">
+			<p class="abx-eyebrow">Abenext account</p>
+			<h1 class="abx-auth__headline">Everything you run on Abenext, <span class="abx-grad-text">in one place.</span></h1>
+			<p class="abx-lead">Licences, subscriptions, invoices and activation codes for your ERPNext sites, with your data staying in your own system.</p>
+			<ul class="abx-auth__chips" aria-hidden="true">
+				<li class="abx-auth__chip"><span class="abx-chip-icon">{{ icon("key-round", 18) }}</span><span><strong>Licence</strong><em><i class="abx-dot abx-dot--ok"></i>Active</em></span></li>
+				<li class="abx-auth__chip"><span class="abx-chip-icon">{{ icon("receipt-text", 18) }}</span><span><strong>Invoice</strong><em><i class="abx-dot abx-dot--ok"></i>Paid</em></span></li>
+				<li class="abx-auth__chip"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><span><strong>Activation</strong><em><i class="abx-dot abx-dot--pink"></i>Bound to your site</em></span></li>
+			</ul>
+			<p class="abx-auth__note">Illustrative. Your own account shows your real records.</p>
+		</div>
+
+		<div class="abx-auth__card" id="abx-auth" data-home="{{ portal_home }}" data-signup="{{ 0 if disable_signup else 1 }}" data-link="{{ 1 if login_with_email_link else 0 }}">
+			<div class="abx-auth__card-inner">
+				{% if not disable_signup %}
+				<div class="abx-auth__tabs" role="tablist" aria-label="Account">
+					<button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true" data-view="login">Sign in</button>
+					<button type="button" role="tab" id="tab-signup" aria-controls="panel-signup" aria-selected="false" tabindex="-1" data-view="signup">Create account</button>
+					<span class="abx-auth__tabs-ink" aria-hidden="true"></span>
+				</div>
+				{% endif %}
+
+				<div class="abx-status" id="auth-status" role="status" aria-live="polite" tabindex="-1" hidden>
+					<span class="abx-ico-ok">{{ icon("check", 20) }}</span><span class="abx-ico-err" hidden>{{ icon("circle-alert", 20) }}</span>
+					<span class="abx-status__text"></span>
+				</div>
+
+				<!-- Sign in -->
+				<section class="abx-auth__panel" id="panel-login" role="tabpanel" aria-labelledby="{{ 'tab-login' if not disable_signup else 'auth-title' }}" data-panel="login">
+					<h2 id="auth-title" class="abx-auth__title">Welcome back</h2>
+					<p class="abx-auth__sub">Sign in to your Abenext account.</p>
+					{% if not disable_user_pass_login %}
+					<form class="abx-auth__form" data-action="login" novalidate>
+						<div class="abx-field abx-field--icon">
+							<label for="a-usr">{{ login_label or "Email" }}</label>
+							<span class="abx-field__ico">{{ icon("mail", 18) }}</span>
+							<input id="a-usr" name="usr" type="text" autocomplete="username" inputmode="email" spellcheck="false" required>
+						</div>
+						<div class="abx-field abx-field--icon">
+							<label for="a-pwd">Password</label>
+							<span class="abx-field__ico">{{ icon("lock", 18) }}</span>
+							<input id="a-pwd" name="pwd" type="password" autocomplete="current-password" required>
+							<button type="button" class="abx-field__toggle" data-toggle-pwd="a-pwd" aria-label="Show password" aria-pressed="false">Show</button>
+						</div>
+						<div class="abx-auth__row">
+							<a href="#forgot" class="abx-auth__minor" data-view="forgot">Forgot password?</a>
+							{% if login_with_email_link %}<a href="#email-link" class="abx-auth__minor" data-view="email-link">Email me a sign-in link</a>{% endif %}
+						</div>
+						<button class="abx-btn abx-btn--primary abx-auth__submit" type="submit"><span>Sign in</span>{{ icon("arrow-right", 18) }}</button>
+					</form>
+					{% endif %}
+					{% if provider_logins %}
+					<div class="abx-auth__or"><span>or continue with</span></div>
+					<div class="abx-auth__social">
+						{% for p in provider_logins %}<a class="abx-btn abx-btn--secondary" href="{{ p.auth_url }}">{{ p.icon or "" }}<span>{{ (p.provider_name)|e }}</span></a>{% endfor %}
+					</div>
+					{% endif %}
+				</section>
+
+				<!-- Two-factor -->
+				<section class="abx-auth__panel" data-panel="otp" hidden>
+					<h2 class="abx-auth__title">Check your second factor</h2>
+					<p class="abx-auth__sub" data-otp-prompt>Enter the verification code.</p>
+					<div class="abx-auth__qr" data-otp-qr hidden></div>
+					<form class="abx-auth__form" data-action="otp" novalidate>
+						<div class="abx-field abx-field--icon">
+							<label for="a-otp">Verification code</label>
+							<span class="abx-field__ico">{{ icon("shield-check", 18) }}</span>
+							<input id="a-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+						</div>
+						<button class="abx-btn abx-btn--primary abx-auth__submit" type="submit"><span>Verify</span>{{ icon("arrow-right", 18) }}</button>
+					</form>
+				</section>
+
+				{% if not disable_signup %}
+				<!-- Create account -->
+				<section class="abx-auth__panel" id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" data-panel="signup" hidden>
+					<h2 class="abx-auth__title">Create your account</h2>
+					<p class="abx-auth__sub">We'll email you a link to set your password.</p>
+					<form class="abx-auth__form" data-action="signup" novalidate>
+						<div class="abx-field abx-field--icon">
+							<label for="s-name">Full name</label>
+							<span class="abx-field__ico">{{ icon("users", 18) }}</span>
+							<input id="s-name" name="full_name" type="text" autocomplete="name" maxlength="140" required>
+						</div>
+						<div class="abx-field abx-field--icon">
+							<label for="s-email">Work email</label>
+							<span class="abx-field__ico">{{ icon("mail", 18) }}</span>
+							<input id="s-email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="140" required>
+						</div>
+						<button class="abx-btn abx-btn--primary abx-auth__submit" type="submit"><span>Create account</span>{{ icon("arrow-right", 18) }}</button>
+						<p class="abx-auth__fine">By creating an account you agree that we use these details to set up your account and send you invoices.</p>
+					</form>
+				</section>
+				{% endif %}
+
+				<!-- Forgot password -->
+				<section class="abx-auth__panel" data-panel="forgot" hidden>
+					<h2 class="abx-auth__title">Reset your password</h2>
+					<p class="abx-auth__sub">Enter your email and we'll send you a reset link.</p>
+					<form class="abx-auth__form" data-action="forgot" novalidate>
+						<div class="abx-field abx-field--icon">
+							<label for="f-email">Email</label>
+							<span class="abx-field__ico">{{ icon("mail", 18) }}</span>
+							<input id="f-email" name="user" type="email" autocomplete="email" spellcheck="false" required>
+						</div>
+						<button class="abx-btn abx-btn--primary abx-auth__submit" type="submit"><span>Send reset link</span>{{ icon("send", 18) }}</button>
+						<a href="#login" class="abx-auth__minor abx-auth__back" data-view="login">Back to sign in</a>
+					</form>
+				</section>
+
+				{% if login_with_email_link %}
+				<section class="abx-auth__panel" data-panel="email-link" hidden>
+					<h2 class="abx-auth__title">Sign in with an email link</h2>
+					<p class="abx-auth__sub">We'll email you a link that signs you in.</p>
+					<form class="abx-auth__form" data-action="email-link" novalidate>
+						<div class="abx-field abx-field--icon">
+							<label for="l-email">Email</label>
+							<span class="abx-field__ico">{{ icon("mail", 18) }}</span>
+							<input id="l-email" name="email" type="email" autocomplete="email" spellcheck="false" required>
+						</div>
+						<button class="abx-btn abx-btn--primary abx-auth__submit" type="submit"><span>Send link</span>{{ icon("send", 18) }}</button>
+						<a href="#login" class="abx-auth__minor abx-auth__back" data-view="login">Back to sign in</a>
+					</form>
+				</section>
+				{% endif %}
+
+				<noscript><p class="abx-auth__fine">Please turn on JavaScript to sign in.</p></noscript>
+			</div>
+			<p class="abx-auth__help">New to Abenext? <a class="abx-link" href="/contact"><span>Book a consultation</span>{{ icon("arrow-right", 16) }}</a></p>
+		</div>
+	</div>
+</section>
+{% endblock %}
