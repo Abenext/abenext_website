@@ -55,10 +55,11 @@
 					</div>
 				</li>
 				<li class="abx-nav__item"><a class="abx-nav__link" href="/#industries">Industries</a></li>
-				<li class="abx-nav__item"><a class="abx-nav__link" href="/#projects">Projects</a></li>
+				<li class="abx-nav__item"><a class="abx-nav__link" href="/pricing"{% if abx_path == "/pricing" %} aria-current="page"{% endif %}>Pricing</a></li>
 				<li class="abx-nav__item"><a class="abx-nav__link" href="/#why-abenext">About</a></li>
 			</ul>
 		</nav>
+		<a class="abx-nav__link abx-header__signin" href="/login">Sign in</a>
 		<a class="abx-btn abx-btn--primary abx-btn--sm abx-header__cta" href="/contact"><span>Book a consultation</span></a>
 		<button class="abx-burger" type="button" aria-expanded="false" aria-controls="abx-mobile" aria-label="Open menu">
 			<span class="abx-ico-open">{{ icon("menu", 22) }}</span><span class="abx-ico-close" hidden>{{ icon("x", 22) }}</span>
@@ -81,8 +82,10 @@
 			</div>
 		</details>
 		<a href="/#industries">Industries</a>
+		<a href="/pricing">Pricing</a>
 		<a href="/#projects">Projects</a>
 		<a href="/#why-abenext">About</a>
+		<a href="/login">Sign in</a>
 		<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span></a>
 	</div>
 </header>

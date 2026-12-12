@@ -18,7 +18,7 @@
 				<p class="abx-portal__who">Signed in as {{ (user_email)|e }}{% if customer %} · Billing in {{ (currency)|e }}{% endif %}</p>
 			</div>
 			<div class="abx-portal__head-actions">
-				{% if customer %}<a class="abx-btn abx-btn--primary abx-btn--sm" href="/portal/subscribe"><span>Add a product</span>{{ icon("plus", 18) }}</a>{% endif %}
+				{% if customer %}<a class="abx-btn abx-btn--primary abx-btn--sm" href="/pricing"><span>Add a product</span>{{ icon("plus", 18) }}</a>{% endif %}
 				<a class="abx-btn abx-btn--secondary abx-btn--sm" href="/api/method/web_logout"><span>Sign out</span>{{ icon("log-out", 18) }}</a>
 			</div>
 		</div>

@@ -1,0 +1,128 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{% macro status() -%}
+<div class="abx-status" role="status" aria-live="polite" tabindex="-1" hidden>
+	<span class="abx-ico-ok">{{ icon("check", 20) }}</span><span class="abx-ico-err" hidden>{{ icon("circle-alert", 20) }}</span>
+	<span class="abx-status__text"></span>
+</div>
+{%- endmacro %}
+
+{% block abx_content %}
+<section class="abx-section abx-portal abx-checkout" aria-labelledby="co-title">
+	<div class="abx-container">
+	{% if not ok %}
+		<div class="abx-portal__empty">
+			<span class="abx-chip-icon">{{ icon("circle-alert", 20) }}</span>
+			<div><h1 id="co-title" class="abx-checkout__h1">This plan isn't available</h1><p>Choose a product on the pricing page.</p>
+			<a class="abx-link" href="/pricing"><span>See pricing</span>{{ icon("arrow-right", 18) }}</a></div>
+		</div>
+	{% else %}
+		<ol class="abx-steps-bar" aria-label="Checkout steps" id="abx-co-steps">
+			<li data-step-dot="1"><span>1</span><em>Account</em></li>
+			<li data-step-dot="2"><span>2</span><em>Company and site</em></li>
+			<li data-step-dot="3"><span>3</span><em>Confirm</em></li>
+		</ol>
+
+		<div class="abx-checkout__grid">
+			<div class="abx-checkout__main" id="abx-checkout" data-step="{{ step }}" data-plan="{{ (plan.name)|e }}" data-period="{{ period }}" data-csrf="{{ csrf_token }}" data-request="{{ request_id }}" data-has-customer="{{ 1 if customer else 0 }}">
+			{% if is_staff %}
+				<div class="abx-portal__empty"><span class="abx-chip-icon">{{ icon("circle-alert", 20) }}</span><div><h1 id="co-title" class="abx-checkout__h1">This is a staff account</h1><p>Checkout is for customer accounts. Sign in with a customer email to buy, or manage licences in Desk.</p></div></div>
+			{% else %}
+				<!-- Step 1 -->
+				<section class="abx-co-step" data-co-step="1"{% if step != 1 %} hidden{% endif %}>
+					<p class="abx-co-step__eyebrow">Step 1 of 3</p>
+					<h1 id="co-title" class="abx-checkout__h1">Create your account</h1>
+					<p class="abx-checkout__sub">Already have one? <a href="/login?redirect-to={{ here|urlencode }}">Sign in</a> and we'll bring you back here.</p>
+					<form class="abx-form abx-co-form" data-co="signup" novalidate>
+						{{ status() }}
+						<div class="abx-field"><label for="c-name">Full name</label><input id="c-name" name="full_name" type="text" autocomplete="name" maxlength="140" required></div>
+						<div class="abx-field"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="140" required></div>
+						<div class="abx-form__foot"><p>We email you a link to set your password. It brings you back to this checkout with your plan selected.</p>
+						<button class="abx-btn abx-btn--primary" type="submit"><span>Create account</span>{{ icon("arrow-right", 18) }}</button></div>
+					</form>
+				</section>
+
+				<!-- Step 2 -->
+				<section class="abx-co-step" data-co-step="2"{% if step != 2 %} hidden{% endif %}>
+					<p class="abx-co-step__eyebrow">Step 2 of 3</p>
+					<h1 class="abx-checkout__h1"{% if step == 2 %} id="co-title"{% endif %}>Company and site</h1>
+					{% if unpaid %}
+					<div class="abx-status abx-status--err"><span>{{ icon("circle-alert", 20) }}</span><span class="abx-status__text">Invoice {{ unpaid }} is still open. Please <a href="/portal/invoice?name={{ unpaid|urlencode }}">pay it</a> before starting another subscription. A free trial is still possible.</span></div>
+					{% endif %}
+					<form class="abx-form abx-co-form" data-co="company" novalidate>
+						{{ status() }}
+						{% if customer %}
+						<div class="abx-field abx-field--full"><p class="abx-co-onfile">{{ icon("check", 18) }}<span>Invoices go to <strong>{{ (customer_name)|e }}</strong>, billed in {{ currency }}. <a href="/portal">Your account</a></span></p></div>
+						{% else %}
+						<p class="abx-field abx-field--full abx-checkout__sub">Who we invoice. Your billing currency is PKR in Pakistan and USD elsewhere.</p>
+						<div class="abx-field"><label for="c-co">Legal company name</label><input id="c-co" name="company_name" type="text" autocomplete="organization" maxlength="140" required></div>
+						<div class="abx-field"><label for="c-country">Billing country</label><select id="c-country" name="country" required>{% for c in countries %}<option value="{{ c }}"{% if c == "Pakistan" %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+						<div class="abx-field abx-field--full"><label for="c-addr">Billing address</label><input id="c-addr" name="address_line" type="text" autocomplete="street-address" maxlength="140" required></div>
+						<div class="abx-field"><label for="c-city">City</label><input id="c-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required></div>
+						<div class="abx-field"><label for="c-phone">Phone <span>(optional)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+						<div class="abx-field"><label for="c-tax">Tax ID <span>(optional)</span></label><input id="c-tax" name="tax_id" type="text" maxlength="40"></div>
+						<div class="abx-field"><label for="c-bill">Billing contact email <span>(optional)</span></label><input id="c-bill" name="billing_email" type="email" maxlength="140"></div>
+						{% endif %}
+						<div class="abx-field abx-field--full abx-co-site">
+							<label for="c-site">Your ERPNext site</label>
+							<input id="c-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com" maxlength="253" value="{{ (site)|e }}" data-site-input>
+							<p>The licence works on this one site. Your activation code is bound to it.</p>
+							<label class="abx-co-check"><input type="checkbox" name="site_later" data-site-later> My site isn't ready yet. I'll add it before activating.</label>
+						</div>
+						<div class="abx-form__foot">
+							<p>{% if not customer %}We use these details for your invoices.{% endif %}</p>
+							<button class="abx-btn abx-btn--primary" type="submit"><span>Continue</span>{{ icon("arrow-right", 18) }}</button>
+						</div>
+					</form>
+				</section>
+
+				<!-- Step 3 -->
+				<section class="abx-co-step" data-co-step="3" hidden>
+					<p class="abx-co-step__eyebrow">Step 3 of 3</p>
+					<h1 class="abx-checkout__h1">Confirm</h1>
+					<form class="abx-form abx-co-form" data-co="confirm" novalidate>
+						{{ status() }}
+						<fieldset class="abx-field--full abx-co-options"><legend class="sr-only">How to start</legend>
+							{% if trial_ok %}
+							<label class="abx-co-option"><input type="radio" name="mode" value="trial"{% if mode == "trial" %} checked{% endif %}><span><strong>Free trial, {{ trial_days }} days</strong><em>Ends {{ frappe.utils.formatdate(frappe.utils.add_days(frappe.utils.nowdate(), trial_days), "d MMM yyyy") }}. Nothing is charged; subscribe when you're ready.</em></span></label>
+							{% endif %}
+							<label class="abx-co-option"><input type="radio" name="mode" value="subscribe"{% if mode == "subscribe" or not trial_ok %} checked{% endif %}{% if unpaid %} disabled{% endif %}><span><strong>Subscribe now</strong><em>We create your invoice with bank details. The licence turns on when payment is confirmed.</em></span></label>
+						</fieldset>
+						{% if terms.terms %}
+						<label class="abx-field--full abx-co-check"><input type="checkbox" name="accept_terms" value="1" required> I agree to the <a href="{{ (terms.terms)|e }}" target="_blank" rel="noopener">Terms of Service</a>{% if terms.privacy %}, <a href="{{ (terms.privacy)|e }}" target="_blank" rel="noopener">Privacy Policy</a>{% endif %}{% if terms.refund %} and <a href="{{ (terms.refund)|e }}" target="_blank" rel="noopener">Refund and cancellation policy</a>{% endif %}.</label>
+						{% endif %}
+						<div class="abx-form__foot">
+							<button class="abx-btn abx-btn--secondary" type="button" data-co-back><span>Back</span></button>
+							<button class="abx-btn abx-btn--primary" type="submit"><span>Confirm</span>{{ icon("arrow-right", 18) }}</button>
+						</div>
+					</form>
+				</section>
+			{% endif %}
+			</div>
+
+			<aside class="abx-co-summary" aria-label="Order summary">
+				<h2>Order summary</h2>
+				<p class="abx-co-summary__product"><strong>{{ (product.product_name)|e }}</strong><span>{{ (plan.plan_name)|e }}</span></p>
+				{% if periods|length > 1 %}
+				<div class="abx-seg abx-co-period" role="group" aria-label="Billing period">
+					<button type="button" data-co-period="month" aria-pressed="{{ 'true' if period == 'month' else 'false' }}">Monthly</button>
+					<button type="button" data-co-period="year" aria-pressed="{{ 'true' if period == 'year' else 'false' }}">Yearly</button>
+				</div>
+				{% endif %}
+				<dl>
+					<div><dt>Site</dt><dd data-summary-site>{{ (site or "Not set yet")|e }}</dd></div>
+					{% for u in usage %}<div><dt>{{ "Included" if loop.first else "" }}</dt><dd>{{ u }}</dd></div>{% endfor %}
+					{% for cur, per in prices.items() %}{% if not currency or cur == currency %}
+					{% for k in ["month", "year"] %}{% if per.get(k) %}
+					<div data-co-price="{{ k }}"{% if k != period %} hidden{% endif %}><dt>Price{% if not currency %} ({{ cur }}){% endif %}</dt><dd>{{ money(per[k], cur) }} {{ "per month" if k == "month" else "per year" }}</dd></div>
+					{% endif %}{% endfor %}
+					{% endif %}{% endfor %}
+				</dl>
+				<p class="abx-co-summary__note">{% if not currency %}Your currency is confirmed from your billing country. {% endif %}Any taxes appear on your invoice. One licence for one site; after the grace period the app becomes read-only until renewal, and your data stays viewable and exportable.</p>
+			</aside>
+		</div>
+	{% endif %}
+	</div>
+</section>
+{% endblock %}

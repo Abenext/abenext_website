@@ -52,12 +52,14 @@
 					{% endif %}
 					<div class="abx-field">
 						<label for="{{ fid }}-site">Your ERPNext site</label>
-						<input id="{{ fid }}-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com" maxlength="253" value="{{ (site_by_product.get(product.product) or '')|e }}" required>
+						<input id="{{ fid }}-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com (optional until you activate)" maxlength="253" value="{{ (site_by_product.get(product.product) or '')|e }}">
 					</div>
 					<div class="abx-status" role="status" aria-live="polite" tabindex="-1" hidden>
 						<span class="abx-ico-ok">{{ icon("check", 20) }}</span><span class="abx-ico-err" hidden>{{ icon("circle-alert", 20) }}</span>
 						<span class="abx-status__text"></span>
 					</div>
+					<input type="hidden" name="request_id" value="{{ request_id }}-{{ (plan.plan)|e }}">
+					{% if terms.terms %}<label class="abx-co-check"><input type="checkbox" name="accept_terms" value="1" required> I agree to the <a href="{{ (terms.terms)|e }}" target="_blank" rel="noopener">Terms of Service</a>{% if terms.refund %} and <a href="{{ (terms.refund)|e }}" target="_blank" rel="noopener">Refund policy</a>{% endif %}.</label>{% endif %}
 					<div class="abx-plan__actions">
 						<button class="abx-btn abx-btn--primary" type="submit"><span>Subscribe</span>{{ icon("arrow-right", 18) }}</button>
 						{% if plan.allow_trial and trial_days and not has_licence %}
