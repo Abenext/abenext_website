@@ -8,6 +8,9 @@ from frappe.utils import cstr, escape_html, validate_email_address
 INTERESTS = {
 	"erpnext-implementation": "ERPNext implementation",
 	"erpnext-customization": "ERPNext customization",
+	"frappe-development": "Frappe development",
+	"erpnext-data-migration": "ERPNext data migration",
+	"erpnext-integrations": "ERPNext integrations and API",
 	"fbr-e-invoicing": "FBR e-invoicing",
 	"cloud-hosting": "Cloud hosting for ERPNext",
 	"support": "Support and maintenance",

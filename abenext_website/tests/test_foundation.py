@@ -142,6 +142,7 @@ class TestPages(FrappeTestCase):
 
 		for path, code in (("/products/abenext-ai", 200), ("/products/nope", 404), ("/services/support", 200), ("/industries/pharma", 200),
 				("/help", 200), ("/help?q=bank", 200), ("/help/general", 200), ("/status", 200), ("/downloads", 200), ("/legal", 200),
-				("/legal/terms", 404), ("/kb", 301)):  # fmt: skip
+				("/legal/terms", 404), ("/kb", 301), ("/solutions", 200), ("/solutions/finance-automation", 200),
+				("/solutions/nope", 404), ("/services/frappe-development", 200), ("/products/connect", 200), ("/home", 200)):  # fmt: skip
 			r = requests.get("http://127.0.0.1:8000" + path, headers={"Host": frappe.local.site}, allow_redirects=False, timeout=60)
 			self.assertEqual(r.status_code, code, path)

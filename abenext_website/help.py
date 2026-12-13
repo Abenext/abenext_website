@@ -257,6 +257,12 @@ def articles(category_name):
 	return rows
 
 
+def articles_by_slug(category_name, slugs):
+	"""Published articles of a category with these route endings, in the order given (for product pages)."""
+	by_slug = {r.route.rsplit("/", 1)[-1]: r for r in articles(category_name)}
+	return [frappe._dict(r, description=r.abx_summary) for r in (by_slug.get(s) for s in slugs) if r]
+
+
 def grouped(category_name):
 	"""Articles of a category in the twelve sections, in order; empty sections left out."""
 	rows = articles(category_name)
