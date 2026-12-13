@@ -32,4 +32,6 @@ def get_context(context):
 	context.abx_body_class = "abx-auth-body"
 	context.portal_home = "/portal" if "abenext_server" in frappe.get_installed_apps() else "/me"
 	context.metatags = {"robots": "noindex"}
+	# Use the site administrator’s Website Settings > Head HTML for login styling.
+	context.abx_custom_head_html = frappe.db.get_single_value("Website Settings", "head_html") or ""
 	return context
