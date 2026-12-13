@@ -288,7 +288,8 @@
 			e.preventDefault();
 			var submitter = e.submitter || $("button[type=submit]", form);
 			if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) return;
-			var missing = $$("[required]", form).filter(function (el) { return !String(el.value || "").trim(); });
+			if (submitter && submitter.dataset.confirmRotate && !window.confirm(submitter.dataset.confirmRotate)) return;
+			var missing = $$("[required]", form).filter(function (el) { return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim(); });
 			$$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
 			if (missing.length) {
 				missing.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
@@ -322,6 +323,14 @@
 					$("[data-copy]", box).focus();
 					return;
 				}
+				if (form.dataset.done === "secret" && m.signing_secret) {
+					var sb = $(".abx-code", form);
+					$$("[data-secret-field]", sb).forEach(function (el) { el.textContent = m[el.dataset.secretField] || ""; });
+					var st2 = $(".abx-status", form); if (st2) st2.hidden = true;
+					sb.hidden = false;
+					$("[data-copy]", sb).focus();
+					return;
+				}
 				portalStatus(form, true, "Done. Updating…");
 				window.location.assign(form.dataset.next || window.location.href);
 			}).catch(function () {
@@ -334,7 +343,7 @@
 	});
 	$$("[data-copy]").forEach(function (btn) {
 		btn.addEventListener("click", function () {
-			var code = $("[data-code]", btn.closest(".abx-code")).textContent, label = btn.querySelector("span");
+			var code = $("code", btn.parentNode).textContent, label = btn.querySelector("span");
 			function done() { label.textContent = "Copied"; setTimeout(function () { label.textContent = "Copy"; }, 1800); }
 			if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
 		});
@@ -567,9 +576,10 @@
 				if (!siteLater && site && !/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(site.replace(/^https?:\/\//, "").split("/")[0])) {
 					siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, "Enter your ERPNext site's domain, for example erp.example.com."); return Promise.resolve();
 				}
-				if (!siteLater && !site) { siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, "Enter your site, or tick \"My site isn't ready yet\"."); return Promise.resolve(); }
+				if (!siteLater && !site) { siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, form.querySelector("[data-site-later]") ? "Enter your site, or tick \"My site isn't ready yet\"." : "Enter the ERPNext site you'll use it on, for example erp.example.com."); return Promise.resolve(); }
 				if (co.dataset.hasCustomer === "1") { step(3); return Promise.resolve(); }
 				var d = {}; ["company_name", "country", "address_line", "city", "phone", "tax_id", "billing_email"].forEach(function (k) { if (form.elements[k]) d[k] = form.elements[k].value.trim(); });
+				if (form.elements.accept_terms) d.accept_terms = form.elements.accept_terms.checked ? 1 : 0;
 				return call("abenext_server.customer_portal.portal.register_account", d).then(function (res) {
 					if (res.ok) { co.dataset.hasCustomer = "1"; step(3); return; }
 					coStatus(form, false, serverMessage(res.j, "We couldn't save your company details. Please check them and try again."));
@@ -928,4 +938,85 @@
 		}
 		window.addEventListener("scroll", function () { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
 	})();
+	/* Help Center: suggestions while typing (the form still submits to /help?q= without JS) */
+	$$("[data-help-search]").forEach(function (form) {
+		var input = $("input[type=search]", form), list = $(".abx-hsearch__suggest", form);
+		if (!input || !list || !window.fetch) return;
+		var timer, last = "", active = -1;
+		function close() { list.hidden = true; list.innerHTML = ""; active = -1; input.setAttribute("aria-expanded", "false"); }
+		function esc(t) { var d = doc.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+		function render(rows, q) {
+			if (!rows.length) { close(); return; }
+			list.innerHTML = rows.map(function (r, i) {
+				return '<li role="option" id="hs-' + i + '"><a href="' + esc(r.url) + '"><small>' + esc(r.category) + (r.section ? " · " + esc(r.section) : "") + "</small><b>" + esc(r.title) + "</b></a></li>";
+			}).join("") + '<li class="abx-hsearch__all"><a href="/help?q=' + encodeURIComponent(q) + '">See all results</a></li>';
+			list.hidden = false; input.setAttribute("aria-expanded", "true");
+		}
+		input.addEventListener("input", function () {
+			var q = input.value.trim(); clearTimeout(timer);
+			if (q.length < 2) { close(); return; }
+			timer = setTimeout(function () {
+				if (q === last) return; last = q;
+				fetch("/api/method/abenext_website.help.search_api?q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } })
+					.then(function (r) { return r.ok ? r.json() : { message: [] }; })
+					.then(function (d) { if (input.value.trim() === q) render(d.message || [], q); })
+					.catch(close);
+			}, 220);
+		});
+		input.addEventListener("keydown", function (e) {
+			var items = $$("li a", list); if (list.hidden || !items.length) return;
+			if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+				e.preventDefault();
+				active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+				items.forEach(function (a, i) { a.parentNode.classList.toggle("is-active", i === active); });
+				input.setAttribute("aria-activedescendant", items[active].parentNode.id || "");
+			} else if (e.key === "Enter" && active >= 0) { e.preventDefault(); window.location = items[active].href; }
+			else if (e.key === "Escape") { close(); }
+		});
+		doc.addEventListener("click", function (e) { if (!form.contains(e.target)) close(); });
+	});
+
+	/* Help article: was this helpful? */
+	(function () {
+		var box = $("[data-help-feedback]"); if (!box || !window.fetch) return;
+		$$("[data-vote]", box).forEach(function (b) {
+			b.addEventListener("click", function () {
+				var body = new URLSearchParams({ article: box.getAttribute("data-help-feedback"), helpful: b.getAttribute("data-vote") });
+				$$("[data-vote]", box).forEach(function (x) { x.disabled = true; });
+				fetch("/api/method/abenext_website.help.feedback", { method: "POST", credentials: "same-origin", headers: { "Accept": "application/json", "X-Frappe-CSRF-Token": box.dataset.csrf || "" }, body: body })
+					.catch(function () {}).then(function () { $(".abx-hfeedback__done", box).hidden = false; });
+			});
+		});
+	})();
+
+	/* Help article: enlarge screenshots */
+	(function () {
+		var dlg = $("[data-lightbox]"), art = $("[data-help-article]");
+		if (!dlg || !art || typeof dlg.showModal !== "function") return;
+		var img = $("img", dlg), cap = $("p", dlg), opener = null;
+		$$("figure img, img.abx-hshot", art).forEach(function (im) {
+			var btn = doc.createElement("button");
+			btn.type = "button"; btn.className = "abx-zoom";
+			btn.setAttribute("aria-label", "Enlarge screenshot: " + (im.alt || ""));
+			im.parentNode.insertBefore(btn, im); btn.appendChild(im);
+			btn.addEventListener("click", function () {
+				opener = btn; img.src = im.currentSrc || im.src; img.alt = im.alt;
+				var fc = im.closest("figure") && $("figcaption", im.closest("figure"));
+				cap.textContent = fc ? fc.textContent : (im.alt || ""); dlg.showModal();
+			});
+		});
+		function shut() { dlg.close(); }
+		$("[data-lightbox-close]", dlg).addEventListener("click", shut);
+		dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+		dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
+	})();
+
+	/* Signed in? Pages are cached for everyone, so the header learns it from Frappe's user_id cookie. */
+	(function () {
+		var m = doc.cookie.match(/(?:^|;\s*)user_id=([^;]*)/);
+		var user = m ? decodeURIComponent(m[1]) : "";
+		if (!user || user === "Guest") return;
+		$$("[data-account-link]").forEach(function (a) { a.textContent = "Your account"; a.setAttribute("href", "/portal"); });
+	})();
+
 })();

@@ -1,0 +1,38 @@
+{
+ "title": "Set up Audit Watchdog and the morning report",
+ "section": "administrator-guides",
+ "order": 2,
+ "summary": "Choose which checks run, and set up the daily morning report by email and notification.",
+ "keywords": [
+  "audit watchdog",
+  "morning report",
+  "settings",
+  "recipients",
+  "severity"
+ ],
+ "related": [
+  "help/abenext-ai/watchdog-rules",
+  "help/abenext-ai/morning-report",
+  "help/abenext-ai/audit-watchdog-findings"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Audit Watchdog works as soon as the app is installed: every night it runs all enabled rules. You only need to set it up to change rules or to receive the morning report.</p>
+<h2>Choose the checks</h2>
+<p>In <span class="path">Abenext AI → Rules</span>, untick rules you don't want, or change their thresholds. See <a href="/help/abenext-ai/watchdog-rules">The 13 Audit Watchdog checks</a>.</p>
+<h2>The morning report</h2>
+<ol class="steps">
+<li>Open <span class="path">Abenext AI → Watchdog Settings</span>.</li>
+<li>Tick <b>Send Morning Report</b> (1).</li>
+<li><b>Include Findings From</b> (2): High only; High and Medium; or every severity.</li>
+<li><b>Use AI Summary</b> (3): with an AI plan, the report starts with a short plain-language summary and first actions.</li>
+<li><b>Recipients</b> (4): email addresses, one per line. If empty, all System Managers and Accounts Managers receive it.</li>
+<li>Save. Then try <span class="ui">Preview Report</span> on the findings list.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/watchdog-settings.webp" alt="AI Watchdog Settings" width="1069" height="337" loading="lazy" decoding="async"><figcaption>AI Watchdog Settings.</figcaption></figure>
+<p>The report is sent at 7:00 (server time), only when there are open findings. System Managers and Accounts Managers also get it as an ERPNext notification.</p>
+<h2>Who can do what</h2>
+<p>Only System Managers and Accounts Managers can run checks on demand and change rules and settings.</p>

@@ -1,0 +1,62 @@
+{
+ "title": "Set up the Collections Agent",
+ "section": "administrator-guides",
+ "order": 1,
+ "summary": "Configure stages and wording, test safely with Test Mode, then switch reminders on for real customers.",
+ "keywords": [
+  "collections agent",
+  "setup",
+  "test mode",
+  "stages",
+  "templates",
+  "send reminders"
+ ],
+ "related": [
+  "help/abenext-ai/collections-reminders",
+  "help/abenext-ai/collections-fields",
+  "help/abenext-ai/reminders-not-sent"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>The Collections Agent emails customers, so it starts <b>switched off</b> and in <b>Test Mode</b>. Go through these steps before any customer receives a message.</p>
+<h2>Before you start</h2>
+<ul>
+<li>An outgoing <b>Email Account</b> must be set up in ERPNext.</li>
+<li>Scheduled jobs must be running, or reminders won't go out at 10:00. Settings show a warning when they're paused.</li>
+<li>Check customers' emails: reminders go to <b>Collections Email</b> on the Customer, or the primary contact's email.</li>
+</ul>
+<h2>Set up</h2>
+<ol class="steps">
+<li>Open <span class="path">Abenext AI → Reminder Settings</span>.</li>
+<li>Leave <b>Send Reminders</b> (1) unticked for now.</li>
+<li>Keep <b>Test Mode</b> (2) ticked and enter your own address in <b>Test Recipient</b> (3).</li>
+<li><b>Minimum Amount Due</b> (4): customers owing less than this (in company currency) are skipped. 0 means no minimum.</li>
+<li><b>Use AI Wording</b> (5): with an AI plan, AI writes the words around the invoice table in the customer's language. Amounts always come from ERPNext.</li>
+<li><b>CC</b>: an optional copy of every real reminder, for example your accounts team. Not used in Test Mode.</li>
+<li>Check the <b>Stages</b> (6) and save.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/collections-settings.webp" alt="AI Collections Settings with Send Reminders, Test Mode, Test Recipient, Minimum Amount Due, Use AI Wording and Stages" width="1069" height="737" loading="lazy" decoding="async"><figcaption>AI Collections Settings, as installed.</figcaption></figure>
+<h2>The stages</h2>
+<p>Three stages come with the app. Open one with the edit icon to change it.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/collections-stage.webp" alt="A Collections stage with days overdue, tone and message" width="1025" height="951" loading="lazy" decoding="async"><figcaption>(1) Days Overdue, (2) Tone, (3) the message template.</figcaption></figure>
+<table><thead><tr><th>Days overdue</th><th>Stage</th><th>Tone</th></tr></thead><tbody>
+<tr><td>3</td><td>Friendly reminder</td><td>Friendly</td></tr>
+<tr><td>15</td><td>Second reminder</td><td>Firm</td></tr>
+<tr><td>30</td><td>Final notice</td><td>Final notice</td></tr>
+</tbody></table>
+<p>The stage is chosen from the customer's oldest overdue invoice; each stage is sent once until everything is paid. Messages can use <code>{{ customer_name }}</code>, <code>{{ company }}</code>, <code>{{ invoice_table }}</code>, <code>{{ total_text }}</code>, <code>{{ invoice_count }}</code>, <code>{{ oldest_days }}</code> and <code>{{ stage_name }}</code>.</p>
+<h2>Test</h2>
+<ol class="steps">
+<li>Click <span class="ui">Preview Today's Reminders</span>. Nothing is sent. Check who would get what.</li>
+<li>Tick <b>Send Reminders</b>, keep <b>Test Mode</b> ticked, save, and click <span class="ui">Send Now</span>. Every message goes to your test address with <i>[TEST]</i> in the subject.</li>
+<li>Check the emails and <span class="path">Abenext AI → Reminder Log</span> (status <i>Test Sent</i>).</li>
+</ol>
+<div class="warn"><p>Test sends count: a stage that was test-sent today isn't sent again to that customer for the same overdue period. Test on a quiet day, or expect the first real run to skip stages you've already tested.</p></div>
+<h2>Go live</h2>
+<ol class="steps">
+<li>Untick <b>Test Mode</b> and save. The page shows <b>Sending to customers</b>.</li>
+<li>Reminders now go out every day at 10:00 (server time).</li>
+</ol>

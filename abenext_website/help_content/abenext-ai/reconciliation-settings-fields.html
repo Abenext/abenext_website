@@ -1,0 +1,38 @@
+{
+ "title": "Fields: AI Reconciliation Settings",
+ "section": "feature-reference",
+ "order": 2,
+ "summary": "Every setting that controls matching and the accounts offered for bank charges and withholding tax.",
+ "keywords": [
+  "settings",
+  "tolerance",
+  "threshold"
+ ],
+ "related": [
+  "help/abenext-ai/bank-accounts-and-reconciliation-settings"
+ ],
+ "level": "Intermediate",
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Open from <span class="path">Abenext AI → Reconciliation Settings</span>. <b>AI Company Accounts</b> is the <i>Accounts by Company</i> table.</p><h2>AI Reconciliation Settings</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><th colspan="3">Matching</th></tr>
+<tr><td><b>Date Tolerance (Days)</b></td><td>Number</td><td>How many days apart a bank line and an ERPNext entry can be and still match. <small>(Default: 3)</small></td></tr>
+<tr><td><b>Amount Tolerance</b></td><td>Amount</td><td>Largest difference in amount that still counts as a match. 0 means exact. <small>(Default: 0)</small></td></tr>
+<tr><td><b>Auto-Accept Threshold</b></td><td>Percent</td><td>Matches with at least this confidence are accepted by Accept All Above Threshold. <small>(Default: 95)</small></td></tr>
+<tr><td><b>Match Payment Entries</b></td><td>Checkbox</td><td>Search submitted Payment Entries. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>Match Journal Entries</b></td><td>Checkbox</td><td>Search submitted Journal Entries. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>Use AI Suggestions</b></td><td>Checkbox</td><td>After the rules, ask the AI to suggest matches for the remaining lines. Needs an active license with the bank_rec module. <small>(Default: ticked)</small></td></tr>
+<tr><th colspan="3">Accounts for Missing Entries</th></tr>
+<tr><td><b>Default Bank Charges Account</b></td><td>Link to Account</td><td>Used for any company not listed in the table below.</td></tr>
+<tr><td><b>Default Withholding Tax Account</b></td><td>Link to Account</td><td>Used for any company not listed in Accounts by Company.</td></tr>
+<tr><td><b>Accounts by Company</b></td><td>Table</td><td>For sites with more than one company: the accounts each company uses for bank charges and withholding tax.</td></tr>
+</tbody></table><h2>AI Company Accounts</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Company</b></td><td>Link to Company</td><td>The company this row is for. <small>(Required)</small></td></tr>
+<tr><td><b>Bank Charges Account</b></td><td>Link to Account</td><td>Offered when creating entries for bank charges on this company's statements.</td></tr>
+<tr><td><b>Withholding Tax Account</b></td><td>Link to Account</td><td>Offered for withholding tax lines on this company's statements.</td></tr>
+</tbody></table>

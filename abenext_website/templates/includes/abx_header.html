@@ -1,18 +1,11 @@
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
-{%- set abx_services = [
-	("erpnext-implementation", "layers", "ERPNext implementation", "Plan, configure and launch ERPNext across your business."),
-	("erpnext-customization", "settings-2", "ERPNext customization", "Forms, reports, workflows and apps shaped to how you work."),
-	("fbr-e-invoicing", "receipt-text", "FBR e-invoicing", "Invoices posted to FBR straight from ERPNext."),
-	("cloud-hosting", "cloud", "Cloud hosting for ERPNext", "Secure, monitored servers with backups."),
-	("support", "headset", "Support and maintenance", "Upgrades, fixes and a team that knows your system."),
-] -%}
-{%- set abx_tools = [
-	("landmark", "Bank Reconciliation", "Match statements to ERPNext entries.", True),
-	("shield-check", "Audit Watchdog", "Daily checks that catch errors early.", True),
-	("wallet", "Collections Agent", "Polite, timely payment reminders.", True),
-	("message-circle", "WhatsApp Assistant", "Answers from your ERP on WhatsApp.", True),
-	("users", "Customer & Supplier Portal", "Self-service for your partners.", True),
-] -%}
+{%- set nav = abx_nav or {} -%}
+{%- macro menu_item(it, tag=True) -%}
+<a class="abx-menu__item" href="{{ it.url }}"{% if abx_path == it.url %} aria-current="page"{% endif %}>
+	<span class="abx-chip-icon">{{ icon(it.icon, 20) }}</span>
+	<span><strong>{{ it.name }}{% if tag and it.available is defined %}<span class="abx-tag {{ 'abx-tag--live' if it.available else 'abx-tag--soon' }}">{{ "Available" if it.available else "Coming soon" }}</span>{% endif %}</strong>{% if it.text %}<small>{{ it.text }}</small>{% endif %}</span>
+</a>
+{%- endmacro -%}
 <header class="abx-header">
 	<div class="abx-container abx-header__inner">
 		<a class="abx-logo" href="/" aria-label="Abenext home">
@@ -21,45 +14,32 @@
 		<nav class="abx-nav" aria-label="Main">
 			<ul class="abx-nav__list">
 				<li class="abx-nav__item">
-					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-services">Services {{ icon("chevron-down", 16) }}</button>
-					<div class="abx-menu" id="abx-menu-services">
-						<div class="abx-menu__grid">
-							{%- for id, ic, name, desc in abx_services %}
-							<a class="abx-menu__item" href="/#{{ id }}">
-								<span class="abx-chip-icon">{{ icon(ic, 20) }}</span>
-								<span><strong>{{ name }}</strong><small>{{ desc }}</small></span>
-							</a>
-							{%- endfor %}
-							<a class="abx-menu__item" href="/#abenext-ai">
-								<span class="abx-chip-icon">{{ icon("sparkles", 20) }}</span>
-								<span><strong>Abenext AI</strong><small>AI tools that work inside ERPNext.</small></span>
-							</a>
-						</div>
-						<div class="abx-menu__foot"><span>Not sure where to start?</span><a class="abx-link" href="/contact"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a></div>
+					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-products">Products {{ icon("chevron-down", 16) }}</button>
+					<div class="abx-menu" id="abx-menu-products">
+						<div class="abx-menu__grid">{% for it in nav.products or [] %}{{ menu_item(it) }}{% endfor %}</div>
+						<div class="abx-menu__foot"><span>One licence per application, per site.</span><a class="abx-link" href="/products"><span>All products</span>{{ icon("arrow-right", 18) }}</a></div>
 					</div>
 				</li>
 				<li class="abx-nav__item">
-					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-ai">Abenext AI {{ icon("chevron-down", 16) }}</button>
-					<div class="abx-menu" id="abx-menu-ai">
-						<div class="abx-menu__grid">
-							{%- for ic, name, desc, live in abx_tools %}
-							<a class="abx-menu__item" href="/#abenext-ai">
-								<span class="abx-chip-icon">{{ icon(ic, 20) }}</span>
-								<span><strong>{{ name }}<span class="abx-tag {{ 'abx-tag--live' if live else 'abx-tag--soon' }}">{{ "Live" if live else "Coming soon" }}</span></strong><small>{{ desc }}</small></span>
-							</a>
-							{%- endfor %}
-							<a class="abx-menu__item" href="/#tab-connect"><span class="abx-chip-icon">{{ icon("layers", 20) }}</span><span><strong>Abenext Connect<span class="abx-tag abx-tag--live">Live</span></strong><small>Accounting, documents and client collaboration.</small></span></a>
-							<a class="abx-menu__item" href="/#tab-engage"><span class="abx-chip-icon">{{ icon("headset", 20) }}</span><span><strong>Abenext Engage<span class="abx-tag abx-tag--live">Live</span></strong><small>AI agents, voice and customer engagement.</small></span></a>
-						</div>
-						<div class="abx-menu__foot"><span>Abenext AI ERPNext tools on GitHub</span><a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener"><span>View the code</span>{{ icon("arrow-right", 18) }}</a></div>
+					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-services">Services {{ icon("chevron-down", 16) }}</button>
+					<div class="abx-menu" id="abx-menu-services">
+						<div class="abx-menu__grid">{% for it in nav.services or [] %}{{ menu_item(it, False) }}{% endfor %}</div>
+						<div class="abx-menu__foot"><span>Not sure where to start?</span><a class="abx-link" href="/contact"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a></div>
 					</div>
 				</li>
-				<li class="abx-nav__item"><a class="abx-nav__link" href="/#industries">Industries</a></li>
+				<li class="abx-nav__item"><a class="abx-nav__link" href="/industries"{% if abx_path and abx_path.startswith("/industries") %} aria-current="page"{% endif %}>Industries</a></li>
 				<li class="abx-nav__item"><a class="abx-nav__link" href="/pricing"{% if abx_path == "/pricing" %} aria-current="page"{% endif %}>Pricing</a></li>
-				<li class="abx-nav__item"><a class="abx-nav__link" href="/#why-abenext">About</a></li>
+				<li class="abx-nav__item">
+					<button class="abx-nav__link" type="button" data-menu aria-expanded="false" aria-controls="abx-menu-resources">Resources {{ icon("chevron-down", 16) }}</button>
+					<div class="abx-menu" id="abx-menu-resources">
+						<div class="abx-menu__grid">{% for it in nav.resources or [] %}{{ menu_item(it, False) }}{% endfor %}</div>
+						<div class="abx-menu__foot"><span>Customers: invoices, licences and downloads</span><a class="abx-link" href="/portal"><span>Your account</span>{{ icon("arrow-right", 18) }}</a></div>
+					</div>
+				</li>
+				<li class="abx-nav__item"><a class="abx-nav__link" href="/about"{% if abx_path == "/about" %} aria-current="page"{% endif %}>About</a></li>
 			</ul>
 		</nav>
-		<a class="abx-nav__link abx-header__signin" href="/login">Sign in</a>
+		<a class="abx-nav__link abx-header__signin" href="/login" data-account-link>Sign in</a>
 		<a class="abx-btn abx-btn--primary abx-btn--sm abx-header__cta" href="/contact"><span>Book a consultation</span></a>
 		<button class="abx-burger" type="button" aria-expanded="false" aria-controls="abx-mobile" aria-label="Open menu">
 			<span class="abx-ico-open">{{ icon("menu", 22) }}</span><span class="abx-ico-close" hidden>{{ icon("x", 22) }}</span>
@@ -67,25 +47,22 @@
 	</div>
 	<div class="abx-mobile" id="abx-mobile">
 		<details>
-			<summary>Services {{ icon("chevron-down", 18) }}</summary>
-			<div>
-				{%- for id, ic, name, desc in abx_services %}<a href="/#{{ id }}">{{ name }}</a>{% endfor %}
-			</div>
+			<summary>Products {{ icon("chevron-down", 18) }}</summary>
+			<div>{% for it in nav.products or [] %}<a href="{{ it.url }}">{{ it.name }}{% if not it.available %} (coming soon){% endif %}</a>{% endfor %}<a href="/products">All products</a></div>
 		</details>
 		<details>
-			<summary>Abenext AI {{ icon("chevron-down", 18) }}</summary>
-			<div>
-				{%- for ic, name, desc, live in abx_tools %}<a href="/#abenext-ai">{{ name }}{% if not live %} (coming soon){% endif %}</a>{% endfor %}
-				<a href="/#tab-connect">Abenext Connect</a>
-				<a href="/#tab-engage">Abenext Engage</a>
-				<a href="https://github.com/Abenext/abenext_ai" rel="noopener">View on GitHub</a>
-			</div>
+			<summary>Services {{ icon("chevron-down", 18) }}</summary>
+			<div>{% for it in nav.services or [] %}<a href="{{ it.url }}">{{ it.name }}</a>{% endfor %}</div>
 		</details>
-		<a href="/#industries">Industries</a>
+		<a href="/industries">Industries</a>
 		<a href="/pricing">Pricing</a>
-		<a href="/#projects">Projects</a>
-		<a href="/#why-abenext">About</a>
-		<a href="/login">Sign in</a>
+		<details>
+			<summary>Resources {{ icon("chevron-down", 18) }}</summary>
+			<div>{% for it in nav.resources or [] %}<a href="{{ it.url }}">{{ it.name }}</a>{% endfor %}</div>
+		</details>
+		<a href="/work">Our work</a>
+		<a href="/about">About</a>
+		<a href="/login" data-account-link>Sign in</a>
 		<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span></a>
 	</div>
 </header>

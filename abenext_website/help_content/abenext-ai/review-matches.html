@@ -1,0 +1,74 @@
+{
+ "title": "Review, accept and match statement lines",
+ "section": "user-guides",
+ "order": 2,
+ "summary": "What exact and suggested matches mean, how to accept, reject or skip lines, and how to match a line yourself.",
+ "keywords": [
+  "review",
+  "accept",
+  "reject",
+  "skip",
+  "manual match",
+  "confidence",
+  "suggested"
+ ],
+ "related": [
+  "help/abenext-ai/reconcile-a-bank-statement",
+  "help/abenext-ai/bank-charges-and-missing-entries",
+  "help/abenext-ai/ai-bank-statement-fields"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>After <span class="ui">Find Matches</span> the statement is <i>Ready for Review</i>. Nothing is reconciled until you accept it.</p>
+<h2>Read a match</h2>
+<p>Click the edit icon at the end of a line to open it.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-line.webp" alt="An open statement line showing match type, voucher, confidence and reason" width="1025" height="1171" loading="lazy" decoding="async"><figcaption>A suggested match: (1) Match Type, (2) the matched entry, (3) Confidence, (4) why it matched.</figcaption></figure>
+<dl>
+<dt>Exact</dt><dd>The rules found one entry that matches on amount and reference or date. Confidence is high.</dd>
+<dt>Suggested</dt><dd>A likely match: for example the same amount within the date tolerance and the party's name in the description, or several entries for one party that add up to the line. AI suggestions (with an active licence and Use AI Suggestions on) are also Suggested; the <b>Match Reason</b> says where a suggestion came from. Check each one.</dd>
+<dt>Manual</dt><dd>You chose the entry yourself.</dd>
+<dt>None</dt><dd>No match found.</dd>
+</dl>
+<p>In the example, the first receipt matched by party name and amount with confidence 85, below the default auto-accept threshold of 95, so it needs a click to accept.</p>
+
+<h2>Accept, reject or skip</h2>
+<ol class="steps">
+<li>Tick the lines you want to act on (the checkbox at the start of each row).</li>
+<li>Open the <span class="ui">Review</span> menu and choose an action.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-review-menu.webp" alt="Review menu with Accept Selected highlighted" width="1440" height="1250" loading="lazy" decoding="async"><figcaption>The Review menu with lines selected.</figcaption></figure>
+<dl>
+<dt><span class="ui">Accept Selected</span></dt><dd>Approve the matches on the ticked lines.</dd>
+<dt><span class="ui">Skip Selected</span></dt><dd>Leave the line out of this reconciliation, for example a line you'll handle later. Skipped lines don't block submitting.</dd>
+<dt><span class="ui">Back to Pending</span></dt><dd>Undo an accept or skip on the ticked lines.</dd>
+<dt><span class="ui">Accept All Above Threshold</span></dt><dd>Accept every match whose confidence is at or above the <b>Auto-Accept Threshold</b> in Reconciliation Settings.</dd>
+<dt><span class="ui">Skip All Unmatched (N)</span></dt><dd>Skip every pending line that has no match. You can set them back to Pending later.</dd>
+<dt><span class="ui">Return All Skipped to Pending (N)</span></dt><dd>Bring every skipped line back for review.</dd>
+</dl>
+<p>A wrong match: open the line and choose the right entry (below), or skip the line. The <span class="path">Actions → Match Again</span> button runs matching again for pending lines, for example after you've entered missing payments.</p>
+<dl>
+</dl>
+
+<h2>Match a line yourself</h2>
+<ol class="steps">
+<li>Open the line (edit icon).</li>
+<li>In <b>Matched Voucher Type</b> (1), choose <i>Payment Entry</i> or <i>Journal Entry</i>.</li>
+<li>In <b>Matched Voucher</b> (2), choose the entry.</li>
+<li>Close the line and save the statement (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+<li>Tick the line and choose <span class="path">Review → Accept Selected</span>.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-manual-match.webp" alt="Statement line with a manually chosen Payment Entry" width="1025" height="1170" loading="lazy" decoding="async"><figcaption>A manual match: the bank's description <i>RPD LOGST DEC FREIGHT</i> didn't name the supplier, so the payment was chosen by hand.</figcaption></figure>
+<p>The match type becomes <i>Manual</i> and the reason shows who chose it.</p>
+
+<h2>Messages you may see</h2>
+<dl>
+<dt>Line N: choose a Payment Entry or Journal Entry.</dt><dd>Matched Voucher Type must be one of these two.</dd>
+<dt>Line N: … was not found or is cancelled.</dt><dd>Pick a submitted entry.</dd>
+<dt>Line N is already reconciled and cannot be changed.</dt><dd>Reconciled lines are final here. Undo the reconciliation in ERPNext if needed.</dd>
+<dt>Lines can only be reviewed while the statement is Ready for Review.</dt><dd>Click Find Matches first.</dd>
+<dt>Tick the lines in the Lines table first.</dt><dd>Tick the checkbox at the start of the rows, then use the Review menu.</dd>
+<dt>Accept at least one line first.</dt><dd>Accept lines before reconciling.</dd>
+</dl>

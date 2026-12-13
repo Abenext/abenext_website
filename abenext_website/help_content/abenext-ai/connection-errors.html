@@ -1,0 +1,41 @@
+{
+ "title": "Connection and licence errors",
+ "section": "troubleshooting",
+ "order": 2,
+ "summary": "Every message Test Connection and AI features can show, and what to do about each.",
+ "keywords": [
+  "test connection",
+  "invalid signature",
+  "unknown license",
+  "expired",
+  "not issued",
+  "clock"
+ ],
+ "related": [
+  "help/abenext-ai/connect-your-licence",
+  "help/abenext-ai/licence-status-and-renewal",
+  "help/abenext-ai/ai-suggestions-paused"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<table><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Unknown license.</td><td>The License ID isn't recognised.</td><td>Copy it again from your account.</td></tr>
+<tr><td>Invalid signature.</td><td>The Signing Secret doesn't match.</td><td>Copy the secret again. If you replaced it in your account, enter the new one.</td></tr>
+<tr><td>This license is not issued for &lt;site&gt;.</td><td>The licence belongs to a different site address.</td><td>Use it on the site you named at checkout, or ask support to move it.</td></tr>
+<tr><td>Request expired. Check the client server's clock.</td><td>Your server's clock is wrong.</td><td>Ask your host to enable time synchronisation (NTP).</td></tr>
+<tr><td>Repeated request. / Invalid request nonce.</td><td>The same request arrived twice.</td><td>Try again. If it repeats, contact support.</td></tr>
+<tr><td>The license has expired.</td><td>The paid period and grace have ended.</td><td>Renew in your account.</td></tr>
+<tr><td>AI features are paused: the subscription needs attention.</td><td>An invoice is unpaid or the subscription stopped.</td><td>Open your account and pay or renew.</td></tr>
+<tr><td>This license is paused by Abenext. Please contact Abenext support.</td><td>We paused the licence.</td><td>Contact support.</td></tr>
+<tr><td>The &lt;tool&gt; module is not included in this license.</td><td>Your plan doesn't include that tool.</td><td>Choose a plan that includes it.</td></tr>
+<tr><td>Monthly limit of N lines reached. Upgrade the plan to continue.</td><td>This month's AI lines are used up.</td><td>Wait for next month or upgrade.</td></tr>
+<tr><td>Too many requests. Try again in a minute.</td><td>Too many requests in a short time.</td><td>Wait a minute.</td></tr>
+<tr><td>The server could not process this request.</td><td>An error on the Abenext server.</td><td>Try again later; contact support if it continues.</td></tr>
+</tbody></table>
+<h2>No answer at all</h2>
+<p>If Test Connection times out, your server can't reach the Abenext server. Outbound HTTPS (port 443) must be allowed, and the Server URL must start with <code>https://</code>.</p>
+<h2>License Status stays Not Verified</h2>
+<p>The licence is checked hourly by a scheduled job. If scheduled jobs are paused, it never updates; click Test Connection, and ask your host to enable the scheduler.</p>

@@ -1,0 +1,110 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs, checks, link_card, contact_band -%}
+{% block abx_head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":{{ p.name|tojson }},"applicationCategory":"BusinessApplication","operatingSystem":"Frappe / ERPNext","description":{{ p.summary|tojson }},"publisher":{"@type":"Organization","name":"Abenext"}{% if p.open_source %},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true{% endif %}}</script>{% endblock %}
+{% block abx_content %}
+<section class="abx-phead abx-phead--product">
+	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
+	<div class="abx-container abx-prod__grid">
+		<div>
+			{{ crumbs([("/products", "Products"), (p.url, p.name)]) }}
+			<p class="abx-eyebrow"><span class="abx-tag {{ 'abx-tag--live' if p.available else 'abx-tag--soon' }}">{{ "Available" if p.available else "Coming soon" }}</span>{% if p.open_source %}<span class="abx-tag abx-tag--live">Open source (MIT)</span>{% endif %}</p>
+			<h1>{{ p.name }}</h1>
+			<p class="abx-lead">{{ p.summary }}</p>
+			<p class="abx-phead__lead">{{ p.intro }}</p>
+			<div class="abx-hero__ctas">
+				{%- if p.open_source %}
+				<a class="abx-btn abx-btn--primary" href="/downloads#{{ p.slug }}"><span>Install free</span>{{ icon("download", 18) }}</a>
+				{% if p.available %}<a class="abx-btn abx-btn--secondary" href="/pricing#{{ p.product }}"><span>AI subscription plans</span></a>{% endif %}
+				{%- elif p.available %}
+				<a class="abx-btn abx-btn--primary" href="/pricing#{{ p.product }}"><span>{% if trial_days %}Start a {{ trial_days }}-day trial{% else %}See pricing{% endif %}</span>{{ icon("arrow-right", 18) }}</a>
+				<a class="abx-btn abx-btn--secondary" href="/contact?interest={{ interest }}"><span>Talk to us</span></a>
+				{%- else %}
+				<a class="abx-btn abx-btn--primary" href="/contact?interest={{ interest }}"><span>Ask about early access</span>{{ icon("arrow-right", 18) }}</a>
+				{%- endif %}
+			</div>
+		</div>
+		<aside class="abx-prod__card" aria-label="At a glance">
+			<span class="abx-prod__icon" aria-hidden="true">{{ icon(p.icon, 34) }}</span>
+			{% if p.highlights %}
+			<h2>{{ "What's included" if p.available else "Planned" }}</h2>
+			{{ checks(p.highlights) }}
+			{% else %}
+			<p class="abx-muted">{{ p.tagline }}</p>
+			{% endif %}
+			{% if not p.available %}<p class="abx-muted abx-prod__note">{{ p.name }} isn't released yet. What's listed here is planned and may change.</p>{% endif %}
+		</aside>
+	</div>
+</section>
+
+{% if p.sections %}
+<section class="abx-section">
+	<div class="abx-container">
+		<div class="abx-center-head"><p class="abx-eyebrow">Features</p><h2>What {{ p.name }} does</h2></div>
+		<div class="abx-fgrid">
+			{%- for s in p.sections %}
+			<article class="abx-fcard" id="{{ s.title|lower|replace(' ', '-') }}">
+				<span class="abx-chip-icon">{{ icon(s.icon, 22) }}</span>
+				<h3>{{ s.title }}</h3>
+				<p>{{ s.text }}</p>
+				{{ checks(s.points) }}
+			</article>
+			{%- endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+
+{% if p.free %}
+<section class="abx-section abx-section--alt">
+	<div class="abx-container">
+		<div class="abx-center-head"><p class="abx-eyebrow">Free and paid</p><h2>Open source, with AI when you want it</h2></div>
+		<div class="abx-tiers">
+			<div class="abx-tier">
+				<h3>Free and open source</h3>
+				<p class="abx-muted">MIT licence. Install from GitHub; no account needed.</p>
+				{{ checks(p.free) }}
+				<a class="abx-link" href="/downloads#{{ p.slug }}"><span>Install</span>{{ icon("arrow-right", 18) }}</a>
+			</div>
+			<div class="abx-tier abx-tier--pro">
+				<h3>With an AI subscription</h3>
+				<p class="abx-muted">AI runs on Abenext's servers and needs a licence for your site.{% if trial_days %} Try it free for {{ trial_days }} days.{% endif %}</p>
+				{{ checks(p.paid) }}
+				{% if p.available %}<a class="abx-link" href="/pricing#{{ p.product }}"><span>See AI plans</span>{{ icon("arrow-right", 18) }}</a>{% endif %}
+			</div>
+		</div>
+		<p class="abx-muted abx-center">If a subscription lapses, only AI suggestions pause. Reading, rule matching and reconciliation keep working, and ERPNext is never locked.</p>
+	</div>
+</section>
+{% endif %}
+
+{% if p.requirements %}
+<section class="abx-section">
+	<div class="abx-container abx-split">
+		<div>
+			<p class="abx-eyebrow">Requirements</p>
+			<h2>Before you install</h2>
+			{{ checks(p.requirements) }}
+		</div>
+		<div>
+			<p class="abx-eyebrow">Install</p>
+			<h2>Two commands</h2>
+			<pre class="abx-code-block"><code>{{ p.install }}</code></pre>
+			<p class="abx-muted">Run them in your bench folder. Full steps are in <a href="{{ help.url + '/install' if help else '/downloads#' + p.slug }}">the installation guide</a>.</p>
+		</div>
+	</div>
+</section>
+{% endif %}
+
+{% if help or notes %}
+<section class="abx-section abx-section--alt">
+	<div class="abx-container">
+		<div class="abx-lgrid abx-lgrid--2">
+			{% if help %}{{ link_card(help.url, "book-open", p.name + " documentation", help.articles|string + " articles: getting started, guides, settings and troubleshooting.") }}{% endif %}
+			{% if notes %}{{ link_card("/release-notes/" + p.slug, "file-text", "Release notes", "Latest: " + notes[0].title) }}{% endif %}
+		</div>
+	</div>
+</section>
+{% endif %}
+{{ contact_band("Questions about " + p.name + "?", "We'll reply by email and, if useful, arrange a short call or demo.", interest) }}
+{% endblock %}

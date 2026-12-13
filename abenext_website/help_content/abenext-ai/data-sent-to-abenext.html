@@ -1,0 +1,38 @@
+{
+ "title": "What data is sent to Abenext",
+ "section": "integrations",
+ "order": 2,
+ "summary": "Exactly what leaves your server, when, and why. Free features send nothing.",
+ "keywords": [
+  "privacy",
+  "data",
+  "security",
+  "signed requests",
+  "ai provider"
+ ],
+ "related": [
+  "help/abenext-ai/how-it-works-with-erpnext",
+  "help/abenext-ai/connect-your-licence"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Statements are read on your server, and the free features send nothing outside it.</p>
+<h2>Licence check (hourly)</h2>
+<p>Licence ID, your site address and the app version, so the server can confirm the licence and return its status and tools.</p>
+<h2>When you use an AI feature</h2>
+<table><thead><tr><th>Feature</th><th>What is sent</th></tr></thead><tbody>
+<tr><td>AI match suggestions</td><td>The unmatched statement lines (date, amount, direction, description) and the possible ledger entries (date, amount, party, reference).</td></tr>
+<tr><td>Reminder wording</td><td>Customer name, company, number of invoices, oldest overdue days, total outstanding, stage and language.</td></tr>
+<tr><td>Watchdog summary and Explain with AI</td><td>The findings being summarised or explained.</td></tr>
+</tbody></table>
+<p>The Abenext server passes the request to an AI provider and returns the answer. Lines processed are counted for your plan's monthly limit.</p>
+<h2>How requests are protected</h2>
+<ul>
+<li>Every request is signed with your licence's signing secret (HMAC-SHA256). The secret itself is never sent.</li>
+<li>Requests carry a time and a one-time number, so a copied request can't be replayed.</li>
+<li>The server only accepts requests from the site the licence was issued for.</li>
+</ul>
+<p>See also <a href="/security">Security</a> and the Privacy Policy.</p>

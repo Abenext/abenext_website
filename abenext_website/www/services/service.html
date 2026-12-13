@@ -1,0 +1,33 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, checks, link_card, contact_band -%}
+{% block abx_content %}
+{{ page_head([("/services", "Services"), ("/services/" + s.slug, s.name)], "Services", s.name, s.intro) }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-split">
+		<div>
+			<h2>What's included</h2>
+			{{ checks(s.points) }}
+			<a class="abx-btn abx-btn--primary" href="/contact?interest={{ s.interest }}"><span>Talk to us about this</span>{{ icon("arrow-right", 18) }}</a>
+		</div>
+		<div>
+			<h2>How we work</h2>
+			<ol class="abx-steps-list">
+				<li><b>Discover.</b> We learn how your business runs today and what has to change.</li>
+				<li><b>Design.</b> A plan for modules, data, roles and any custom work, agreed up front.</li>
+				<li><b>Build.</b> Configuration, customization and data migration, tested with your team.</li>
+				<li><b>Launch.</b> Training, go-live and close support through the first closing cycle.</li>
+				<li><b>Evolve.</b> Ongoing support, upgrades and AI tools as your business grows.</li>
+			</ol>
+			<a class="abx-link" href="/work"><span>See our work</span>{{ icon("arrow-right", 18) }}</a>
+		</div>
+	</div>
+</section>
+<section class="abx-section abx-section--alt">
+	<div class="abx-container">
+		<h2>Other services</h2>
+		<div class="abx-lgrid">{% for x in others %}{{ link_card("/services/" + x.slug, x.icon, x.name, x.tagline) }}{% endfor %}</div>
+	</div>
+</section>
+{{ contact_band(interest=s.interest) }}
+{% endblock %}

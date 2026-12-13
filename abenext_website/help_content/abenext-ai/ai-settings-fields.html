@@ -1,0 +1,33 @@
+{
+ "title": "Fields: AI Settings (licence and connection)",
+ "section": "feature-reference",
+ "order": 4,
+ "summary": "Every field and button on AI Settings, where your site connects to its Abenext AI licence.",
+ "keywords": [
+  "ai settings",
+  "licence",
+  "connection"
+ ],
+ "related": [
+  "help/abenext-ai/connect-your-licence",
+  "help/abenext-ai/connection-errors"
+ ],
+ "level": "Intermediate",
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Open from <span class="path">Abenext AI → License & Connection</span>.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/ai-settings.webp" alt="AI Settings form" width="1099" height="651" loading="lazy" decoding="async"><figcaption>AI Settings with a connected licence.</figcaption></figure>
+<h2>Buttons</h2><dl><dt><span class="ui">Test Connection</span></dt><dd>Sends a signed test request to the server, including a check that the AI provider answers, and shows the result. It also refreshes the licence fields.</dd></dl><h2>AI Settings</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><th colspan="3">License</th></tr>
+<tr><td><b>Server URL</b></td><td>Text</td><td>Abenext server, for example https://pob.vfg.com.pk</td></tr>
+<tr><td><b>License ID</b></td><td>Text</td><td>From your account on abenext.com, for example ABX-… .</td></tr>
+<tr><td><b>Signing Secret</b></td><td>Secret</td><td>Given with the license. It never leaves this site.</td></tr>
+<tr><td><b>License Status</b></td><td>Choice: Not Verified, Active, Grace, Suspended</td><td>Set by the server: Active, Grace or Suspended. Not Verified until the first successful check. <small>(Default: Not Verified; Filled in automatically)</small></td></tr>
+<tr><td><b>Valid Till</b></td><td>Date</td><td>End of the trial or paid period, from the server. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Last Sync</b></td><td>Date and time</td><td>When the site last checked its licence (hourly). <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Modules Enabled</b></td><td>Text</td><td>The tools your plan includes. <small>(Filled in automatically)</small></td></tr>
+</tbody></table>

@@ -1,0 +1,41 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs, link_card, contact_band -%}
+{% block abx_content %}
+<section class="abx-phead abx-phead--photo">
+	<div class="abx-container abx-prod__grid">
+		<div>
+			{{ crumbs([("/industries", "Industries"), ("/industries/" + i.slug, i.name)]) }}
+			<p class="abx-eyebrow">Industries</p>
+			<h1>ERPNext for {{ i.name|lower }}</h1>
+			<p class="abx-lead">{{ i.text }}</p>
+			<div class="abx-hero__ctas"><a class="abx-btn abx-btn--primary" href="/contact?interest=erpnext-implementation"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a></div>
+		</div>
+		{% if i.image in abx_imgs %}<img class="abx-phead__img" src="/assets/abenext_website/images/{{ i.image }}" alt="" width="900" height="380">{% endif %}
+	</div>
+</section>
+{% if projects %}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		<h2>Our work in this industry</h2>
+		<div class="abx-work-grid">
+			{%- for p in projects %}
+			<a class="abx-wcard" href="/work/{{ p.slug }}" data-spot>
+				<span class="abx-wcard__photo" style="--fallback:{{ p.fallback }};--focus:{{ p.focus or 'center 35%' }}">{% if p.photo_url %}<img src="{{ p.photo_url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="abx-pbanner__ghost" aria-hidden="true">{{ icon(p.icon, 140) }}</span>{% endif %}</span>
+				<span class="abx-wcard__body"><small>{{ icon(p.icon, 14) }}{{ p.industry }}</small><strong>{{ p.title }}</strong><span class="abx-link"><span>Read the case study</span>{{ icon("arrow-right", 18) }}</span></span>
+			</a>
+			{%- endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+<section class="abx-section abx-section--alt">
+	<div class="abx-container">
+		<h2>How we help</h2>
+		<div class="abx-lgrid">{% for s in services %}{{ link_card("/services/" + s.slug, s.icon, s.name, s.tagline) }}{% endfor %}</div>
+		<h2 class="abx-mt">Other industries</h2>
+		<div class="abx-chips">{% for x in others %}<a class="abx-chiplink" href="/industries/{{ x.slug }}">{{ icon(x.icon, 16) }}{{ x.name }}</a>{% endfor %}</div>
+	</div>
+</section>
+{{ contact_band(interest="erpnext-implementation") }}
+{% endblock %}

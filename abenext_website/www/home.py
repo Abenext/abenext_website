@@ -12,4 +12,7 @@ def get_context(context):
 	context.abx_imgs = existing_images()
 	context.abx_projects = with_media(context.abx_imgs)
 	context.abx_kinds = KINDS
+	from abenext_website.site_data import products
+
+	context.abx_live = {p["product"]: p["available"] for p in products()}
 	return context

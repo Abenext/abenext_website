@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "autoname": "field:slug",
+ "creation": "2026-12-13 17:00:00.000000",
+ "modified": "2026-12-13 17:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Abenext Website",
+ "name": "Abenext Legal Policy",
+ "links": [],
+ "sort_field": "footer_order",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "title",
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Address",
+   "reqd": 1,
+   "unique": 1,
+   "description": "The page is /legal/&lt;address&gt;"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished",
+   "default": "Draft",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Only published policies appear on the website. Staff can preview drafts."
+  },
+  {
+   "fieldname": "col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Data",
+   "label": "Revision",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Change this whenever the wording changes; customers accept a specific revision."
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective date",
+   "mandatory_depends_on": "eval:doc.status=='Published'"
+  },
+  {
+   "fieldname": "footer_order",
+   "fieldtype": "Int",
+   "label": "Footer order"
+  },
+  {
+   "fieldname": "sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary",
+   "description": "One or two sentences for search engines and the policy list"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Content"
+  },
+  {
+   "fieldname": "owner_notes",
+   "fieldtype": "Small Text",
+   "label": "Open questions",
+   "description": "Decisions still needed before publishing. Highlighted gaps in the content block publishing."
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source",
+   "read_only": 1,
+   "description": "Set when loaded from the website repository; Desk edits after publishing are kept."
+  }
+ ],
+ "field_order": [
+  "title",
+  "slug",
+  "status",
+  "col",
+  "revision",
+  "effective_date",
+  "footer_order",
+  "sb",
+  "summary",
+  "content",
+  "owner_notes",
+  "source"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ]
+}

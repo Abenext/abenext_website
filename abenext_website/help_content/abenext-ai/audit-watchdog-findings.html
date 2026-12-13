@@ -1,0 +1,50 @@
+{
+ "title": "Review Audit Watchdog findings",
+ "section": "user-guides",
+ "order": 4,
+ "summary": "Use the Audit Watchdog dashboard and findings list: read a finding, open the documents, mark it Fixed or Ignored, and run checks on demand.",
+ "keywords": [
+  "audit watchdog",
+  "findings",
+  "dashboard",
+  "duplicate invoice",
+  "fixed",
+  "ignored",
+  "run checks"
+ ],
+ "related": [
+  "help/abenext-ai/watchdog-rules",
+  "help/abenext-ai/set-up-audit-watchdog",
+  "help/abenext-ai/morning-report"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Audit Watchdog checks your books every night. Anything that needs attention becomes a <b>finding</b>.</p>
+<h2>The dashboard</h2>
+<p>Open <span class="path">Abenext AI → Dashboard</span> (under Audit Watchdog).</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/watchdog-dashboard.webp" alt="Audit Watchdog dashboard with audit areas, finding cards and assistant panel" width="1440" height="1250" loading="lazy" decoding="async"><figcaption>Audit areas with their counts on the left, findings as cards in the middle, and the assistant on the right. (1) {ui('Run Checks Now')}.</figcaption></figure>
+<ul>
+<li><b>Left:</b> the summary, and audit areas (Accounts Payable, Accounts Receivable, Bank &amp; Cash, Inventory, Financial Controls, Vendor Risk) with their High and Medium counts. Click one to filter.</li>
+<li><b>Middle:</b> each finding with the documents involved, the amount, the issue, when it was detected, and <span class="ui">Mark Fixed</span> or <span class="ui">Ignore</span>.</li>
+<li><b>Right:</b> for the selected finding, why it matters, recommended actions and how similar findings were resolved before. With an AI plan, <span class="ui">Explain with AI</span> gives a plain-language analysis.</li>
+</ul>
+<h2>Work through findings</h2>
+<ol class="steps">
+<li>Click a finding to select it and read why it matters.</li>
+<li>Open the documents (the links on the card) and check them in ERPNext.</li>
+<li>Correct the problem in ERPNext, for example cancel a duplicate invoice.</li>
+<li>Click <span class="ui">Mark Fixed</span>. If it isn't a problem, click <span class="ui">Ignore</span> and write why in <b>Note</b>.</li>
+</ol>
+<p>Changed your mind? Open a Fixed or Ignored finding and click <span class="ui">Reopen</span>.</p>
+<div class="note"><p>Findings about balances (negative stock, negative cash, old uncleared bank entries, credit limits) are refreshed every night and close themselves when the balance is fixed.</p></div>
+<h2>The findings list</h2>
+<p><span class="path">Abenext AI → Findings</span> lists the same findings with filters. It has <span class="ui">Run Checks Now</span> (1) and <span class="ui">Preview Report</span> (2).</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/watchdog-findings.webp" alt="List of AI Watchdog Findings with severity" width="1314" height="1149" loading="lazy" decoding="async"><figcaption>Findings from the example: one duplicate supplier invoice (High) and three back-dated invoices (Medium).</figcaption></figure>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/watchdog-finding.webp" alt="An AI Watchdog Finding with document links and details" width="1314" height="1055" loading="lazy" decoding="async"><figcaption>A finding: (1) severity, (2) the document, (3) the details, (4) {ui('Ignore')}, (5) {ui('Mark Fixed')}.</figcaption></figure>
+<h2>Run checks now</h2>
+<p>Checks run every night. To check straight away, click <span class="ui">Run Checks Now</span>. The checks run in the background; refresh after a minute.</p>
+<h2>Who sees findings</h2>
+<p>Findings can be seen and resolved by System Managers, Accounts Managers and Stock Managers.</p>

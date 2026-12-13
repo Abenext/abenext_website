@@ -1,0 +1,66 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs, link_card -%}
+{% block abx_content %}
+<section class="abx-phead abx-phead--help">
+	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
+	<div class="abx-container">
+		{{ crumbs([("/help", "Help Center")]) }}
+		<p class="abx-eyebrow">Help Center</p>
+		<h1>How can we help?</h1>
+		<form class="abx-hsearch" action="/help" method="get" role="search" data-help-search>
+			<label class="sr-only" for="help-q">Search the Help Center</label>
+			{{ icon("search", 20) }}
+			<input id="help-q" name="q" type="search" value="{{ q }}" placeholder="Search guides, settings and errors" autocomplete="off" maxlength="100" aria-controls="help-suggest" aria-autocomplete="list">
+			<button class="abx-btn abx-btn--primary" type="submit">Search</button>
+			<ul class="abx-hsearch__suggest" id="help-suggest" role="listbox" hidden></ul>
+		</form>
+	</div>
+</section>
+{% if q %}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-container--narrow">
+		<h2 class="abx-h3" aria-live="polite">{{ results|length }} result{{ "" if results|length == 1 else "s" }} for "{{ q }}"</h2>
+		{% if results %}
+		<ul class="abx-hresults">
+			{% for r in results %}<li><a href="{{ r.url }}"><small>{{ r.category_title }}{% if r.abx_section %} · {{ r.abx_section }}{% endif %}</small><strong>{{ r.title }}</strong>{% if r.abx_summary %}<span>{{ r.abx_summary }}</span>{% endif %}</a></li>{% endfor %}
+		</ul>
+		{% else %}
+		<p class="abx-muted">Try fewer or different words, browse by product below, or <a href="/contact?interest=support">ask us</a>.</p>
+		{% endif %}
+	</div>
+</section>
+{% endif %}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		<h2>Browse by product</h2>
+		<div class="abx-lgrid">
+			{% for c in products %}{{ link_card(c.url, c.icon, c.title, c.text, tag=None if c.available else "Coming soon", tag_live=False, meta=(c.articles ~ " article" ~ ("" if c.articles == 1 else "s")) if c.articles else "Articles coming soon") }}{% endfor %}
+		</div>
+	</div>
+</section>
+{% if general %}
+<section class="abx-section abx-section--alt">
+	<div class="abx-container abx-split">
+		<div>
+			<h2>{{ general.title }}</h2>
+			<p class="abx-muted">{{ general.text }}</p>
+			<a class="abx-link" href="{{ general.url }}"><span>All {{ general.title|lower }} articles</span>{{ icon("arrow-right", 18) }}</a>
+		</div>
+		<ul class="abx-hlist">
+			{% for a in general_articles %}<li><a href="{{ a.url }}">{{ icon("file-text", 18) }}<span>{{ a.title }}</span></a></li>{% else %}<li class="abx-muted">Articles coming soon.</li>{% endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
+<section class="abx-section">
+	<div class="abx-container">
+		<div class="abx-lgrid">
+			{{ link_card("/release-notes", "file-text", "Release notes", "What changed in each version.") }}
+			{{ link_card("/downloads", "download", "Downloads", "Install the applications.") }}
+			{{ link_card("/status", "activity", "System status", "Current status of Abenext services.") }}
+			{{ link_card("/support", "life-buoy", "Still need help?", "How to contact support, and what to include.") }}
+		</div>
+	</div>
+</section>
+{% endblock %}

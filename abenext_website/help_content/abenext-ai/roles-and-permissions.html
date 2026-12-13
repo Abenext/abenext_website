@@ -1,0 +1,33 @@
+{
+ "title": "Roles and permissions",
+ "section": "administrator-guides",
+ "order": 3,
+ "summary": "Which ERPNext roles can use each part of Abenext AI.",
+ "keywords": [
+  "roles",
+  "permissions",
+  "access",
+  "accounts manager",
+  "accounts user"
+ ],
+ "related": [
+  "help/abenext-ai/install",
+  "help/abenext-ai/set-up-audit-watchdog"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Abenext AI uses ERPNext's standard roles; it adds none of its own. Give people the roles in ERPNext as usual.</p>
+<table><thead><tr><th>Area</th><th>System Manager</th><th>Accounts Manager</th><th>Accounts User</th><th>Stock Manager</th></tr></thead><tbody>
+<tr><td>Bank statements</td><td>Create, edit, submit</td><td>Create, edit, submit</td><td>Create, edit</td><td>—</td></tr>
+<tr><td>Bank formats</td><td>Edit</td><td>Edit</td><td>Edit</td><td>—</td></tr>
+<tr><td>Reconciliation settings</td><td>Edit</td><td>Edit</td><td>—</td><td>—</td></tr>
+<tr><td>Watchdog findings</td><td>See and resolve</td><td>See and resolve</td><td>—</td><td>See and resolve</td></tr>
+<tr><td>Watchdog rules and settings, Run Checks Now</td><td>Edit</td><td>Edit</td><td>—</td><td>—</td></tr>
+<tr><td>Collections settings and stages</td><td>Edit</td><td>Edit</td><td>—</td><td>—</td></tr>
+<tr><td>Reminder log</td><td>Read</td><td>Read</td><td>Read</td><td>—</td></tr>
+<tr><td>AI Settings (licence)</td><td>Edit</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<p>An Accounts User can prepare statements and review matches; an Accounts Manager submits them. Reconciling also needs the usual ERPNext permissions on Bank Transactions.</p>

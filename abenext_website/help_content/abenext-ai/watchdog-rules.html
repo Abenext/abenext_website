@@ -1,0 +1,34 @@
+{
+ "title": "The 13 Audit Watchdog checks",
+ "section": "feature-reference",
+ "order": 5,
+ "summary": "What each Audit Watchdog rule checks, its default severity, threshold and look-back period, and how to change them.",
+ "keywords": [
+  "rules",
+  "checks",
+  "duplicate",
+  "negative stock",
+  "threshold",
+  "severity"
+ ],
+ "related": [
+  "help/abenext-ai/audit-watchdog-findings",
+  "help/abenext-ai/set-up-audit-watchdog",
+  "help/abenext-ai/watchdog-fields"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Rules are in <span class="path">Abenext AI → Rules</span>. Each can be switched off, and its severity, threshold and look-back changed.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/watchdog-rules.webp" alt="List of the 13 Audit Watchdog rules" width="1069" height="1112" loading="lazy" decoding="async"><figcaption>The rules list.</figcaption></figure>
+<table><thead><tr><th>Rule</th><th>Severity</th><th>What it checks</th><th>Threshold (default)</th><th>Look back (days)</th></tr></thead><tbody><tr><td><b>Back-dated entry</b><br><small><code>BACKDATED_ENTRY</code></small></td><td>Medium</td><td>Invoices, payments, Journal Entries and Stock Entries submitted with a posting date far before the day they were entered. Opening entries are skipped.</td><td>30: Days between the posting date and the day it was entered</td><td>30</td></tr><tr><td><b>Credit limit exceeded</b><br><small><code>CREDIT_LIMIT_EXCEEDED</code></small></td><td>Medium</td><td>Customers whose unpaid invoices are above their credit limit for the company. Closes itself when back under.</td><td>—</td><td>—</td></tr><tr><td><b>Duplicate payment</b><br><small><code>DUPLICATE_PAYMENT</code></small></td><td>High</td><td>Two submitted Payment Entries to or from the same party for the same amount, with the same reference number or within the threshold days.</td><td>3: Days apart for payments with the same party and amount</td><td>90</td></tr><tr><td><b>Duplicate sales invoice</b><br><small><code>DUPLICATE_SALES_INVOICE</code></small></td><td>High</td><td>Two submitted Sales Invoices for the same customer and amount within the threshold days.</td><td>3: Days apart for invoices with the same customer and amount</td><td>90</td></tr><tr><td><b>Duplicate Stock Entry</b><br><small><code>DUPLICATE_STOCK_ENTRY</code></small></td><td>Medium</td><td>Submitted Stock Entries with the same type, date, items, quantities and warehouses.</td><td>—</td><td>30</td></tr><tr><td><b>Duplicate supplier invoice</b><br><small><code>DUPLICATE_PURCHASE_INVOICE</code></small></td><td>High</td><td>Two submitted Purchase Invoices from the same supplier with the same bill number, or with the same amount within the threshold days.</td><td>3: Days apart for invoices with the same supplier and amount</td><td>90</td></tr><tr><td><b>Negative cash balance</b><br><small><code>NEGATIVE_CASH</code></small></td><td>High</td><td>A cash account whose balance is below zero. Closes itself when corrected.</td><td>—</td><td>—</td></tr><tr><td><b>Negative stock</b><br><small><code>NEGATIVE_STOCK</code></small></td><td>High</td><td>Any item whose quantity in a warehouse is below zero. Closes itself when the stock is corrected.</td><td>—</td><td>—</td></tr><tr><td><b>Old uncleared bank entries</b><br><small><code>OLD_UNCLEARED_BANK</code></small></td><td>Medium</td><td>Payments and Journal Entries on a bank account with no clearance date after the threshold days. One finding per bank account, updated every night; closes itself when everything is cleared.</td><td>30: Days after which an entry should have appeared on the bank statement</td><td>365</td></tr><tr><td><b>Same bank account on two parties</b><br><small><code>SHARED_BANK_ACCOUNT</code></small></td><td>High</td><td>One bank account number or IBAN recorded for two different suppliers, customers or employees.</td><td>—</td><td>—</td></tr><tr><td><b>Selling below cost</b><br><small><code>SELLING_BELOW_COST</code></small></td><td>Medium</td><td>Sales Invoice lines sold below the item&#x27;s cost (its incoming rate, or the warehouse valuation rate).</td><td>0: Percent below cost allowed before reporting</td><td>30</td></tr><tr><td><b>Unusual Journal Entry</b><br><small><code>UNUSUAL_JOURNAL_ENTRY</code></small></td><td>Medium</td><td>Journal Entries of a large round amount posted to cash or bank without a reference, and manual Journal or Cash Entries posted on a Sunday or a holiday.</td><td>500000: Smallest round amount to report</td><td>30</td></tr><tr><td><b>Valuation jump</b><br><small><code>VALUATION_JUMP</code></small></td><td>Medium</td><td>Stock received at a rate far above or below what the item usually costs in that warehouse.</td><td>50: Percent difference from the item&#x27;s average incoming rate of the previous 90 days</td><td>30</td></tr></tbody></table>
+<h2>Change a rule</h2>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/watchdog-rule.webp" alt="An Audit Watchdog rule" width="1069" height="414" loading="lazy" decoding="async"><figcaption>(1) Enabled, (2) Severity, (3) Threshold and what it means, (4) Look Back (Days).</figcaption></figure>
+<ol class="steps">
+<li>Open the rule.</li>
+<li>Untick <b>Enabled</b> to stop it, or change <b>Severity</b>, <b>Threshold</b> or <b>Look Back (Days)</b>.</li>
+<li>Save. The change applies from the next run.</li>
+</ol>
+<p>Rules that check balances (negative stock, negative cash, old uncleared bank entries, credit limits) close their findings themselves once the balance is corrected.</p>

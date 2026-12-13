@@ -1,0 +1,97 @@
+{
+ "title": "Reconcile a bank statement",
+ "section": "user-guides",
+ "order": 1,
+ "summary": "From the bank's PDF to reconciled Bank Transactions: upload, process, create transactions, find matches, review and reconcile.",
+ "keywords": [
+  "bank reconciliation",
+  "statement",
+  "pdf",
+  "upload",
+  "process",
+  "reconcile",
+  "bank transaction"
+ ],
+ "related": [
+  "help/abenext-ai/review-matches",
+  "help/abenext-ai/bank-charges-and-missing-entries",
+  "help/abenext-ai/statement-not-read",
+  "help/abenext-ai/ai-bank-statement-fields"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>This guide follows a real statement from start to finish. The example company <i>Example Traders</i> and <i>Example Bank</i> are invented.</p>
+<div class="note"><p><b>The statuses you'll see:</b> Draft → Extracted → Transactions Created → Ready for Review → Reconciled. If something needs attention you'll see <i>Balance Mismatch</i> or <i>Failed</i> instead, with the reason in the message at the top.</p></div>
+
+<h2>1. Upload the statement</h2>
+<ol class="steps">
+<li>Open <span class="path">Abenext AI → Bank Statements</span> and click <span class="ui">+ Add AI Bank Statement</span>.</li>
+<li>Choose the <b>Bank Account</b> (1). Company is filled in from it.</li>
+<li>Click <span class="ui">Attach</span> under <b>Statement File</b> (2) and choose the PDF.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-new.webp" alt="New AI Bank Statement form with Bank Account and Statement File" width="1284" height="675" loading="lazy" decoding="async"><figcaption>A new statement: (1) Bank Account, (2) Statement File.</figcaption></figure>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-upload.webp" alt="Frappe file upload dialog with the statement PDF selected" width="599" height="279" loading="lazy" decoding="async"><figcaption>Frappe's upload dialog. Click (1) Upload; the statement is saved.</figcaption></figure>
+<p>Upload the PDF the bank gave you, not a scan or photo: the app reads the text inside the PDF.</p>
+
+<h2>2. Process the statement</h2>
+<ol class="steps">
+<li>Click <span class="ui">Process Statement</span> (1).</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-process.webp" alt="Process Statement button on a saved statement" width="1437" height="84" loading="lazy" decoding="async"><figcaption>The saved draft with {ui('Process Statement')}.</figcaption></figure>
+<p>Reading runs in the background; the form refreshes when it's done (a few seconds for most statements).</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-extracted.webp" alt="Statement after processing with lines and balance check" width="1440" height="1250" loading="lazy" decoding="async"><figcaption>After processing: (1) the result, (2) opening and closing balance from the PDF, (3) every line, (4) the next step.</figcaption></figure>
+<p><b>Expected result:</b> status <i>Extracted</i>, every line in the table with its date, description, amounts and running balance, and <b>Balance OK</b> ticked on every line. The app checks each line: previous balance − debit + credit must equal the balance printed by the bank, and the last balance must equal the closing balance.</p>
+<p>If any line doesn't agree, the status is <i>Balance Mismatch</i> and those lines are unticked in <b>Balance OK</b>. See <a href="/help/abenext-ai/statement-not-read">Statement can't be read or doesn't balance</a>.</p>
+
+<h2>3. Create Bank Transactions</h2>
+<ol class="steps">
+<li>Click <span class="ui">Create Bank Transactions</span> and confirm.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-create-transactions.webp" alt="Confirmation dialog before creating Bank Transactions" width="599" height="231" loading="lazy" decoding="async"><figcaption>The confirmation. One ERPNext Bank Transaction is created per line.</figcaption></figure>
+<p>If a Bank Transaction with the same date, amount and description already exists for this account, it's linked instead of created again, so it's safe to process overlapping statements.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-transactions-created.webp" alt="Statement with status Transactions Created and the Find Matches button" width="1099" height="1149" loading="lazy" decoding="async"><figcaption>(1) How many were created or linked. (2) The next step.</figcaption></figure>
+<div class="warn"><p>After Bank Transactions are created, the statement can't be read again and its file can't be changed. To start over, delete the statement and its Bank Transactions.</p></div>
+
+<h2>4. Find matches</h2>
+<ol class="steps">
+<li>Click <span class="ui">Find Matches</span> (2).</li>
+</ol>
+<p>The app looks for a submitted Payment Entry or Journal Entry on the same bank account for each line, using your <a href="/help/abenext-ai/bank-accounts-and-reconciliation-settings">reconciliation settings</a>. If AI suggestions are on and you have a licence, lines the rules couldn't match are sent for AI suggestions.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-review.webp" alt="Statement ready for review with match types and confidence" width="1440" height="1250" loading="lazy" decoding="async"><figcaption>Ready for Review: (1) the count of exact, suggested and unmatched lines, (2) each line's match, (3) the Review menu.</figcaption></figure>
+
+<h2>5. Review and accept</h2>
+<p>Check each match and accept the right ones. Lines without a match can be matched by hand, created as new entries (bank charges), or skipped. <a href="/help/abenext-ai/review-matches">Review, accept and match lines</a> explains every option.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-accepted.webp" alt="All lines accepted and the Reconcile button" width="1440" height="1250" loading="lazy" decoding="async"><figcaption>Every line accepted. (1) The status message, (2) {ui('Reconcile 8 Accepted')}.</figcaption></figure>
+
+<h2>6. Reconcile and submit</h2>
+<ol class="steps">
+<li>Click <span class="ui">Reconcile N Accepted</span> and confirm.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-reconcile-confirm.webp" alt="Confirmation before reconciling" width="599" height="231" loading="lazy" decoding="async"><figcaption>Reconciling links each accepted line's Bank Transaction to its entries and sets their clearance dates.</figcaption></figure>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-reconciled.webp" alt="Statement with every line reconciled" width="1440" height="1250" loading="lazy" decoding="async"><figcaption>(1) Status <i>Reconciled</i>, (2) every line reconciled, (3) {ui('Submit')}.</figcaption></figure>
+<ol class="steps" start="2">
+<li>Click <span class="ui">Submit</span> and confirm. A statement can be submitted only when every line is reconciled or skipped.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-submitted.webp" alt="Submitted statement" width="1437" height="84" loading="lazy" decoding="async"><figcaption>The submitted statement.</figcaption></figure>
+<p><b>Expected result:</b> each Bank Transaction is reconciled against its Payment Entry or Journal Entry, and ERPNext's <a href="/help/abenext-ai/bank-reconciliation-statement">Bank Reconciliation Statement</a> agrees with the bank.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Uploading a scanned statement.</b> Ask the bank for the e-statement PDF.</li>
+<li><b>Payments not yet entered in ERPNext.</b> Enter and submit them, then use <span class="path">Actions → Match Again</span>.</li>
+<li><b>Payments already cleared.</b> Entries with a clearance date are left out of matching.</li>
+<li><b>Draft entries.</b> Only submitted Payment Entries and Journal Entries can match.</li>
+<li><b>Wrong bank account on the payment.</b> A Payment Entry paid from another bank account won't match this statement.</li>
+</ul>
+<h2>Messages you may see</h2>
+<dl>
+<dt>Attach the statement PDF first.</dt><dd>Attach the file, then click Process Statement.</dd>
+<dt>This statement is already being processed.</dt><dd>Wait for the background job; the form updates by itself.</dd>
+<dt>Bank Transactions can only be created after the statement is read and every balance agrees.</dt><dd>Fix the balance mismatch first.</dd>
+<dt>Create Bank Transactions for every line before matching.</dt><dd>Click Create Bank Transactions again; lines already done are skipped.</dd>
+<dt>Reconciliation stopped with an error. See Error Log for details.</dt><dd>Open <span class="path">Error Log</span> (search bar) for the details, or send them to support. Lines already reconciled stay reconciled.</dd>
+<dt>Submit the statement only after every line is reconciled or skipped.</dt><dd>Reconcile or skip the remaining lines.</dd>
+</dl>

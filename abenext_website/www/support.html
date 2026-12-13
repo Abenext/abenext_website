@@ -1,0 +1,40 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, link_card, checks -%}
+{% block abx_content %}
+{{ page_head([("/support", "Support")], "Support", "How to get help.", "Most answers are in the Help Center. When you need us, a clear request gets the fastest answer.") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		<div class="abx-lgrid">
+			{{ link_card("/help", "book-open", "Search the Help Center", "Guides, settings, troubleshooting and answers for every application.") }}
+			{{ link_card("/status", "activity", "Check system status", "If something stopped working for everyone, it shows here.") }}
+			{{ link_card("/contact?interest=support", "headset", "Contact support", "Send us your request. We reply by email.") }}
+			{{ link_card("/portal", "key-round", "Your account", "Licences, invoices and renewals for customers.") }}
+		</div>
+	</div>
+</section>
+<section class="abx-section abx-section--alt">
+	<div class="abx-container abx-split">
+		<div>
+			<h2>What to include</h2>
+			{{ checks([
+				"Your company name and the ERPNext site address",
+				"The application and its version (Help → About in ERPNext, or the app's settings page)",
+				"What you did, what you expected and what happened instead",
+				"The exact error message, and a screenshot if possible",
+				"When it started and whether it happens every time",
+			]) }}
+		</div>
+		<div>
+			<h2>Never send</h2>
+			{{ checks([
+				"Passwords, signing secrets or API keys",
+				"Full card or bank account numbers",
+				"Customer data that isn't needed to show the problem",
+			]) }}
+			<p class="abx-muted">We'll never ask for your password. If someone does in Abenext's name, don't reply and tell us at <a href="mailto:hello@abenext.com">hello@abenext.com</a>.</p>
+			{% if support_policy %}<p><a class="abx-link" href="/legal/support-policy"><span>Support Policy</span>{{ icon("arrow-right", 18) }}</a></p>{% endif %}
+		</div>
+	</div>
+</section>
+{% endblock %}

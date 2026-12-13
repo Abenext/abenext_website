@@ -1,0 +1,89 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 16:00:00.000000",
+ "modified": "2026-12-13 16:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Abenext Website",
+ "name": "Abenext Incident",
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:INC-{#####}",
+ "title_field": "title",
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Investigating\nIdentified\nMonitoring\nResolved\nScheduled maintenance",
+   "default": "Investigating",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Small Text",
+   "label": "Affected services",
+   "description": "Service names, one per line"
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "reqd": 1
+  },
+  {
+   "fieldname": "resolved_at",
+   "fieldtype": "Datetime",
+   "label": "Resolved"
+  },
+  {
+   "fieldname": "updates",
+   "fieldtype": "Text Editor",
+   "label": "Updates",
+   "description": "Newest first. Plain facts: what's affected, what we're doing, when the next update comes."
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Show on website",
+   "default": "1"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "field_order": [
+  "title",
+  "status",
+  "services",
+  "started_at",
+  "resolved_at",
+  "updates",
+  "published"
+ ]
+}

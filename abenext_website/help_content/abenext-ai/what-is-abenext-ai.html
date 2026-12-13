@@ -1,0 +1,46 @@
+{
+ "title": "What Abenext AI does",
+ "section": "overview",
+ "order": 1,
+ "summary": "Bank reconciliation from PDF statements, nightly audit checks and payment reminders inside ERPNext. What is free, what needs an AI plan, and who it's for.",
+ "keywords": [
+  "overview",
+  "features",
+  "free",
+  "open source",
+  "plans"
+ ],
+ "related": [
+  "help/abenext-ai/getting-started",
+  "help/abenext-ai/install",
+  "help/abenext-ai/data-sent-to-abenext"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Abenext AI is an app for ERPNext (Frappe v15). It adds three tools to the <b>Abenext AI</b> workspace in Desk. Each one works inside your own ERPNext site and uses your own records.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/workspace.webp" alt="The Abenext AI workspace in ERPNext with number cards and links to the three tools" width="1069" height="716" loading="lazy" decoding="async"><figcaption>The Abenext AI workspace: (1) Bank Reconciliation, (2) Audit Watchdog, (3) Collections Agent, (4) your licence and connection.</figcaption></figure>
+<h2>The three tools</h2>
+<dl>
+<dt>Bank Reconciliation</dt><dd>Reads your bank's PDF statement, checks every running balance, creates ERPNext Bank Transactions, matches them to your Payment Entries and Journal Entries, and reconciles them once you approve.</dd>
+<dt>Audit Watchdog</dt><dd>Checks your books every night with 13 rules: duplicate supplier invoices, duplicate payments, negative stock or cash, selling below cost, back-dated entries and more. Findings appear on a dashboard, and an optional morning report emails them to you.</dd>
+<dt>Collections Agent</dt><dd>Sends customers with overdue invoices a friendly reminder, a second reminder and a final notice, once each and only when due, with the invoice PDFs attached. It starts switched off and in test mode.</dd>
+</dl>
+<h2>What's free and what needs an AI plan</h2>
+<p>The app is open source under the MIT licence. These parts work without any subscription:</p>
+<ul>
+<li>Reading statements, balance checks, Bank Transactions, rule-based matching, review and reconciliation.</li>
+<li>All 13 Audit Watchdog checks, the dashboard and the morning report.</li>
+<li>Collections Agent stages, templates, test mode, logs and invoice PDFs.</li>
+</ul>
+<p>An Abenext AI plan adds the AI features. They need an active licence; see <a href="/pricing#abenext_ai">pricing</a>.</p>
+<ul>
+<li>AI match suggestions for bank lines the rules couldn't match.</li>
+<li>A plain-language summary in the morning report, and <span class="ui">Explain with AI</span> on Watchdog findings.</li>
+<li>AI-written reminder wording in English or Roman Urdu. Amounts and invoice numbers always come from ERPNext.</li>
+</ul>
+<div class="note"><p>If a subscription lapses, only the AI features pause. Everything in the free list keeps working, and ERPNext itself is never affected.</p></div>
+<h2>Nothing is posted without you</h2>
+<p>AI only suggests. Matches are reconciled when you accept them, Journal Entries for bank charges are created as drafts for you to submit, and reminders are sent only after you switch them on.</p>

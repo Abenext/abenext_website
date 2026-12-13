@@ -1,0 +1,6 @@
+{#- Policy acceptance checkbox for the policies a customer accepts at one point (registration or checkout). -#}
+{%- macro accept(policies, cls="abx-field--full abx-co-check") -%}
+{%- if policies %}
+<label class="{{ cls }}"><input type="checkbox" name="accept_terms" value="1" required> I agree to the {% for t in policies %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}<a href="{{ (t.url)|e }}" target="_blank" rel="noopener">{{ (t.title)|e }}</a>{% endfor %}.</label>
+{%- endif %}
+{%- endmacro -%}

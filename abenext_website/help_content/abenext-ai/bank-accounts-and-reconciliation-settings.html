@@ -1,0 +1,42 @@
+{
+ "title": "Bank accounts and reconciliation settings",
+ "section": "configuration",
+ "order": 2,
+ "summary": "Prepare the ERPNext Bank Account and choose how strict matching is: date and amount tolerance, auto-accept threshold, AI suggestions and accounts for bank charges.",
+ "keywords": [
+  "bank account",
+  "tolerance",
+  "threshold",
+  "bank charges",
+  "withholding",
+  "settings"
+ ],
+ "related": [
+  "help/abenext-ai/reconciliation-settings-fields",
+  "help/abenext-ai/reconcile-a-bank-statement",
+  "help/abenext-ai/bank-charges-and-missing-entries"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>The Bank Account</h2>
+<p>Statements are read for an ERPNext <b>Bank Account</b>. Open <span class="path">Abenext AI → Bank Accounts</span> and check yours:</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/bank-account.webp" alt="ERPNext Bank Account form with the linked ledger account and Is Company Account ticked" width="1069" height="1139" loading="lazy" decoding="async"><figcaption>(1) <b>Company Account</b>: the ledger account in your chart of accounts. (2) <b>Is Company Account</b> must be ticked.</figcaption></figure>
+<ul>
+<li><b>Company Account</b> must be set. Without it, processing stops with <i>Bank Account … has no linked GL account.</i></li>
+<li>Set <b>Bank</b> to the bank that issues the statement. When several formats could match, the one for this bank is used first.</li>
+</ul>
+<h2>Reconciliation settings</h2>
+<p>Open <span class="path">Abenext AI → Reconciliation Settings</span>.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/reconciliation-settings.webp" alt="AI Reconciliation Settings with tolerance, threshold, AI suggestions and per-company accounts" width="1069" height="693" loading="lazy" decoding="async"><figcaption>AI Reconciliation Settings with the defaults.</figcaption></figure>
+<ol class="steps">
+<li><b>Date Tolerance (Days)</b> (1): how many days apart a bank line and an ERPNext entry can be and still match. Default 3.</li>
+<li><b>Amount Tolerance</b> (2): the largest difference in amount that still counts as a match. Default 0.00 (exact).</li>
+<li><b>Auto-Accept Threshold</b> (3): matches with this confidence or more are accepted by <span class="ui">Accept All Above Threshold</span>. Default 95.</li>
+<li><b>Match Payment Entries</b> and <b>Match Journal Entries</b>: which ERPNext entries to search. Both on by default.</li>
+<li><b>Use AI Suggestions</b> (4): after the rules, ask AI to suggest matches for the lines that are left. Needs an active licence.</li>
+<li><b>Accounts by Company</b> (5): for each company, the ledger accounts for <b>bank charges</b> and <b>withholding tax</b>. They are offered when you create entries for unmatched lines. The two <b>Default</b> accounts above are used for any company not in the table.</li>
+</ol>
+<div class="tip"><p>Keep the Amount Tolerance at 0 unless your bank rounds amounts. A tolerance makes it easier to match the wrong entry.</p></div>

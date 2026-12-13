@@ -1,0 +1,30 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head -%}
+{%- macro pill(status) -%}<span class="abx-spill abx-spill--{{ status|lower|replace(' ', '-') }}">{{ status }}</span>{%- endmacro -%}
+{% block abx_content %}
+{{ page_head([("/status", "System status")], "System status", "Abenext services") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-container--narrow">
+		{% if overall %}
+		<div class="abx-status-banner abx-status-banner--{{ 'ok' if overall == 'Operational' else 'warn' }}" role="status">
+			{{ icon("circle-check" if overall == "Operational" else "triangle-alert", 22) }}
+			<div><b>{{ "All services are operating normally." if overall == "Operational" else "Some services are affected." }}</b><small>Updated by our team{% if updated %} · last change {{ updated }} (Pakistan time){% endif %}</small></div>
+		</div>
+		<ul class="abx-status-list">
+			{% for s in services %}<li><div><b>{{ s.service_name }}</b>{% if s.description %}<small>{{ s.description }}</small>{% endif %}</div>{{ pill(s.status) }}</li>{% endfor %}
+		</ul>
+		{% else %}
+		<p class="abx-muted">Service status hasn't been published yet. If something isn't working, <a href="/contact?interest=support">contact support</a>.</p>
+		{% endif %}
+		{% if open_incidents %}
+		<h2>Current incidents</h2>
+		{% for i in open_incidents %}<article class="abx-incident"><header><b>{{ i.title }}</b>{{ pill(i.status) }}</header><small>Started {{ i.started_label }}{% if i.services %} · {{ i.services.splitlines()|join(", ") }}{% endif %}</small>{% if i.updates %}<div class="abx-incident__body">{{ i.updates }}</div>{% endif %}</article>{% endfor %}
+		{% endif %}
+		<h2>Past incidents</h2>
+		{% if past_incidents %}
+		{% for i in past_incidents %}<article class="abx-incident"><header><b>{{ i.title }}</b>{{ pill(i.status) }}</header><small>{{ i.started_label }}{% if i.resolved_label %} to {{ i.resolved_label }}{% endif %}{% if i.services %} · {{ i.services.splitlines()|join(", ") }}{% endif %}</small>{% if i.updates %}<div class="abx-incident__body">{{ i.updates }}</div>{% endif %}</article>{% endfor %}
+		{% else %}<p class="abx-muted">No incidents have been reported.</p>{% endif %}
+	</div>
+</section>
+{% endblock %}

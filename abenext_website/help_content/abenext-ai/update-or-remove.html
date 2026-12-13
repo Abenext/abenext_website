@@ -1,0 +1,39 @@
+{
+ "title": "Update or remove Abenext AI",
+ "section": "installation",
+ "order": 2,
+ "level": "Intermediate",
+ "summary": "How to update to a new version, what an update changes, and how to remove the app.",
+ "keywords": [
+  "update",
+  "upgrade",
+  "uninstall",
+  "remove",
+  "version"
+ ],
+ "related": [
+  "help/abenext-ai/install",
+  "help/abenext-ai/v1-4-4"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>Update</h2>
+<ol class="steps">
+<li>Read the <a href="/release-notes/abenext-ai">release notes</a> for the new version.</li>
+<li>Back up: <code>bench --site your-site backup</code>.</li>
+<li>Pull the new version: <code>bench update --apps abenext_ai</code>, or in <code>apps/abenext_ai</code> run <code>git pull</code> then <code>bench --site your-site migrate</code>.</li>
+<li>Restart: <code>bench restart</code>.</li>
+</ol>
+<p>Updates keep your own choices. Settings you have saved are not changed. Only settings that were never saved get the new defaults. Collections stages you've edited are kept, and new Watchdog rules are added.</p>
+<div class="warn"><p>Version 1.3.2 untick <span class="ui">Send Reminders</span> once, as a safety step. If you had reminders switched on before that version, tick it again after updating.</p></div>
+<h2>Check your version</h2>
+<p>In ERPNext, open the help menu (your avatar, top right) and choose <b>About</b>. The list shows <i>Abenext AI</i> with its version.</p>
+<h2>Remove</h2>
+<ol class="steps">
+<li>Back up first. Removing the app deletes its own records: statements, bank formats, findings, rules, reminder logs and its settings.</li>
+<li>Run <code>bench --site your-site uninstall-app abenext_ai</code>.</li>
+</ol>
+<p>ERPNext records the app created stay: Bank Transactions, reconciliations, and Journal Entries you submitted. Fields the app added to the Customer form may remain; you can delete them from Customize Form.</p>

@@ -48,10 +48,20 @@ def get_context(context):
 	context.is_staff = not context.is_guest and frappe.get_cached_value("User", user, "user_type") == "System User"
 	customer = None if context.is_guest else portal.customer_for_user(user)
 	currency = frappe.db.get_value("Customer", customer, "default_currency") if customer else None
-	existing = frappe.db.get_value(
-		"Abenext Product Licence", {"customer": customer, "product": plan.product, "status": ["!=", "Revoked"]}, ["name", "site_domain"], as_dict=True
-	) if customer else None
-	ever_had = bool(customer and frappe.db.exists("Abenext Product Licence", {"customer": customer, "product": plan.product}))
+	from abenext_server.customer_portal import ai_adapter
+
+	is_ai = ai_adapter.is_ai_product(plan.product)
+	if is_ai:
+		facts = ai_adapter.plan_facts(doc)
+		usage = ([f"{facts['ai_lines']:,} AI lines a month"] if facts["ai_lines"] else []) + facts["ai_tools"]
+		last = frappe.get_all("AI License", filters={"customer": customer}, fields=["name", "site_url"], order_by="creation desc", limit=1) if customer else []
+		existing = {"name": last[0].name, "site_domain": last[0].site_url} if last else None
+		ever_had = bool(last)
+	else:
+		existing = frappe.db.get_value(
+			"Abenext Product Licence", {"customer": customer, "product": plan.product, "status": ["!=", "Revoked"]}, ["name", "site_domain"], as_dict=True
+		) if customer else None
+		ever_had = bool(customer and frappe.db.exists("Abenext Product Licence", {"customer": customer, "product": plan.product}))
 	trial_days = frappe.utils.cint(portal.settings().trial_days)
 	unpaid = frappe.db.get_value(
 		"Sales Invoice",
@@ -62,6 +72,7 @@ def get_context(context):
 	context.update(
 		{
 			"plan": plan,
+			"is_ai": is_ai,
 			"product": product,
 			"period": period,
 			"prices": prices,

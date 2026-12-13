@@ -1,0 +1,60 @@
+{
+ "title": "Bank formats: how statements are read",
+ "section": "configuration",
+ "order": 3,
+ "level": "Intermediate",
+ "summary": "How Abenext AI recognises a bank's PDF statement, the formats it ships with, and how to add a format for another bank.",
+ "keywords": [
+  "bank format",
+  "column map",
+  "header keywords",
+  "date format",
+  "new bank",
+  "pdf layout"
+ ],
+ "related": [
+  "help/abenext-ai/bank-format-fields",
+  "help/abenext-ai/statement-not-read",
+  "help/abenext-ai/reconcile-a-bank-statement"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Every bank lays out its statement differently. An <b>AI Bank Format</b> tells the app how to read one layout.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/bank-formats-list.webp" alt="List of AI Bank Formats" width="1069" height="1112" loading="lazy" decoding="async"><figcaption>{path('Abenext AI', 'Bank Formats')}: the formats the app ships, plus one added for the documentation example.</figcaption></figure>
+<h2>How a format is chosen</h2>
+<p>When you process a statement, the app reads the first page and picks the enabled format whose <b>Header Keywords</b> <i>all</i> appear on it. If more than one matches, the format for the Bank Account's bank wins.</p>
+<h2>Add a format for your bank</h2>
+<ol class="steps">
+<li>Open a statement PDF from your bank and note: a few words that always appear on the first page (bank name, a column title), the column titles, and how dates are written.</li>
+<li>Open <span class="path">Abenext AI → Bank Formats</span> and click <span class="ui">+ Add AI Bank Format</span>.</li>
+<li>Fill in <b>Format Name</b>, <b>Bank</b> and tick <b>Enabled</b>.</li>
+<li><b>Header Keywords</b> (1): comma-separated words that identify this bank's statement, for example <code>Example Bank, Booking Date</code>.</li>
+<li><b>Date Format</b> (2): how dates look, in Python format codes: <code>%d %b %Y</code> for <i>01 Dec 2026</i>, <code>%d/%m/%Y</code> for <i>01/12/2026</i>.</li>
+<li><b>Column Map</b> (3): which column title holds what (see below).</li>
+<li>Save, then process a statement to test it.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/bank-format.webp" alt="AI Bank Format form with header keywords, date format and column map" width="1069" height="987" loading="lazy" decoding="async"><figcaption>A format for a statement with Booking Date, Description, Debit, Credit and Balance columns.</figcaption></figure>
+<h2>The column map</h2>
+<p>A JSON object. <code>columns</code> lists, for each kind of column, the title words used by the bank (lower case):</p>
+<pre><code>{
+ "columns": {
+  "date": ["booking date"],
+  "description": ["description"],
+  "debit": ["debit"],
+  "credit": ["credit"],
+  "balance": ["balance"]
+ },
+ "wide_description": true,
+ "footer_margin": 40
+}</code></pre>
+<dl>
+<dt>date, description, balance</dt><dd>Required. The app looks for these titles to find the table header.</dd>
+<dt>debit and credit</dt><dd>Money out and money in. A statement with one signed amount column can map <code>amount</code> instead.</dd>
+<dt>wide_description</dt><dd>Use when long descriptions run towards the amount columns. Words are kept in the description unless they sit under an amount column.</dd>
+<dt>footer_margin</dt><dd>Space at the bottom of each page to ignore (page numbers, disclaimers).</dd>
+</dl>
+<div class="note"><p>Opening and closing balances are found as table rows (such as <i>Opening Balance</i>) or by labels you can set on the format. The app checks every line against the running balance, so a wrong mapping shows up straight away as a balance mismatch.</p></div>
+<p>If you can't get a format to read your bank's statement, <a href="/contact?interest=support">contact support</a> with a statement that has the account details blacked out.</p>

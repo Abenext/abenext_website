@@ -12,6 +12,10 @@ INTERESTS = {
 	"cloud-hosting": "Cloud hosting for ERPNext",
 	"support": "Support and maintenance",
 	"abenext-ai": "Abenext AI",
+	"abenext-connect": "Abenext Connect",
+	"abenext-engage": "Abenext Engage",
+	"abenext-crm": "Abenext CRM",
+	"abenext-studio": "Abenext Studio",
 	"other": "Something else",
 }
 

@@ -1,0 +1,14 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, link_card -%}
+{% block abx_content %}
+{{ page_head([("/legal", "Legal")], "Legal", "Policies and terms") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		{% if policies %}
+		<div class="abx-lgrid">{% for p in policies %}{{ link_card(p.url, "scale", p.title, p.summary, meta="Revision " ~ p.revision ~ (" · effective " ~ p.effective_date if p.effective_date else "")) }}{% endfor %}</div>
+		{% else %}
+		<p class="abx-muted">Our policies are being finalised. Questions: <a href="mailto:hello@abenext.com">hello@abenext.com</a>.</p>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}
