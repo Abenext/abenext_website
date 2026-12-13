@@ -1600,3 +1600,11 @@ p { margin: 0; }
 .abx-footer__legal a:hover { opacity: 1; text-decoration: underline; }
 .abx-phead h1 + .abx-lead { margin-top: 14px; }
 .abx-section h2 + .abx-lgrid, .abx-section h2 + .abx-work-grid, .abx-section h2 + .abx-ind-grid { margin-top: 24px; }
+.abx-price-card__pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.abx-price-card__fine { font-size: 13.5px; line-height: 20px; color: var(--text-secondary); }
+.abx-price-card__free { font-size: 14px; justify-content: center; margin-top: 4px; }
+.abx-licence__hint { grid-column: 1 / -1; font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+.abx-licence__btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.abx-code [data-secret-field] { font-size: 15px; letter-spacing: .02em; }
+.abx-licence__facts code { font: 600 14px var(--font-mono); }
+[data-plan-price][hidden] { display: none !important; }

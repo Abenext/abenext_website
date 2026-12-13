@@ -7,8 +7,8 @@ from abenext_website.website import base_context
 
 no_cache = 1
 
-ORDER = ["abenext_connect", "abenext_engage", "abenext_crm", "abenext_studio"]
-ICONS = {"abenext_connect": "layers", "abenext_engage": "headset", "abenext_crm": "users", "abenext_studio": "pencil-ruler"}
+ORDER = ["abenext_ai", "abenext_connect", "abenext_engage", "abenext_crm", "abenext_studio"]
+ICONS = {"abenext_ai": "sparkles", "abenext_connect": "layers", "abenext_engage": "headset", "abenext_crm": "users", "abenext_studio": "pencil-ruler"}
 METERS = [
 	("messages.count", "Messages a month", 1),
 	("ai.units", "AI units a month", 1),
@@ -25,7 +25,7 @@ def get_context(context):
 		context,
 		"/pricing",
 		title="Pricing | Abenext",
-		description="Prices for Abenext Connect, Engage, CRM and Studio. One licence per application, per site.",
+		description="Prices for Abenext AI, Connect, Engage, CRM and Studio. Abenext AI's app is free and open source; AI features and the other applications are licensed per site.",
 	)
 	catalogue = {p["product"]: p for p in portal.public_catalogue()}
 	products = []
@@ -35,6 +35,11 @@ def get_context(context):
 			continue
 		plans = p["plans"] if p["available"] else []
 		first = dict(plans[0], usage_labels=usage_labels(plans[0])) if plans else None
+		plans = sorted(
+			(dict(pl, usage_labels=usage_labels(pl)) for pl in plans),
+			key=lambda pl: (pl["prices"].get("PKR", {}).get("month") or pl["prices"].get("USD", {}).get("month") or 0, pl.get("ai_lines") or 0),
+		)
+		first = dict(plans[0]) if plans else None
 		products.append(dict(p, icon=ICONS[pid], plans=plans, first=first))
 	context.products = products
 	context.money = money
@@ -43,6 +48,10 @@ def get_context(context):
 		frappe.db.get_value("Customer", customer, "default_currency") if customer else None
 	) or "PKR"
 	rows = [("One site per licence", {p["product"]: ("Yes" if p["released"] else "At release") for p in products})]
+	if any(p.get("open_source_url") for p in products):
+		rows.append(("Free open-source app", {p["product"]: ("Yes (MIT)" if p.get("open_source_url") else "—") for p in products}))
+	if any(p.get("ai") for p in products):
+		rows.append(("AI lines a month", {p["product"]: (_range([pl.get("ai_lines") for pl in p["plans"]]) if p["available"] and p.get("ai") else "—") for p in products}))
 	for meter, label, div in METERS:
 		vals = {}
 		for p in products:
@@ -56,8 +65,18 @@ def get_context(context):
 	return context
 
 
+def _range(values):
+	values = sorted(v for v in values if v)
+	if not values:
+		return "—"
+	return f"{values[0]:,}" if values[0] == values[-1] else f"{values[0]:,} to {values[-1]:,}"
+
+
 def usage_labels(plan):
 	labels = []
+	if plan.get("ai_lines"):
+		labels.append(f"{plan['ai_lines']:,} AI lines a month")
+	labels += plan.get("ai_tools") or []
 	for meter, label, div in METERS:
 		qty = plan.get("included_usage", {}).get(meter)
 		if qty:

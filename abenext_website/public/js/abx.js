@@ -288,7 +288,8 @@
 			e.preventDefault();
 			var submitter = e.submitter || $("button[type=submit]", form);
 			if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) return;
-			var missing = $$("[required]", form).filter(function (el) { return !String(el.value || "").trim(); });
+			if (submitter && submitter.dataset.confirmRotate && !window.confirm(submitter.dataset.confirmRotate)) return;
+			var missing = $$("[required]", form).filter(function (el) { return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim(); });
 			$$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
 			if (missing.length) {
 				missing.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
@@ -322,6 +323,14 @@
 					$("[data-copy]", box).focus();
 					return;
 				}
+				if (form.dataset.done === "secret" && m.signing_secret) {
+					var sb = $(".abx-code", form);
+					$$("[data-secret-field]", sb).forEach(function (el) { el.textContent = m[el.dataset.secretField] || ""; });
+					var st2 = $(".abx-status", form); if (st2) st2.hidden = true;
+					sb.hidden = false;
+					$("[data-copy]", sb).focus();
+					return;
+				}
 				portalStatus(form, true, "Done. Updating…");
 				window.location.assign(form.dataset.next || window.location.href);
 			}).catch(function () {
@@ -334,7 +343,7 @@
 	});
 	$$("[data-copy]").forEach(function (btn) {
 		btn.addEventListener("click", function () {
-			var code = $("[data-code]", btn.closest(".abx-code")).textContent, label = btn.querySelector("span");
+			var code = $("code", btn.parentNode).textContent, label = btn.querySelector("span");
 			function done() { label.textContent = "Copied"; setTimeout(function () { label.textContent = "Copy"; }, 1800); }
 			if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
 		});
@@ -567,9 +576,10 @@
 				if (!siteLater && site && !/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(site.replace(/^https?:\/\//, "").split("/")[0])) {
 					siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, "Enter your ERPNext site's domain, for example erp.example.com."); return Promise.resolve();
 				}
-				if (!siteLater && !site) { siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, "Enter your site, or tick \"My site isn't ready yet\"."); return Promise.resolve(); }
+				if (!siteLater && !site) { siteInput.setAttribute("aria-invalid", "true"); siteInput.focus(); coStatus(form, false, form.querySelector("[data-site-later]") ? "Enter your site, or tick \"My site isn't ready yet\"." : "Enter the ERPNext site you'll use it on, for example erp.example.com."); return Promise.resolve(); }
 				if (co.dataset.hasCustomer === "1") { step(3); return Promise.resolve(); }
 				var d = {}; ["company_name", "country", "address_line", "city", "phone", "tax_id", "billing_email"].forEach(function (k) { if (form.elements[k]) d[k] = form.elements[k].value.trim(); });
+				if (form.elements.accept_terms) d.accept_terms = form.elements.accept_terms.checked ? 1 : 0;
 				return call("abenext_server.customer_portal.portal.register_account", d).then(function (res) {
 					if (res.ok) { co.dataset.hasCustomer = "1"; step(3); return; }
 					coStatus(form, false, serverMessage(res.j, "We couldn't save your company details. Please check them and try again."));

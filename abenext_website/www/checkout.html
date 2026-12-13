@@ -1,5 +1,6 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_policies.html" import accept -%}
 
 {% macro status() -%}
 <div class="abx-status" role="status" aria-live="polite" tabindex="-1" hidden>
@@ -66,10 +67,15 @@
 						{% endif %}
 						<div class="abx-field abx-field--full abx-co-site">
 							<label for="c-site">Your ERPNext site</label>
-							<input id="c-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com" maxlength="253" value="{{ (site)|e }}" data-site-input>
+							<input id="c-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com" maxlength="253" value="{{ (site)|e }}" data-site-input{% if is_ai %} required{% endif %}>
+							{% if is_ai %}
+							<p>Abenext AI works on this one site. After the trial starts or payment is confirmed, your account shows the licence ID and signing secret to enter in AI Settings on this site.</p>
+							{% else %}
 							<p>The licence works on this one site. Your activation code is bound to it.</p>
 							<label class="abx-co-check"><input type="checkbox" name="site_later" data-site-later> My site isn't ready yet. I'll add it before activating.</label>
+							{% endif %}
 						</div>
+						{% if not customer %}{{ accept(terms.registration) }}{% endif %}
 						<div class="abx-form__foot">
 							<p>{% if not customer %}We use these details for your invoices.{% endif %}</p>
 							<button class="abx-btn abx-btn--primary" type="submit"><span>Continue</span>{{ icon("arrow-right", 18) }}</button>
@@ -89,7 +95,9 @@
 							{% endif %}
 							<label class="abx-co-option"><input type="radio" name="mode" value="subscribe"{% if mode == "subscribe" or not trial_ok %} checked{% endif %}{% if unpaid %} disabled{% endif %}><span><strong>Subscribe now</strong><em>We create your invoice with bank details. The licence turns on when payment is confirmed.</em></span></label>
 						</fieldset>
-						{% if terms.terms %}
+						{% if terms.checkout %}
+						{{ accept(terms.checkout) }}
+						{% elif terms.terms %}
 						<label class="abx-field--full abx-co-check"><input type="checkbox" name="accept_terms" value="1" required> I agree to the <a href="{{ (terms.terms)|e }}" target="_blank" rel="noopener">Terms of Service</a>{% if terms.privacy %}, <a href="{{ (terms.privacy)|e }}" target="_blank" rel="noopener">Privacy Policy</a>{% endif %}{% if terms.refund %} and <a href="{{ (terms.refund)|e }}" target="_blank" rel="noopener">Refund and cancellation policy</a>{% endif %}.</label>
 						{% endif %}
 						<div class="abx-form__foot">
@@ -119,7 +127,7 @@
 					{% endif %}{% endfor %}
 					{% endif %}{% endfor %}
 				</dl>
-				<p class="abx-co-summary__note">{% if not currency %}Your currency is confirmed from your billing country. {% endif %}Any taxes appear on your invoice. One licence for one site; after the grace period the app becomes read-only until renewal, and your data stays viewable and exportable.</p>
+				<p class="abx-co-summary__note">{% if not currency %}Your currency is confirmed from your billing country. {% endif %}Any taxes appear on your invoice. One licence for one site; {% if is_ai %}if it lapses, only AI features pause and the open-source app keeps working.{% else %}after the grace period the app becomes read-only until renewal, and your data stays viewable and exportable.{% endif %}</p>
 			</aside>
 		</div>
 	{% endif %}
