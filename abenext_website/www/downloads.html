@@ -10,9 +10,9 @@
 			<header><span class="abx-chip-icon">{{ icon(p.icon, 22) }}</span><h2>{{ p.name }}</h2><span class="abx-tag {{ 'abx-tag--live' if p.available else 'abx-tag--soon' }}">{{ "Available" if p.available else "Coming soon" }}</span></header>
 			{%- if p.open_source %}
 			<p>Open source (MIT). Version {{ abx_ai_version }} and later. Run these in your bench folder:</p>
-			<pre class="abx-code-block"><code>{{ p.install|e }}</code></pre>
+			<pre class="abx-code-block" tabindex="0"><code>{{ p.install|e }}</code></pre>
 			{{ checks(p.requirements) }}
-			<p class="abx-dl__links"><a class="abx-link" href="{{ p.repo }}" rel="noopener"><span>Source on GitHub</span>{{ icon("github", 18) }}</a>{% if p.slug in has_help %}<a class="abx-link" href="/help/{{ p.slug }}"><span>Installation guide</span>{{ icon("arrow-right", 18) }}</a>{% endif %}{% if p.slug in has_notes %}<a class="abx-link" href="/release-notes/{{ p.slug }}"><span>Release notes</span>{{ icon("arrow-right", 18) }}</a>{% endif %}</p>
+			<p class="abx-dl__links"><a class="abx-link" href="{{ p.repo }}" rel="noopener"><span>Source on GitHub</span>{{ icon("github", 18) }}</a>{% if p.slug in has_help %}<a class="abx-link" href="/help/{{ p.slug }}"><span>Installation guide</span>{{ icon("arrow-right", 18) }}</a>{% endif %}{% if p.slug in has_notes %}<a class="abx-link" href="/releases/{{ p.slug }}"><span>Release notes</span>{{ icon("arrow-right", 18) }}</a>{% endif %}</p>
 			{%- elif p.available %}
 			<p>{{ p.name }} isn't a public download. To install it on your site, <a href="/contact?interest=other">contact us</a>; you'll need an active licence, which you can get from <a href="/pricing#{{ p.product }}">pricing</a>.</p>
 			{%- else %}

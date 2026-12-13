@@ -12,7 +12,7 @@
 		<form class="abx-hsearch abx-hsearch--sm" action="/help" method="get" role="search" data-help-search>
 			<label class="sr-only" for="help-q">Search the Help Center</label>
 			{{ icon("search", 20) }}
-			<input id="help-q" name="q" type="search" placeholder="Search the Help Center" autocomplete="off" maxlength="100" aria-controls="help-suggest" aria-autocomplete="list">
+			<input id="help-q" name="q" type="search" placeholder="Search the Help Center" autocomplete="off" maxlength="100" aria-controls="help-suggest" role="combobox" aria-expanded="false" aria-autocomplete="list">
 			<button class="abx-btn abx-btn--primary" type="submit">Search</button>
 			<ul class="abx-hsearch__suggest" id="help-suggest" role="listbox" hidden></ul>
 		</form>

@@ -33,7 +33,7 @@
 							{%- endfor %}
 						</div>
 						<div class="abx-menu__foot abx-menu__foot--links">
-							<a href="/products">All products</a><a href="/pricing">Plans and prices</a><a href="/help">Help Center</a><a href="/downloads">Downloads</a><a href="/release-notes">Release notes</a>
+							<a href="/products">All products</a><a href="/pricing">Plans and prices</a><a href="/help">Help Center</a><a href="/downloads">Downloads</a><a href="/releases">Release notes</a>
 						</div>
 					</div>
 				</li>
@@ -63,10 +63,10 @@
 					</div>
 				</li>
 				<li class="abx-nav__item">
-					{{ trigger("resources", "Resources", path.startswith(("/help", "/downloads", "/release-notes", "/status", "/security", "/support"))) }}
+					{{ trigger("resources", "Resources", path.startswith(("/help", "/downloads", "/releases", "/resources", "/status", "/security", "/support"))) }}
 					<div class="abx-menu" id="abx-menu-resources">
 						<div class="abx-menu__grid">{% for it in nav.resources or [] %}{{ menu_item(it) }}{% endfor %}</div>
-						<div class="abx-menu__foot"><span>Invoices, licences and connection details</span><a class="abx-link" href="/portal"><span>Your account</span>{{ icon("arrow-right", 18) }}</a></div>
+						<div class="abx-menu__foot"><a class="abx-link" href="/portal"><span>Your account</span>{{ icon("arrow-right", 18) }}</a><a class="abx-link" href="/resources"><span>All resources</span>{{ icon("arrow-right", 18) }}</a></div>
 					</div>
 				</li>
 				<li class="abx-nav__item"><a class="abx-nav__link" href="/pricing"{% if path == "/pricing" %} aria-current="page"{% endif %}>Pricing</a></li>
@@ -97,7 +97,7 @@
 		</details>
 		<details>
 			<summary>Resources {{ icon("chevron-down", 18) }}</summary>
-			<div>{% for it in nav.resources or [] %}<a href="{{ it.url }}">{{ it.name }}</a>{% endfor %}<a href="/work">Our work</a><a href="/about">About Abenext</a></div>
+			<div>{% for it in nav.resources or [] %}<a href="{{ it.url }}">{{ it.name }}</a>{% endfor %}<a href="/resources">All resources</a><a href="/work">Our work</a><a href="/about">About Abenext</a></div>
 		</details>
 		<a href="/pricing">Pricing</a>
 		<a href="/login" data-account-link>Sign in</a>

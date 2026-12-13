@@ -136,7 +136,7 @@
 		<div>
 			<p class="abx-eyebrow">Install</p>
 			<h2>Two commands</h2>
-			<pre class="abx-code-block"><code>{{ p.install|e }}</code></pre>
+			<pre class="abx-code-block" tabindex="0"><code>{{ p.install|e }}</code></pre>
 			<p class="abx-muted">Run them in your bench folder. Full steps are in <a href="{{ help.url + '/install' if help else '/downloads#' + p.slug }}">the installation guide</a>.</p>
 		</div>
 	</div>
@@ -147,7 +147,7 @@
 <section class="abx-section abx-section--alt">
 	<div class="abx-container">
 		<div class="abx-lgrid abx-lgrid--2">
-						{% if notes %}{{ link_card("/release-notes/" + p.slug, "file-text", "Release notes", "Latest: " + notes[0].title) }}{% endif %}
+						{% if notes %}{{ link_card("/releases/" + p.slug, "file-text", "Release notes", "Latest: " + notes[0].title) }}{% endif %}
 		</div>
 	</div>
 </section>

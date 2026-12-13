@@ -27,14 +27,17 @@
 				<ul>{% for it in (abx_nav.services if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}</ul>
 			</div>
 			<div>
+				<h2>Solutions</h2>
+				<ul>{% for it in (abx_nav.solutions if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}<li><a href="/industries">Industries</a></li></ul>
+			</div>
+			<div>
 				<h2>Resources</h2>
-				<ul>{% for it in (abx_nav.resources if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}<li><a href="https://github.com/Abenext/abenext_ai" rel="noopener">GitHub</a></li></ul>
+				<ul>{% for it in (abx_nav.resources if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}<li><a href="/resources">All resources</a></li><li><a href="https://github.com/Abenext/abenext_ai" rel="noopener">GitHub</a></li></ul>
 			</div>
 			<div>
 				<h2>Company</h2>
 				<ul>
 					<li><a href="/about">About Abenext</a></li>
-					<li><a href="/industries">Industries</a></li>
 					<li><a href="/work">Our work</a></li>
 					<li><a href="/contact">Contact</a></li>
 					{%- if abx_site and abx_site.linkedin_url %}<li><a href="{{ abx_site.linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></li>{% endif %}
