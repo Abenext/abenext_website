@@ -43,3 +43,31 @@ class TestArchitecture(FrappeTestCase):
 
 	def test_unknown_solution_is_not_found(self):
 		self.assertIsNone(site_data.solution("no-such-solution"))
+
+
+class TestSeoRoutes(FrappeTestCase):
+	def test_sitemap_lists_every_website_page_once(self):
+		from abenext_website.www.sitemap import website_routes
+
+		routes = website_routes()
+		self.assertEqual(len(routes), len(set(routes)))
+		for expected in ("", "solutions", "resources", "releases", "products/abenext-ai", "services/frappe-development",
+				"solutions/finance-automation", "industries/pharma"):  # fmt: skip
+			self.assertIn(expected, routes)
+		for private in ("portal", "checkout", "login"):
+			self.assertNotIn(private, routes)
+
+	def test_robots_points_to_sitemap_and_keeps_private_pages_out(self):
+		from abenext_website.www import robots
+
+		txt = robots.get_context(frappe._dict())["robots_txt"]
+		if frappe.db.get_single_value("Website Settings", "robots_txt"):
+			self.skipTest("This site has its own robots.txt in Website Settings")
+		self.assertIn("Sitemap: ", txt)
+		for path in ("/app", "/api/", "/portal", "/checkout"):
+			self.assertIn(f"Disallow: {path}", txt)
+
+	def test_old_release_notes_links_redirect(self):
+		redirects = {r["source"]: r["target"] for r in frappe.get_hooks("website_redirects")}
+		self.assertEqual(redirects.get(r"/release-notes"), "/releases")
+		self.assertEqual(redirects.get(r"/release-notes/(.*)"), r"/releases/\1")

@@ -242,7 +242,7 @@ LEGAL = [
 RESOURCES = [
 	("/help", "book-open", "Help Center", "Guides, references and answers for every application."),
 	("/downloads", "download", "Downloads", "Install the applications and see what's required."),
-	("/release-notes", "file-text", "Release notes", "What changed in each version."),
+	("/releases", "file-text", "Release notes", "What changed in each version."),
 	("/status", "activity", "System status", "Current status of Abenext services."),
 	("/support", "headset", "Support", "How to get help, and what to include."),
 	("/security", "lock", "Security", "How we protect licences, data and access."),

@@ -9,6 +9,6 @@ def get_context(context):
 	notes = help_center.latest_release_notes(c.name, limit=100) if c else []
 	if not notes:
 		raise frappe.PageDoesNotExistError
-	base_context(context, f"/release-notes/{c.slug}", title=f"{c.title} release notes | Abenext", description=f"What changed in each version of {c.title}.")
+	base_context(context, f"/releases/{c.slug}", title=f"{c.title} release notes | Abenext", description=f"What changed in each version of {c.title}.")
 	context.c, context.notes = c, notes
 	return context

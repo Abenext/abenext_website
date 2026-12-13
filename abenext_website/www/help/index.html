@@ -11,7 +11,7 @@
 		<form class="abx-hsearch" action="/help" method="get" role="search" data-help-search>
 			<label class="sr-only" for="help-q">Search the Help Center</label>
 			{{ icon("search", 20) }}
-			<input id="help-q" name="q" type="search" value="{{ q }}" placeholder="Search guides, settings and errors" autocomplete="off" maxlength="100" aria-controls="help-suggest" aria-autocomplete="list">
+			<input id="help-q" name="q" type="search" value="{{ q }}" placeholder="Search guides, settings and errors" autocomplete="off" maxlength="100" aria-controls="help-suggest" role="combobox" aria-expanded="false" aria-autocomplete="list">
 			<button class="abx-btn abx-btn--primary" type="submit">Search</button>
 			<ul class="abx-hsearch__suggest" id="help-suggest" role="listbox" hidden></ul>
 		</form>
@@ -56,7 +56,7 @@
 <section class="abx-section">
 	<div class="abx-container">
 		<div class="abx-lgrid">
-			{{ link_card("/release-notes", "file-text", "Release notes", "What changed in each version.") }}
+			{{ link_card("/releases", "file-text", "Release notes", "What changed in each version.") }}
 			{{ link_card("/downloads", "download", "Downloads", "Install the applications.") }}
 			{{ link_card("/status", "activity", "System status", "Current status of Abenext services.") }}
 			{{ link_card("/support", "life-buoy", "Still need help?", "How to contact support, and what to include.") }}

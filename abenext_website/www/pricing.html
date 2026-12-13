@@ -101,7 +101,7 @@
 	<div class="abx-container">
 		<h2 id="compare-title" class="abx-pricing__h2">Compare what each plan includes</h2>
 		<p class="abx-pricing__sub">Usage allowances reset each month. Each application needs its own licence.</p>
-		<div class="abx-table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+		<div class="abx-table-wrap" tabindex="0" role="region" aria-label="Plan comparison table">
 			<table class="abx-table abx-table--compare">
 				<thead><tr><th scope="col">Included</th>{% for p in products %}<th scope="col">{{ (p.name)|replace("Abenext ", "")|e }}</th>{% endfor %}</tr></thead>
 				<tbody>{% for label, vals in compare_rows %}<tr><th scope="row">{{ label }}</th>{% for p in products %}<td>{{ vals[p.product] }}</td>{% endfor %}</tr>{% endfor %}</tbody>

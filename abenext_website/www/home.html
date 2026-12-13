@@ -460,7 +460,7 @@
 			<p class="abx-lead" data-reveal>Every setting and workflow of Abenext AI, explained step by step.</p>
 			<form class="abx-hsearch abx-hsearch--sm" action="/help" method="get" role="search" data-help-search>
 				<label class="sr-only" for="home-q">Search the Help Center</label>{{ icon("search", 20) }}
-				<input id="home-q" name="q" type="search" placeholder="Search guides, settings and errors" autocomplete="off" maxlength="100" aria-controls="home-suggest" aria-autocomplete="list">
+				<input id="home-q" name="q" type="search" placeholder="Search guides, settings and errors" autocomplete="off" maxlength="100" aria-controls="home-suggest" role="combobox" aria-expanded="false" aria-autocomplete="list">
 				<button class="abx-btn abx-btn--primary" type="submit">Search</button>
 				<ul class="abx-hsearch__suggest" id="home-suggest" role="listbox" hidden></ul>
 			</form>

@@ -258,14 +258,17 @@ website_route_rules = [
 	{"from_route": "/help/<category>", "to_route": "help/category"},
 	{"from_route": "/help/<category>/<article>", "to_route": "help/article"},
 	{"from_route": "/legal/<policy>", "to_route": "legal/policy"},
-	{"from_route": "/release-notes", "to_route": "release_notes"},
-	{"from_route": "/release-notes/<category>", "to_route": "release_notes/category"},
+	{"from_route": "/releases", "to_route": "release_notes"},
+	{"from_route": "/releases/<category>", "to_route": "release_notes/category"},
 ]
 
 # Frappe's own knowledge base pages: the Help Center replaces them.
 website_redirects = [
 	{"source": r"/kb", "target": "/help"},
 	{"source": r"/kb/(.*)", "target": "/help"},
+	# Release notes moved to /releases; old links keep working
+	{"source": r"/release-notes", "target": "/releases"},
+	{"source": r"/release-notes/(.*)", "target": r"/releases/\1"},
 ]
 
 doc_events = {
