@@ -11,7 +11,7 @@
 			<h2>What's included</h2>
 			{{ checks(s.points) }}
 			<div class="abx-hero__ctas">
-				<a class="abx-btn abx-btn--primary" href="/contact?interest={{ s.interest }}"><span>Talk to us about {{ (s.display_name or s.name)|lower }}</span>{{ icon("arrow-right", 18) }}</a>
+				<a class="abx-btn abx-btn--primary" href="/contact?interest={{ s.interest }}"><span>Talk to us about this service</span>{{ icon("arrow-right", 18) }}</a>
 			</div>
 		</div>
 		<div>
@@ -34,7 +34,7 @@
 {% if s.faq %}
 <section class="abx-section" aria-labelledby="faq-title">
 	<div class="abx-container abx-narrow">
-		<h2 id="faq-title">Questions about {{ (s.display_name or s.name)|lower }}</h2>
+		<h2 id="faq-title">{{ s.display_name or s.name }}: common questions</h2>
 		{{ faq(s.faq) }}
 	</div>
 </section>
