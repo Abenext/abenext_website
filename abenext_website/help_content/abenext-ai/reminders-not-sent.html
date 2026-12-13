@@ -1,0 +1,44 @@
+{
+ "title": "Reminders or reports aren't being sent",
+ "section": "troubleshooting",
+ "order": 4,
+ "summary": "Why a customer didn't get a payment reminder, or the morning report didn't arrive.",
+ "keywords": [
+  "reminders not sent",
+  "skipped",
+  "failed",
+  "scheduler",
+  "email account",
+  "morning report"
+ ],
+ "related": [
+  "help/abenext-ai/set-up-collections-agent",
+  "help/abenext-ai/collections-reminders",
+  "help/abenext-ai/set-up-audit-watchdog"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>Scheduled jobs are paused</h2>
+<p>If the site's scheduler is paused, nothing runs at 7:00 or 10:00. Settings pages and the Watchdog dashboard show a warning:</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/troubleshooting-scheduler-paused.webp" alt="Warning that scheduled jobs are paused" width="1069" height="785" loading="lazy" decoding="async"><figcaption>The warning on AI Collections Settings.</figcaption></figure>
+<p>Ask whoever hosts ERPNext to run <code>bench --site your-site enable-scheduler</code>.</p>
+<h2>A customer didn't get a reminder</h2>
+<p>Check <span class="path">Abenext AI → Reminder Log</span> first. Then check each of these:</p>
+<ul>
+<li><b>Send Reminders</b> unticked, or <b>Test Mode</b> on (it went to the test address).</li>
+<li>The customer has <b>Stop Reminders</b> ticked, a <b>Promised Payment Date</b> today or later, or is disabled.</li>
+<li>The oldest overdue invoice isn't yet as old as the first stage's <b>Days Overdue</b>.</li>
+<li>That stage was already sent for this overdue period.</li>
+<li>The total is below <b>Minimum Amount Due</b>.</li>
+<li><i>Skipped: No email for this customer.</i> Add a Collections Email or a primary contact email.</li>
+<li><i>Failed</i>: the email couldn't be sent. Check the outgoing Email Account and the Error Log entry <i>Abenext Collections: reminder failed</i>.</li>
+</ul>
+<h2>The morning report didn't arrive</h2>
+<ul>
+<li><b>Send Morning Report</b> isn't ticked, or there were no open findings at the chosen severity.</li>
+<li>Recipients is empty and no System Manager or Accounts Manager has an email address.</li>
+<li>Check the Error Log for <i>Abenext Watchdog: morning report email failed</i>.</li>
+</ul>

@@ -1,0 +1,44 @@
+{
+ "title": "Fields: AI Bank Format and column map keys",
+ "section": "feature-reference",
+ "order": 3,
+ "summary": "Every field on a bank format, and every key the column map understands.",
+ "keywords": [
+  "bank format",
+  "column map",
+  "json"
+ ],
+ "related": [
+  "help/abenext-ai/bank-formats",
+  "help/abenext-ai/statement-not-read"
+ ],
+ "level": "Intermediate",
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Open from <span class="path">Abenext AI → Bank Formats</span>. See <a href='/help/abenext-ai/bank-formats'>Bank formats</a> for how to add one.</p><h2>AI Bank Format</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Format Name</b></td><td>Text</td><td>A name for this layout, for example <i>Example Bank - Statement</i>. <small>(Required)</small></td></tr>
+<tr><td><b>Bank</b></td><td>Link to Bank</td><td>The ERPNext Bank this format belongs to. When several formats match a statement, the one for the Bank Account's bank is used.</td></tr>
+<tr><td><b>Enabled</b></td><td>Checkbox</td><td>Only enabled formats are tried. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>Learned by AI</b></td><td>Checkbox</td><td>Shows that the format was created with AI help. Information only. <small>(Default: unticked; Filled in automatically)</small></td></tr>
+<tr><td><b>Header Keywords</b></td><td>Text</td><td>Comma-separated words that identify this bank's statement</td></tr>
+<tr><td><b>Date Format</b></td><td>Text</td><td>For example %d/%m/%Y</td></tr>
+<tr><th colspan="3">Layout</th></tr>
+<tr><td><b>Column Map</b></td><td>Code</td><td>JSON describing the table: which column titles mean date, description, debit, credit, balance and others. See the column map keys below.</td></tr>
+<tr><td><b>Notes</b></td><td>Text</td><td>Your own notes about this layout.</td></tr>
+</tbody></table>
+<h2>Column map keys</h2>
+<table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>columns</code></td><td>For each column kind, the title words the bank uses (lower case). Kinds: <code>date</code>, <code>description</code>, <code>balance</code> (required); <code>debit</code> and <code>credit</code>, or one signed <code>amount</code> column (negative, bracketed or DR means money out); <code>fee</code> (a separate fee column, added to money out); <code>reference</code> (the bank's reference). Any other name, for example <code>channel</code>, is read and ignored so its words don't spill into the description.</td></tr>
+<tr><td><code>date_formats</code></td><td>Extra date formats to try, besides the format's Date Format.</td></tr>
+<tr><td><code>wide_description</code></td><td><code>true</code> when long descriptions run towards the amount columns.</td></tr>
+<tr><td><code>opening_balance_label</code>, <code>closing_balance_label</code></td><td>Text before the balance printed above the table. Defaults: <i>opening balance</i>, <i>closing balance</i>.</td></tr>
+<tr><td><code>opening_row_labels</code>, <code>closing_row_labels</code></td><td>Rows inside the table that carry the balance instead of a transaction. Defaults include <i>opening balance</i>, <i>balance b/f</i>, <i>closing balance</i>, <i>balance c/f</i>.</td></tr>
+<tr><td><code>footer_margin</code></td><td>Points at the bottom of each page to ignore. Default 40.</td></tr>
+<tr><td><code>ignore_line_patterns</code></td><td>Regular expressions for lines to ignore, such as repeated page headers.</td></tr>
+<tr><td><code>reference_line_patterns</code></td><td>Regular expressions for lines under a transaction that only carry its reference.</td></tr>
+<tr><td><code>header_depth</code></td><td>For headers printed over two or three lines: how far below the header line still counts as header. Default 14.</td></tr>
+</tbody></table>

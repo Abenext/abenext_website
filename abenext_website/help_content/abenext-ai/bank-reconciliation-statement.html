@@ -1,0 +1,28 @@
+{
+ "title": "Check reconciliation with ERPNext's Bank Reconciliation Statement",
+ "section": "reports",
+ "order": 1,
+ "summary": "Use ERPNext's own report to confirm that your books agree with the bank after reconciling a statement.",
+ "keywords": [
+  "bank reconciliation statement",
+  "report",
+  "balance",
+  "agree"
+ ],
+ "related": [
+  "help/abenext-ai/reconcile-a-bank-statement",
+  "help/abenext-ai/how-it-works-with-erpnext"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>After reconciling, check the result in ERPNext's standard report.</p>
+<ol class="steps">
+<li>Search for <b>Bank Reconciliation Statement</b> in the search bar.</li>
+<li>Choose the <b>Company</b>, the bank's ledger <b>Account</b> and the statement's last date in <b>Date</b>.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/bank-reconciliation-report.webp" alt="ERPNext Bank Reconciliation Statement report" width="1284" height="387" loading="lazy" decoding="async"><figcaption>The report for the example account on 11 Dec 2026.</figcaption></figure>
+<p><b>Expected result:</b> <i>Outstanding Cheques and Deposits to clear</i> shows nothing (or only entries after the statement), and <i>Calculated Bank Statement balance</i> equals the closing balance on the bank's statement.</p>
+<p>If they differ, look for entries posted to the bank account that aren't on the statement, or statement lines that were skipped.</p>

@@ -1,0 +1,65 @@
+{
+ "title": "Fields: Audit Watchdog finding, rule and settings",
+ "section": "feature-reference",
+ "order": 6,
+ "summary": "Every field on Watchdog findings, rules and settings, and the buttons on each.",
+ "keywords": [
+  "watchdog",
+  "finding",
+  "rule",
+  "settings"
+ ],
+ "related": [
+  "help/abenext-ai/audit-watchdog-findings",
+  "help/abenext-ai/watchdog-rules",
+  "help/abenext-ai/set-up-audit-watchdog"
+ ],
+ "level": "Intermediate",
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>Buttons</h2>
+<dl><dt><span class="ui">Mark Fixed</span>, <span class="ui">Ignore</span></dt><dd>On a finding and on its dashboard card. Record who resolved it and when.</dd>
+<dt><span class="ui">Run Checks Now</span></dt><dd>On the dashboard and the findings list. Runs every enabled rule in the background.</dd>
+<dt><span class="ui">Preview Report</span></dt><dd>On the findings list and dashboard. Shows the morning report without sending it.</dd>
+<dt><span class="ui">Explain with AI</span></dt><dd>On the dashboard, with an AI plan. A plain-language analysis of the selected finding.</dd></dl><h2>AI Watchdog Finding</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Finding</b></td><td>Text</td><td>One-line description. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Rule</b></td><td>Link to AI Watchdog Rule</td><td>The rule that found it. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Severity</b></td><td>Choice: High, Medium, Low</td><td>High, Medium or Low, from the rule. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Status</b></td><td>Choice: Open, Ignored, Fixed</td><td>Open, Fixed or Ignored. <small>(Default: Open)</small></td></tr>
+<tr><td><b>Company</b></td><td>Link to Company</td><td>The company the documents belong to. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Document Type</b></td><td>Link to DocType</td><td>Type of the main document. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Document</b></td><td>Link</td><td>The main document. Click to open it. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Related Document Type</b></td><td>Link to DocType</td><td>Type of the second document, for duplicates. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Related Document</b></td><td>Link</td><td>The second document, for duplicates. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Amount</b></td><td>Amount</td><td>The amount involved. <small>(Filled in automatically)</small></td></tr>
+<tr><th colspan="3">Details</th></tr>
+<tr><td><b>Details</b></td><td>Text</td><td>What was found, with the figures. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Note</b></td><td>Text</td><td>Why it was ignored, or what was fixed.</td></tr>
+<tr><th colspan="3">History</th></tr>
+<tr><td><b>First Seen</b></td><td>Date and time</td><td>When it was first found. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Last Seen</b></td><td>Date and time</td><td>When a check last found it. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Resolved By</b></td><td>Text</td><td>Who marked it Fixed or Ignored. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Resolved On</b></td><td>Date and time</td><td>When it was resolved. <small>(Filled in automatically)</small></td></tr>
+</tbody></table><h2>AI Watchdog Rule</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Rule Code</b></td><td>Text</td><td>Fixed code of the check. <small>(Required; Filled in automatically)</small></td></tr>
+<tr><td><b>Rule</b></td><td>Text</td><td>Name of the check. <small>(Required)</small></td></tr>
+<tr><td><b>Enabled</b></td><td>Checkbox</td><td>Untick to stop this check. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>Severity</b></td><td>Choice: High, Medium, Low</td><td>Severity given to its findings. <small>(Default: Medium)</small></td></tr>
+<tr><td><b>Threshold</b></td><td>Number</td><td>A number the check uses; Threshold Means says what it is.</td></tr>
+<tr><td><b>Threshold Means</b></td><td>Text</td><td>What the threshold means for this rule. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Look Back (Days)</b></td><td>Number</td><td>How many days of documents each nightly check looks at. <small>(Default: 30)</small></td></tr>
+<tr><th colspan="3">About</th></tr>
+<tr><td><b>What It Checks</b></td><td>Text</td><td>What the rule checks. <small>(Filled in automatically)</small></td></tr>
+</tbody></table><h2>AI Watchdog Settings</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><th colspan="3">Morning Report</th></tr>
+<tr><td><b>Send Morning Report</b></td><td>Checkbox</td><td>Email a summary of open findings every morning at 7:00. Use Preview Report on the findings list to see it first. <small>(Default: unticked)</small></td></tr>
+<tr><td><b>Include Findings From</b></td><td>Choice: High, Medium, Low</td><td>High: only high. Medium: high and medium. Low: everything. <small>(Default: Medium)</small></td></tr>
+<tr><td><b>Use AI Summary</b></td><td>Checkbox</td><td>Add a short plain-language summary and first actions. Needs the Audit Watchdog AI license. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>Recipients</b></td><td>Text</td><td>Email addresses, one per line. If empty, all System Managers and Accounts Managers receive it.</td></tr>
+</tbody></table>

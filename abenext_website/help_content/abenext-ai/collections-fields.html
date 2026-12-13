@@ -1,0 +1,70 @@
+{
+ "title": "Fields: Collections Agent settings, stages, log and customer",
+ "section": "feature-reference",
+ "order": 7,
+ "summary": "Every field of the Collections Agent: settings, stages, the reminder log and the fields added to the Customer form.",
+ "keywords": [
+  "collections",
+  "stage",
+  "reminder log",
+  "customer"
+ ],
+ "related": [
+  "help/abenext-ai/set-up-collections-agent",
+  "help/abenext-ai/collections-reminders"
+ ],
+ "level": "Intermediate",
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>Buttons</h2>
+<dl><dt><span class="ui">Preview Today's Reminders</span></dt><dd>Shows what would be sent today. Nothing is sent.</dd>
+<dt><span class="ui">Send Now</span></dt><dd>Sends today's reminders straight away instead of waiting for 10:00, after asking you to confirm. In Test Mode they go to the Test Recipient only. Save the settings first.</dd></dl>
+<h2>Status at the top of the page</h2>
+<p>The indicator next to the title shows <b>Reminders off</b>, <b>Test Mode</b> or <b>Sending to customers</b>, and a message repeats where reminders are going.</p>
+<h2>Fields on the Customer form</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Collections Email</b></td><td>Email</td><td>Payment reminders go here. If empty, the customer's primary contact email is used.</td></tr>
+<tr><td><b>Collections Mobile</b></td><td>Phone</td><td>A mobile number for collections. Stored for your team; reminders are sent by email.</td></tr>
+<tr><td><b>Reminder Language</b></td><td>Choice: English, Roman Urdu</td><td>Language for AI-written wording. <small>(Default: English)</small></td></tr>
+<tr><td><b>Stop Reminders</b></td><td>Checkbox</td><td>Never send this customer automatic payment reminders.</td></tr>
+<tr><td><b>Promised Payment Date</b></td><td>Date</td><td>No reminders until after this date.</td></tr>
+</tbody></table>
+<h2>Message variables</h2>
+<p>Stage subjects and messages are Jinja templates. Available: <code>customer_name</code>, <code>company</code>, <code>invoice_table</code>, <code>total_text</code>, <code>invoice_count</code>, <code>oldest_days</code>, <code>stage_name</code>.</p><h2>AI Collections Settings</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><th colspan="3">Collections Agent</th></tr>
+<tr><td><b>Send Reminders</b></td><td>Checkbox</td><td>Off by default. When on, reminders go out every day at 10:00. <small>(Default: unticked)</small></td></tr>
+<tr><td><b>Test Mode</b></td><td>Checkbox</td><td>Every message goes to the Test Recipient instead of the customer. Turn off only when you are ready. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>Test Recipient</b></td><td>Text</td><td>Where every reminder goes while Test Mode is on.</td></tr>
+<tr><td><b>Minimum Amount Due</b></td><td>Amount</td><td>Customers owing less than this (in company currency) are not chased. <small>(Default: 0)</small></td></tr>
+<tr><td><b>Use AI Wording</b></td><td>Checkbox</td><td>With the Collections Agent tool on your Abenext license, the AI writes the message around the invoice table, in the customer's language. Amounts always come from ERPNext. <small>(Default: ticked)</small></td></tr>
+<tr><td><b>CC</b></td><td>Text</td><td>Optional copy of every real reminder, for example your accounts team.</td></tr>
+<tr><th colspan="3">Stages</th></tr>
+<tr><td><b>Stages</b></td><td>Table</td><td>The stages, from first reminder to final notice.</td></tr>
+</tbody></table><h2>AI Collection Stage</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Days Overdue</b></td><td>Number</td><td>The stage applies when the customer's oldest overdue invoice is at least this many days past due. <small>(Required)</small></td></tr>
+<tr><td><b>Stage</b></td><td>Text</td><td>Name of the stage, shown in the log. <small>(Required)</small></td></tr>
+<tr><td><b>Tone</b></td><td>Choice: Friendly, Firm, Final notice</td><td>Friendly, Firm or Final notice. Guides the AI wording. <small>(Default: Friendly)</small></td></tr>
+<tr><td><b>Attach Invoices</b></td><td>Checkbox</td><td>Attach each overdue invoice as a PDF. <small>(Default: ticked)</small></td></tr>
+<tr><th colspan="3">Message</th></tr>
+<tr><td><b>Subject</b></td><td>Text</td><td>Email subject. Can use {{ company }} and the other variables listed under Message. <small>(Required)</small></td></tr>
+<tr><td><b>Message</b></td><td>Rich text</td><td>Jinja. Available: customer_name, company, invoice_table, total_text, invoice_count, oldest_days, stage_name. <small>(Required)</small></td></tr>
+</tbody></table><h2>AI Collection Log</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Customer</b></td><td>Link to Customer</td><td>Who the reminder was for. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Company</b></td><td>Link to Company</td><td>The company whose invoices were overdue. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Stage</b></td><td>Text</td><td>Which stage was sent. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Status</b></td><td>Choice: Sent, Test Sent, Skipped, Failed</td><td>Sent, Test Sent, Skipped or Failed. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Recipient</b></td><td>Text</td><td>Where it went. In test mode, also the real recipient. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Amount Due</b></td><td>Text</td><td>Total outstanding, per currency. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Invoices</b></td><td>Text</td><td>The invoices listed in the reminder. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Note</b></td><td>Text</td><td>Why it was skipped or failed, or a note about the wording. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>AI Wording</b></td><td>Checkbox</td><td>Ticked when AI wrote the wording. <small>(Filled in automatically)</small></td></tr>
+<tr><th colspan="3">Message</th></tr>
+<tr><td><b>Subject</b></td><td>Text</td><td>Email subject. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Message</b></td><td>Rich text</td><td>The message as sent. <small>(Filled in automatically)</small></td></tr>
+</tbody></table>

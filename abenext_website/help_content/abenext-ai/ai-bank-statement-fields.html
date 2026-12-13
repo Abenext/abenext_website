@@ -1,0 +1,64 @@
+{
+ "title": "Fields: AI Bank Statement and its lines",
+ "section": "feature-reference",
+ "order": 1,
+ "summary": "Every field on the bank statement form and on each statement line, and every button.",
+ "keywords": [
+  "fields",
+  "statement",
+  "line",
+  "buttons"
+ ],
+ "related": [
+  "help/abenext-ai/reconcile-a-bank-statement",
+  "help/abenext-ai/review-matches"
+ ],
+ "level": "Intermediate",
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Open from <span class="path">Abenext AI → Bank Statements</span>.</p>
+<h2>Buttons and menus</h2>
+<dl>
+<dt><span class="ui">Process Statement</span></dt><dd>Reads the PDF. After lines exist it moves to <span class="path">Actions → Process Again</span> (until Bank Transactions are created).</dd>
+<dt><span class="ui">Create Bank Transactions</span></dt><dd>Creates and submits one ERPNext Bank Transaction per line, or links an existing identical one.</dd>
+<dt><span class="ui">Find Matches</span></dt><dd>Matches lines to Payment Entries and Journal Entries. Later: <span class="path">Actions → Match Again</span>.</dd>
+<dt>Review menu</dt><dd><span class="ui">Accept Selected</span>, <span class="ui">Skip Selected</span>, <span class="ui">Back to Pending</span>, <span class="ui">Accept All Above Threshold</span>, <span class="ui">Skip All Unmatched (N)</span>, <span class="ui">Return All Skipped to Pending (N)</span>.</dd>
+<dt>Missing Entries menu</dt><dd><span class="ui">Create Entries for Unmatched Lines...</span> and <span class="ui">Submit Created Entries</span>.</dd>
+<dt><span class="ui">Reconcile N Accepted</span></dt><dd>Reconciles accepted lines in ERPNext and sets clearance dates.</dd>
+<dt><span class="ui">Submit</span></dt><dd>Allowed when every line is reconciled or skipped.</dd>
+</dl><h2>AI Bank Statement</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Bank Account</b></td><td>Link to Bank Account</td><td>The ERPNext Bank Account the statement is for. It must be a company account with a linked ledger account. <small>(Required)</small></td></tr>
+<tr><td><b>Company</b></td><td>Link to Company</td><td>Filled in from the Bank Account. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Statement File</b></td><td>File</td><td>The bank's PDF statement. It can't be changed once Bank Transactions have been created. <small>(Required)</small></td></tr>
+<tr><td><b>From Date</b></td><td>Date</td><td>First transaction date, read from the statement.</td></tr>
+<tr><td><b>To Date</b></td><td>Date</td><td>Last transaction date, read from the statement.</td></tr>
+<tr><td><b>Opening Balance</b></td><td>Amount</td><td>Opening balance printed on the statement.</td></tr>
+<tr><td><b>Closing Balance</b></td><td>Amount</td><td>Closing balance printed on the statement. The last running balance must equal it.</td></tr>
+<tr><td><b>Status</b></td><td>Choice: Draft, Extracting, Extracted, Balance Mismatch, Creating Transactions, Transactions Created, Matching, Ready for Review, Reconciling, Reconciled, Failed</td><td>Where the statement is: Draft, Extracted, Balance Mismatch, Transactions Created, Ready for Review, Reconciled or Failed. <small>(Default: Draft; Filled in automatically)</small></td></tr>
+<tr><td><b>Bank Format</b></td><td>Link to AI Bank Format</td><td>The format used to read the PDF. <small>(Filled in automatically)</small></td></tr>
+<tr><th colspan="3">Lines</th></tr>
+<tr><td><b>Lines</b></td><td>Table</td><td>One row per transaction on the statement (see the line fields below).</td></tr>
+<tr><th colspan="3">Log</th></tr>
+<tr><td><b>Error Log</b></td><td>Text</td><td>The latest result or problem in plain words. It's also shown at the top of the form. <small>(Filled in automatically)</small></td></tr>
+</tbody></table><h2>AI Bank Statement Line</h2>
+<table><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Date</b></td><td>Date</td><td>Transaction date from the statement. <small>(Required)</small></td></tr>
+<tr><td><b>Description</b></td><td>Text</td><td>The bank's description of the transaction.</td></tr>
+<tr><td><b>Reference No</b></td><td>Text</td><td>The bank's reference, when the statement has one.</td></tr>
+<tr><td><b>Debit</b></td><td>Amount</td><td>Money out of the account.</td></tr>
+<tr><td><b>Credit</b></td><td>Amount</td><td>Money into the account.</td></tr>
+<tr><td><b>Balance</b></td><td>Amount</td><td>Running balance printed by the bank.</td></tr>
+<tr><td><b>Balance OK</b></td><td>Checkbox</td><td>Ticked when previous balance − debit + credit equals this line's balance. <small>(Default: unticked; Filled in automatically)</small></td></tr>
+<tr><td><b>Bank Transaction</b></td><td>Link to Bank Transaction</td><td>The ERPNext Bank Transaction created or linked for this line. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Match Type</b></td><td>Choice: None, Exact, Suggested, Manual</td><td>None, Exact, Suggested or Manual. <small>(Default: None)</small></td></tr>
+<tr><td><b>Matched Voucher Type</b></td><td>Link to DocType</td><td>Payment Entry or Journal Entry. Set it yourself to match by hand.</td></tr>
+<tr><td><b>Matched Voucher</b></td><td>Link</td><td>The matched entry. Several entries can match one line (shown in the reason).</td></tr>
+<tr><td><b>Matched Vouchers</b></td><td>Text</td><td>All entries matched to this line, when one bank line covers several entries <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Confidence</b></td><td>Percent</td><td>How sure the match is, from 0 to 100. Compared with the Auto-Accept Threshold. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Match Reason</b></td><td>Text</td><td>Why it matched, or who chose it. <small>(Filled in automatically)</small></td></tr>
+<tr><td><b>Line Status</b></td><td>Choice: Pending, Accepted, Skipped, Reconciled</td><td>Pending, Accepted, Skipped or Reconciled. <small>(Default: Pending)</small></td></tr>
+</tbody></table>

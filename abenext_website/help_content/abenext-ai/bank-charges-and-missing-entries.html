@@ -1,0 +1,45 @@
+{
+ "title": "Bank charges and other lines with no entry",
+ "section": "user-guides",
+ "order": 3,
+ "summary": "Create draft Journal Entries for bank charges, taxes and other statement lines that have nothing to match in ERPNext.",
+ "keywords": [
+  "bank charges",
+  "missing entries",
+  "journal entry",
+  "withholding tax",
+  "FED",
+  "unmatched"
+ ],
+ "related": [
+  "help/abenext-ai/review-matches",
+  "help/abenext-ai/bank-accounts-and-reconciliation-settings",
+  "help/abenext-ai/reconcile-a-bank-statement"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Some lines only exist on the bank's side: SMS charges, account fees, tax on charges. Instead of creating each Journal Entry by hand, create them from the statement.</p>
+<ol class="steps">
+<li>On a statement that is <i>Ready for Review</i>, open <span class="path">Missing Entries → Create Entries for Unmatched Lines...</span>. The dialog is <b>Create Journal Entries for Unmatched Lines</b>.</li>
+<li><b>Account</b> (1): the ledger account to post to. It's filled in from <b>Accounts by Company</b> in Reconciliation Settings; change it if needed.</li>
+<li><b>Lines whose description contains</b> (2): a word that picks the lines, such as <code>CHARGES</code> or <code>FED</code>. Or tick the lines in the table before opening the dialog to choose them yourself.</li>
+<li>Click <span class="ui">Create Draft Entries</span>.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-missing-entries.webp" alt="Dialog to create entries for unmatched lines" width="599" height="347" loading="lazy" decoding="async"><figcaption>Create entries for the bank charges: (1) the account, (2) the word that selects the lines.</figcaption></figure>
+<p><b>Expected result:</b> one <b>draft</b> Journal Entry per line, between the bank account and the account you chose. Each line now shows its Journal Entry with match type Manual.</p>
+<ol class="steps" start="5">
+<li>Check the drafts if you wish (the line links to each one), then open <span class="path">Missing Entries → Submit Created Entries</span> and confirm.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/statement-entries-submitted.webp" alt="Message confirming the Journal Entries were submitted" width="599" height="140" loading="lazy" decoding="async"><figcaption>The drafts are submitted.</figcaption></figure>
+<ol class="steps" start="6">
+<li>Tick those lines and choose <span class="path">Review → Accept Selected</span>, then reconcile as usual.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li><b>A keyword that also matches customer receipts.</b> Check which lines are unmatched before you create entries; leave the keyword specific.</li>
+<li><b>Choosing the bank account itself.</b> The account must be another ledger: <i>Choose a ledger account of [company], other than the bank account.</i></li>
+<li><b>Reconciling before submitting.</b> <i>Draft Journal Entry created from this line. Submit it before reconciling.</i></li>
+</ul>

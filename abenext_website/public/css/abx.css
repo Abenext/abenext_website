@@ -1549,7 +1549,7 @@ p { margin: 0; }
 .abx-prose kbd, .abx-prose .ui { font: 600 .92em var(--font-body); background: var(--white); border: 1px solid var(--cloud); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
 .abx-prose .path { font-weight: 600; color: var(--text-primary); }
 .abx-prose figure { margin: 1.6em 0; }
-.abx-prose figure img, .abx-prose img.abx-shot { display: block; width: 100%; height: auto; border: 1px solid var(--cloud); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.abx-prose figure img, .abx-prose img.abx-hshot { display: block; max-width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--cloud); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
 .abx-prose figcaption { margin-top: 10px; font-size: 14px; color: var(--text-secondary); }
 .abx-prose ol.steps { list-style: none; padding: 0; counter-reset: st; display: grid; gap: 18px; }
 .abx-prose ol.steps > li { counter-increment: st; position: relative; padding-left: 46px; }
@@ -1564,7 +1564,7 @@ p { margin: 0; }
 .abx-prose dd { margin: 0; color: #334155; }
 @media (max-width: 600px) { .abx-prose dl { grid-template-columns: 1fr; } .abx-prose dd { margin-bottom: 8px; } }
 .abx-prose mark.abx-todo { background: #FFF3D6; color: var(--warning); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
-.abx-zoom { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.abx-zoom { display: block; position: relative; width: fit-content; max-width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .abx-zoom::after { content: "Enlarge"; position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(0, 11, 32, .78); color: #fff; font: 600 12px/18px var(--font-body); opacity: 0; transition: opacity var(--duration-fast); }
 .abx-zoom:hover::after, .abx-zoom:focus-visible::after { opacity: 1; }
 .abx-zoom:focus-visible { outline: 3px solid var(--brand-pink); outline-offset: 3px; border-radius: var(--radius-lg); }

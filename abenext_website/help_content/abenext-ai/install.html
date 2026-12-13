@@ -1,0 +1,55 @@
+{
+ "title": "Install Abenext AI",
+ "section": "installation",
+ "order": 1,
+ "level": "Intermediate",
+ "summary": "Requirements, the commands to install the app on a Frappe bench, and how to check it worked.",
+ "keywords": [
+  "install",
+  "bench",
+  "get-app",
+  "requirements",
+  "pdfplumber",
+  "github"
+ ],
+ "related": [
+  "help/abenext-ai/update-or-remove",
+  "help/abenext-ai/connect-your-licence",
+  "help/abenext-ai/getting-started"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>Requirements</h2>
+<ul>
+<li>Frappe Framework and ERPNext <b>version 15</b>.</li>
+<li>Access to the server's bench folder (or ask whoever hosts your ERPNext).</li>
+<li>For AI features: outbound HTTPS (port 443) from your server to the Abenext server.</li>
+<li>For the morning report and the Collections Agent: an outgoing <b>Email Account</b> in ERPNext.</li>
+<li>Scheduled jobs switched on, so nightly checks and reminders can run (<code>bench --site your-site enable-scheduler</code>).</li>
+</ul>
+<p>The app installs the Python library <code>pdfplumber</code> (used to read PDF statements) automatically.</p>
+<h2>Install</h2>
+<ol class="steps">
+<li>Take a backup: <code>bench --site your-site backup</code>.</li>
+<li>In the bench folder, download the app:<pre><code>bench get-app https://github.com/Abenext/abenext_ai.git</code></pre></li>
+<li>Install it on your site:<pre><code>bench --site your-site install-app abenext_ai</code></pre></li>
+<li>Restart: <code>bench restart</code> (or restart your process manager).</li>
+</ol>
+<p>Installing creates the settings with their defaults, the 13 Watchdog rules, the three Collections Agent stages, the bank formats the app ships, and five Collections fields on the Customer form.</p>
+<h2>Check it worked</h2>
+<p>Reload ERPNext. You should see <b>Abenext AI</b> in the sidebar. Open it:</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/workspace.webp" alt="Abenext AI workspace after installation" width="1069" height="716" loading="lazy" decoding="async"><figcaption>The workspace after installing. The number cards fill in once you have statements, findings or overdue invoices.</figcaption></figure>
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Running the commands outside the bench folder.</b> <code>bench</code> commands must run in the folder that contains <code>apps</code> and <code>sites</code>.</li>
+<li><b>Frappe v14 or v16.</b> The app supports version 15 only.</li>
+<li><b>Scheduled jobs paused.</b> Settings pages show a warning; nightly checks and reminders won't run until you enable the scheduler.</li>
+</ul>
+<h2>Errors</h2>
+<dl>
+<dt>Workspace missing after install</dt><dd>Clear the cache (<code>bench --site your-site clear-cache</code>) and reload the browser.</dd>
+<dt><code>ModuleNotFoundError: pdfplumber</code></dt><dd>The Python requirements weren't installed. Run <code>bench setup requirements</code> and restart.</dd>
+</dl>

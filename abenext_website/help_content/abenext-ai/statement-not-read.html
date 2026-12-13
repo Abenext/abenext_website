@@ -1,0 +1,34 @@
+{
+ "title": "Statement can't be read or doesn't balance",
+ "section": "troubleshooting",
+ "order": 1,
+ "summary": "What to do when processing a statement fails, finds no lines, or ends in Balance Mismatch.",
+ "keywords": [
+  "balance mismatch",
+  "failed",
+  "scanned",
+  "no transactions",
+  "table header",
+  "error"
+ ],
+ "related": [
+  "help/abenext-ai/bank-formats",
+  "help/abenext-ai/bank-format-fields",
+  "help/abenext-ai/reconcile-a-bank-statement"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>The message at the top of the statement says what went wrong. Find it below.</p>
+<dl>
+<dt>No readable text in this PDF. It may be a scanned copy.</dt><dd>The PDF is an image. Download the e-statement from internet banking instead of scanning a printout.</dd>
+<dt>Could not find the table header (Date, Description, Balance) in this PDF.</dt><dd>No enabled bank format fits this layout, or the column titles differ. Check <span class="path">Abenext AI → Bank Formats</span> and the format's Header Keywords and column titles. See <a href="/help/abenext-ai/bank-formats">Bank formats</a>.</dd>
+<dt>No transactions were found in this PDF.</dt><dd>The header was found but no rows were read. Usually the Date Format doesn't match how dates are printed.</dd>
+<dt>Balance Mismatch: N line(s) do not agree with the bank's running balance.</dt><dd>Open the lines with <b>Balance OK</b> unticked. Common causes: a description wrapped onto the next line was read as an amount; a fee column not mapped; a page footer read as a line. Adjust the format (<code>wide_description</code>, <code>fee</code>, <code>footer_margin</code>, <code>ignore_line_patterns</code>), then <span class="path">Actions → Process Again</span>.</dd>
+<dt>The last balance does not equal the closing balance printed on the statement.</dt><dd>A line is missing, usually at a page break. Check the last line of each page against the PDF.</dd>
+<dt>Page N, line N: …</dt><dd>A row couldn't be read, with the reason. A line needs exactly one of debit or credit, and a balance.</dd>
+<dt>Bank Account … has no linked GL account.</dt><dd>Set <b>Company Account</b> on the Bank Account.</dd>
+<dt>The statement could not be read. See Error Log for details.</dt><dd>Search for <b>Error Log</b> and open the newest entry titled <i>AI Bank Statement processing failed</i>. Send it to support with the PDF (account details blacked out).</dd>
+</dl>

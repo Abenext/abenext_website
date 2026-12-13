@@ -1,0 +1,52 @@
+{
+ "title": "Connect your Abenext AI licence",
+ "section": "configuration",
+ "order": 1,
+ "summary": "Enter the Server URL, Licence ID and Signing Secret in AI Settings so the AI features work on your site.",
+ "keywords": [
+  "licence",
+  "license",
+  "AI Settings",
+  "signing secret",
+  "server url",
+  "test connection",
+  "activate"
+ ],
+ "related": [
+  "help/abenext-ai/ai-settings-fields",
+  "help/abenext-ai/connection-errors",
+  "help/abenext-ai/licence-status-and-renewal"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>You need this only for the AI features. Everything else works without a licence.</p>
+<h2>Before you start</h2>
+<p>Start a trial or subscribe from <a href="/pricing#abenext_ai">pricing</a>, using the address of the ERPNext site you'll use it on. Each licence works on one site.</p>
+<h2>Get your connection details</h2>
+<ol class="steps">
+<li>Sign in to <a href="/portal">your account</a> on abenext.com.</li>
+<li>Under <b>Abenext AI</b>, click <span class="ui">Show connection details</span>.</li>
+<li>Copy the <b>Server URL</b>, <b>Licence ID</b> and <b>Signing Secret</b> with the <span class="ui">Copy</span> buttons.</li>
+</ol>
+<div class="warn"><p>The signing secret is like a password: anyone who has it can use your AI allowance. Don't email it or paste it into chats. Each time it's shown, we record it on your licence.</p></div>
+<h2>Enter them in ERPNext</h2>
+<ol class="steps">
+<li>Open <span class="path">Abenext AI → License & Connection</span>. This is the <b>AI Settings</b> page.</li>
+<li>Paste the <b>Server URL</b> (1), <b>License ID</b> (2) and <b>Signing Secret</b> (3).</li>
+<li>Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+<li>Click <span class="ui">Test Connection</span> (4).</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/ai-settings.webp" alt="AI Settings form with Server URL, License ID, Signing Secret and license status" width="1099" height="651" loading="lazy" decoding="async"><figcaption>AI Settings after connecting. The right column (5) is filled in by the server: License Status, Valid Till, Last Sync and Modules Enabled.</figcaption></figure>
+<h2>Expected result</h2>
+<p>A message says the connection works. Within an hour (or straight away after Test Connection), <b>License Status</b> shows <i>Active</i>, <b>Valid Till</b> shows the end of your trial or paid period, and <b>Modules Enabled</b> lists the tools in your plan.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><b>A space at the start or end</b> of the secret. Use the Copy button.</li>
+<li><b>Server URL without https.</b> It must start with <code>https://</code>.</li>
+<li><b>The licence is for a different site.</b> The licence is issued for the site you named at checkout. Contact support to move it.</li>
+</ul>
+<h2>Errors</h2>
+<p>See <a href="/help/abenext-ai/connection-errors">Connection and licence errors</a> for every message and what to do.</p>

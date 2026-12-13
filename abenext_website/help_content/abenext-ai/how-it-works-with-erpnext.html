@@ -1,0 +1,42 @@
+{
+ "title": "How Abenext AI works with ERPNext",
+ "section": "integrations",
+ "order": 1,
+ "level": "Intermediate",
+ "summary": "Which ERPNext records Abenext AI reads and creates, and how reconciliation uses ERPNext's own bank reconciliation.",
+ "keywords": [
+  "erpnext",
+  "bank transaction",
+  "payment entry",
+  "journal entry",
+  "clearance date",
+  "integration"
+ ],
+ "related": [
+  "help/abenext-ai/data-sent-to-abenext",
+  "help/abenext-ai/bank-reconciliation-statement"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<h2>What it reads</h2>
+<ul>
+<li><b>Bank Account</b> and its ledger account.</li>
+<li><b>Payment Entry</b> and <b>Journal Entry</b>: submitted, not yet cleared, on the statement's bank account, to find matches.</li>
+<li><b>Sales Invoice</b>, <b>Purchase Invoice</b>, <b>Stock Entry</b>, stock and GL balances: for the Watchdog checks.</li>
+<li><b>Sales Invoice</b> and <b>Customer</b>: overdue invoices and contact details for reminders.</li>
+</ul>
+<h2>What it creates or changes</h2>
+<table><thead><tr><th>Record</th><th>When</th></tr></thead><tbody>
+<tr><td>Bank Transaction (submitted)</td><td>Create Bank Transactions: one per statement line, unless an identical one exists.</td></tr>
+<tr><td>Bank reconciliation and clearance dates</td><td>Reconcile: uses ERPNext's own reconciliation, as the Bank Reconciliation Tool does.</td></tr>
+<tr><td>Journal Entry (draft)</td><td>Create Entries for Unmatched Lines. You submit them.</td></tr>
+<tr><td>Email and Communication</td><td>Collections reminders and the morning report, through your Email Account.</td></tr>
+<tr><td>Notification Log</td><td>Morning report alerts for managers.</td></tr>
+<tr><td>Custom fields on Customer</td><td>At install: the Collections section.</td></tr>
+</tbody></table>
+<p>It never posts a ledger entry without you: Journal Entries are drafts, and reconciliation runs only on lines you accepted.</p>
+<h2>Bank Transactions you already have</h2>
+<p>If you already import bank transactions another way, identical ones (same account, date, amount and description) are linked instead of duplicated.</p>

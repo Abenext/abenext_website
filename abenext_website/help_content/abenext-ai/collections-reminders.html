@@ -1,0 +1,47 @@
+{
+ "title": "Payment reminders: daily use",
+ "section": "user-guides",
+ "order": 5,
+ "summary": "Preview today's reminders, pause reminders for one customer, record a promised payment date, and check what was sent.",
+ "keywords": [
+  "payment reminders",
+  "collections",
+  "overdue",
+  "preview",
+  "stop reminders",
+  "promised payment"
+ ],
+ "related": [
+  "help/abenext-ai/set-up-collections-agent",
+  "help/abenext-ai/collections-fields",
+  "help/abenext-ai/reminders-not-sent"
+ ],
+ "version": "1.4.4",
+ "verified": "2026-12-13",
+ "author": "Syed Arab"
+}
+---
+<p>Once the Collections Agent is set up, it runs every morning at 10:00 (server time). Each day it looks at every customer with overdue invoices, picks the right stage and sends one email listing all their overdue invoices.</p>
+<h2>Preview today's reminders</h2>
+<ol class="steps">
+<li>Open <span class="path">Abenext AI → Reminder Settings</span>.</li>
+<li>Click <span class="ui">Preview Today's Reminders</span>. Nothing is sent.</li>
+</ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/collections-preview.webp" alt="Preview of today's reminders with customers, stages and invoice tables" width="1164" height="994" loading="lazy" decoding="async"><figcaption>The preview: for each customer, the stage, who it goes to, and the full message with the invoice table.</figcaption></figure>
+<h2>Pause reminders for one customer</h2>
+<p>Open the customer (from <span class="path">Abenext AI → Customers</span>) and find the <b>Collections</b> section.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/abenext-ai/customer-collections.webp" alt="Collections section on the Customer form" width="1067" height="341" loading="lazy" decoding="async"><figcaption>(1) where reminders go, (2) language, (3) Stop Reminders, (4) Promised Payment Date.</figcaption></figure>
+<ul>
+<li><b>Promised Payment Date:</b> the customer promised to pay by a date. No reminders until after it.</li>
+<li><b>Stop Reminders:</b> never send this customer automatic reminders, for example during a dispute.</li>
+<li><b>Collections Email:</b> where reminders go. If empty, the customer's primary contact email is used.</li>
+<li><b>Reminder Language:</b> English or Roman Urdu, used when AI writes the wording.</li>
+</ul>
+<h2>See what was sent</h2>
+<p><span class="path">Abenext AI → Reminder Log</span> has one record per reminder: customer, stage, recipient, invoices, status (Sent, Test Sent, Skipped or Failed) and any note. The email also appears on the Customer's timeline.</p>
+<h2>When a customer gets a reminder</h2>
+<ul>
+<li>The stage is chosen by the <b>oldest</b> overdue invoice. With the defaults: 3 days overdue → Friendly reminder, 15 → Second reminder, 30 → Final notice.</li>
+<li>Each stage is sent once until everything is paid. A customer never gets the same stage twice for the same overdue period.</li>
+<li>Customers whose total overdue is below <b>Minimum Amount Due</b> are skipped, as are disabled customers.</li>
+</ul>

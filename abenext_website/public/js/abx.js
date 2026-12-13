@@ -994,7 +994,7 @@
 		var dlg = $("[data-lightbox]"), art = $("[data-help-article]");
 		if (!dlg || !art || typeof dlg.showModal !== "function") return;
 		var img = $("img", dlg), cap = $("p", dlg), opener = null;
-		$$("figure img, img.abx-shot", art).forEach(function (im) {
+		$$("figure img, img.abx-hshot", art).forEach(function (im) {
 			var btn = doc.createElement("button");
 			btn.type = "button"; btn.className = "abx-zoom";
 			btn.setAttribute("aria-label", "Enlarge screenshot: " + (im.alt || ""));
