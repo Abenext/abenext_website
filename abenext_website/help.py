@@ -141,7 +141,7 @@ def content_files():
 	return out
 
 
-def sync_content(publish=True):
+def sync_content(publish=True, commit=True):
 	"""Load the repository's articles into Help Articles (create or update those it created before)."""
 	categories = {r.route.split("/", 1)[1]: r.name for r in frappe.get_all("Help Category", fields=["name", "route"]) if (r.route or "").startswith("help/")}
 	report = {"created": 0, "updated": 0, "unchanged": 0, "drafts": 0}
@@ -190,7 +190,8 @@ def sync_content(publish=True):
 			new.flags.from_repository = True
 			new.insert(ignore_permissions=True)
 			report["created"] += 1
-	frappe.db.commit()
+	if commit:
+		frappe.db.commit()
 	clear_cache()
 	return report
 

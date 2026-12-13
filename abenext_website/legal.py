@@ -3,7 +3,7 @@
 - Abenext Legal Policy holds each policy with its revision and effective date. Only published ones are public;
   staff can preview drafts. A draft with highlighted gaps (class "abx-todo") can't be published.
 - `sync_content` loads the repository drafts. It never overwrites a published policy or one edited in Desk.
-- `link_portal_policies` points the customer portal's policy list (registration and checkout acceptance)
+- `link_portal_policies` points the customer portal's policy list (Abenext Portal Settings) (registration and checkout acceptance)
   at the published policies and their current revision.
 
     bench --site <site> execute abenext_website.legal.sync_content
@@ -43,7 +43,7 @@ def _parse(path):
 	return meta
 
 
-def sync_content():
+def sync_content(commit=True):
 	"""Create or refresh draft policies from the repository. Returns what happened per policy."""
 	out = {}
 	for fn in sorted(os.listdir(CONTENT_DIR)):
@@ -69,7 +69,8 @@ def sync_content():
 		doc.flags.from_repository = True
 		doc.save(ignore_permissions=True)
 		out[m["slug"]] = action
-	frappe.db.commit()
+	if commit:
+		frappe.db.commit()
 	clear_cache()
 	return out
 
@@ -109,11 +110,12 @@ def clear_cache():
 	frappe.cache().delete_value(CACHE_KEY)
 
 
-def link_portal_policies():
-	"""Fill Portal Settings > Policies with the published policies customers accept, at their current revision."""
-	if not frappe.db.exists("DocType", "Portal Settings") or not frappe.get_meta("Portal Settings").has_field("policies"):
-		return "Portal Settings has no policy list on this site."
-	ps = frappe.get_single("Portal Settings")
+def link_portal_policies(commit=True):
+	"""Fill Abenext Portal Settings > Policies with the published policies customers accept, at their current revision."""
+	dt = "Abenext Portal Settings"
+	if not frappe.db.exists("DocType", dt) or not frappe.get_meta(dt).has_field("policies"):
+		return "Abenext Portal Settings has no policy list on this site."
+	ps = frappe.get_single(dt)
 	keep = [r for r in ps.policies if not (r.url or "").startswith("/legal/")]
 	ps.set("policies", [])
 	for r in keep:
@@ -124,5 +126,6 @@ def link_portal_policies():
 			ps.append("policies", {"policy": p.slug, "title": p.title, "url": p.url, "version": p.revision, "accept_at": ACCEPT_AT[p.slug]})
 			added.append(f"{p.title} {p.revision}")
 	ps.save(ignore_permissions=True)
-	frappe.db.commit()
+	if commit:
+		frappe.db.commit()
 	return added or "No published policies to link yet."

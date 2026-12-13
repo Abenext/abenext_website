@@ -59,18 +59,18 @@ class TestHelpSync(FrappeTestCase):
 		frappe.db.rollback()
 
 	def test_sync_is_idempotent(self):
-		help_center.sync_content()
-		report = help_center.sync_content()
+		help_center.sync_content(commit=False)
+		report = help_center.sync_content(commit=False)
 		self.assertEqual(report["created"] + report["updated"], 0)
 
 	def test_desk_edit_is_kept(self):
-		help_center.sync_content()
+		help_center.sync_content(commit=False)
 		name = frappe.db.get_value("Help Article", {"route": "help/abenext-ai/faq"})
 		doc = frappe.get_doc("Help Article", name)
 		doc.content = "<p>Edited in Desk.</p>"
 		doc.save()
 		self.assertEqual(doc.abx_source, "")
-		help_center.sync_content()
+		help_center.sync_content(commit=False)
 		self.assertEqual(frappe.db.get_value("Help Article", name, "content"), "<p>Edited in Desk.</p>")
 
 	def test_every_article_file_is_valid(self):
@@ -83,7 +83,7 @@ class TestHelpSync(FrappeTestCase):
 
 class TestLegal(FrappeTestCase):
 	def setUp(self):
-		legal.sync_content()
+		legal.sync_content(commit=False)
 
 	def tearDown(self):
 		frappe.db.rollback()
@@ -113,12 +113,25 @@ class TestLegal(FrappeTestCase):
 		doc.revision = "1.1"
 		doc.save()
 
+	def test_published_policy_is_asked_at_checkout(self):
+		from abenext_server.customer_portal import portal
+
+		doc = frappe.get_doc("Abenext Legal Policy", "acceptable-use")  # no open gaps
+		doc.status, doc.effective_date = "Published", frappe.utils.today()
+		doc.save()
+		legal.clear_cache()
+		added = legal.link_portal_policies(commit=False)
+		self.assertIn("Acceptable Use Policy 1.0", added)
+		frappe.clear_document_cache("Abenext Portal Settings", "Abenext Portal Settings")
+		self.assertIn("/legal/acceptable-use", [p["url"] for p in portal.required_policies("Checkout")])
+		self.assertNotIn("/legal/acceptable-use", [p["url"] for p in portal.required_policies("Registration")])
+
 	def test_desk_edit_is_kept_by_sync(self):
 		doc = frappe.get_doc("Abenext Legal Policy", "acceptable-use")
 		doc.content = "<p>Edited in Desk.</p>"
 		doc.save()
 		self.assertEqual(doc.source, "")
-		self.assertIn("kept", legal.sync_content()["acceptable-use"])
+		self.assertIn("kept", legal.sync_content(commit=False)["acceptable-use"])
 		self.assertEqual(frappe.db.get_value("Abenext Legal Policy", "acceptable-use", "content"), "<p>Edited in Desk.</p>")
 
 
