@@ -228,7 +228,9 @@ def categories():
 				url="/" + r.route,
 				icon=r.abx_icon or "book-open",
 				articles=counts.get(r.name, 0),
-				available=(s.release_status == "Available") if s else True,
+				# Documentation exists for what's released: a category with published articles isn't "coming soon",
+				# whatever the product's sales status (Abenext AI's open-source app is released before its plans are sold).
+				available=bool(counts.get(r.name)) or ((s.release_status == "Available") if s else True),
 				product=r.abx_product,
 			)
 		)
