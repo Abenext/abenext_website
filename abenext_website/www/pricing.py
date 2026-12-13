@@ -37,7 +37,11 @@ def get_context(context):
 		first = dict(plans[0], usage_labels=usage_labels(plans[0])) if plans else None
 		plans = sorted(
 			(dict(pl, usage_labels=usage_labels(pl)) for pl in plans),
-			key=lambda pl: (pl["prices"].get("PKR", {}).get("month") or pl["prices"].get("USD", {}).get("month") or 0, pl.get("ai_lines") or 0),
+			key=lambda pl: (
+				pl["prices"].get("PKR", {}).get("month") or pl["prices"].get("USD", {}).get("month") or 0,
+				pl.get("ai_lines") or 0,
+				_tool_rank(pl.get("ai_tools")),
+			),
 		)
 		first = dict(plans[0]) if plans else None
 		products.append(dict(p, icon=ICONS[pid], plans=plans, first=first))
@@ -63,6 +67,15 @@ def get_context(context):
 	context.terms = portal.terms_links()
 	context.trial_days = frappe.utils.cint(portal.settings().trial_days)
 	return context
+
+
+AI_TOOL_ORDER = ["Bank Reconciliation", "Audit Watchdog", "Collections Agent"]
+
+
+def _tool_rank(tools):
+	"""Plans at the same price follow the tools' order in the app."""
+	ranks = [AI_TOOL_ORDER.index(t) for t in (tools or []) if t in AI_TOOL_ORDER]
+	return min(ranks) if ranks else len(AI_TOOL_ORDER)
 
 
 def _range(values):
