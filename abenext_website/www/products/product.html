@@ -136,7 +136,7 @@
 		<div>
 			<p class="abx-eyebrow">Install</p>
 			<h2>Two commands</h2>
-			<pre class="abx-code-block"><code>{{ p.install }}</code></pre>
+			<pre class="abx-code-block"><code>{{ p.install|e }}</code></pre>
 			<p class="abx-muted">Run them in your bench folder. Full steps are in <a href="{{ help.url + '/install' if help else '/downloads#' + p.slug }}">the installation guide</a>.</p>
 		</div>
 	</div>
