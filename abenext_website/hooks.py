@@ -249,4 +249,20 @@ app_license = "mit"
 
 home_page = "home"
 
-website_route_rules = [{"from_route": "/work/<slug>", "to_route": "work_detail"}]
+website_route_rules = [
+	{"from_route": "/work/<slug>", "to_route": "work_detail"},
+	{"from_route": "/products/<slug>", "to_route": "products/product"},
+	{"from_route": "/services/<slug>", "to_route": "services/service"},
+	{"from_route": "/industries/<slug>", "to_route": "industries/industry"},
+	{"from_route": "/help/<category>", "to_route": "help/category"},
+	{"from_route": "/help/<category>/<article>", "to_route": "help/article"},
+	{"from_route": "/legal/<policy>", "to_route": "legal/policy"},
+	{"from_route": "/release-notes", "to_route": "release_notes"},
+	{"from_route": "/release-notes/<category>", "to_route": "release_notes/category"},
+]
+
+# Frappe's own knowledge base pages: the Help Center replaces them.
+website_redirects = [
+	{"source": r"/kb", "target": "/help"},
+	{"source": r"/kb/(.*)", "target": "/help"},
+]

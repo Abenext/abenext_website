@@ -1,0 +1,50 @@
+{#- Shared parts for content pages: header with breadcrumbs (and BreadcrumbList data), cards and lists. -#}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{%- macro crumbs(items) -%}
+<nav class="abx-crumbs" aria-label="Breadcrumb">
+	<a href="/">Home</a>
+	{%- for url, label in items %}<span aria-hidden="true">/</span>{% if loop.last %}<span aria-current="page">{{ label }}</span>{% else %}<a href="{{ url }}">{{ label }}</a>{% endif %}{% endfor %}
+</nav>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abenext.com/"}{% for url, label in items %},{"@type":"ListItem","position":{{ loop.index + 1 }},"name":{{ label|tojson }},"item":{{ ("https://abenext.com" + url)|tojson }}}{% endfor %}]}</script>
+{%- endmacro -%}
+
+{%- macro page_head(items, eyebrow, title, lead=None, extra=None) -%}
+<section class="abx-phead">
+	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
+	<div class="abx-container">
+		{{ crumbs(items) }}
+		{% if eyebrow %}<p class="abx-eyebrow">{{ eyebrow }}</p>{% endif %}
+		<h1>{{ title }}</h1>
+		{% if lead %}<p class="abx-lead abx-phead__lead">{{ lead }}</p>{% endif %}
+		{% if extra %}{{ extra }}{% endif %}
+	</div>
+</section>
+{%- endmacro -%}
+
+{%- macro link_card(url, ic, title, text=None, tag=None, tag_live=True, meta=None) -%}
+<a class="abx-lcard" href="{{ url }}">
+	<span class="abx-chip-icon">{{ icon(ic, 22) }}</span>
+	<span class="abx-lcard__body">
+		<strong>{{ title }}{% if tag %}<span class="abx-tag {{ 'abx-tag--live' if tag_live else 'abx-tag--soon' }}">{{ tag }}</span>{% endif %}</strong>
+		{% if text %}<span>{{ text }}</span>{% endif %}
+		{% if meta %}<small>{{ meta }}</small>{% endif %}
+	</span>
+	<span class="abx-lcard__go" aria-hidden="true">{{ icon("arrow-right", 18) }}</span>
+</a>
+{%- endmacro -%}
+
+{%- macro checks(items) -%}
+<ul class="abx-checks">{% for x in items %}<li>{{ icon("check", 18) }}<span>{{ x }}</span></li>{% endfor %}</ul>
+{%- endmacro -%}
+
+{%- macro contact_band(title="Talk to us about your project.", text="Tell us where your business is today. We'll reply by email to arrange a call.", interest=None) -%}
+<section class="abx-section">
+	<div class="abx-container">
+		<div class="abx-cta abx-cta--navy abx-band">
+			<div><h2>{{ title }}</h2><p>{{ text }}</p></div>
+			<a class="abx-btn abx-btn--primary" href="/contact{% if interest %}?interest={{ interest }}{% endif %}"><span>Book a consultation</span>{{ icon("arrow-right", 18) }}</a>
+		</div>
+	</div>
+</section>
+{%- endmacro -%}

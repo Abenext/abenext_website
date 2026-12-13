@@ -1,0 +1,19 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head -%}
+{% block abx_content %}
+{{ page_head([("/release-notes", "Release notes")], "Release notes", "What changed, version by version.") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-container--narrow">
+		{% for g in groups %}
+		<article class="abx-dl">
+			<header><span class="abx-chip-icon">{{ icon(g.category.icon, 22) }}</span><h2>{{ g.category.title }}</h2></header>
+			<ul class="abx-notes">{% for n in g.notes %}<li><a href="{{ n.url }}">{{ n.title }}</a>{% if n.abx_summary %}<span>{{ n.abx_summary }}</span>{% endif %}</li>{% endfor %}</ul>
+			<a class="abx-link" href="/release-notes/{{ g.category.slug }}"><span>All {{ g.category.title }} releases</span>{{ icon("arrow-right", 18) }}</a>
+		</article>
+		{% else %}
+		<p class="abx-muted">No release notes are published yet.</p>
+		{% endfor %}
+	</div>
+</section>
+{% endblock %}

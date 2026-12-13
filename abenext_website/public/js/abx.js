@@ -928,4 +928,77 @@
 		}
 		window.addEventListener("scroll", function () { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
 	})();
+	/* Help Center: suggestions while typing (the form still submits to /help?q= without JS) */
+	$$("[data-help-search]").forEach(function (form) {
+		var input = $("input[type=search]", form), list = $(".abx-hsearch__suggest", form);
+		if (!input || !list || !window.fetch) return;
+		var timer, last = "", active = -1;
+		function close() { list.hidden = true; list.innerHTML = ""; active = -1; input.setAttribute("aria-expanded", "false"); }
+		function esc(t) { var d = doc.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+		function render(rows, q) {
+			if (!rows.length) { close(); return; }
+			list.innerHTML = rows.map(function (r, i) {
+				return '<li role="option" id="hs-' + i + '"><a href="' + esc(r.url) + '"><small>' + esc(r.category) + (r.section ? " · " + esc(r.section) : "") + "</small><b>" + esc(r.title) + "</b></a></li>";
+			}).join("") + '<li class="abx-hsearch__all"><a href="/help?q=' + encodeURIComponent(q) + '">See all results</a></li>';
+			list.hidden = false; input.setAttribute("aria-expanded", "true");
+		}
+		input.addEventListener("input", function () {
+			var q = input.value.trim(); clearTimeout(timer);
+			if (q.length < 2) { close(); return; }
+			timer = setTimeout(function () {
+				if (q === last) return; last = q;
+				fetch("/api/method/abenext_website.help.search_api?q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } })
+					.then(function (r) { return r.ok ? r.json() : { message: [] }; })
+					.then(function (d) { if (input.value.trim() === q) render(d.message || [], q); })
+					.catch(close);
+			}, 220);
+		});
+		input.addEventListener("keydown", function (e) {
+			var items = $$("li a", list); if (list.hidden || !items.length) return;
+			if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+				e.preventDefault();
+				active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+				items.forEach(function (a, i) { a.parentNode.classList.toggle("is-active", i === active); });
+				input.setAttribute("aria-activedescendant", items[active].parentNode.id || "");
+			} else if (e.key === "Enter" && active >= 0) { e.preventDefault(); window.location = items[active].href; }
+			else if (e.key === "Escape") { close(); }
+		});
+		doc.addEventListener("click", function (e) { if (!form.contains(e.target)) close(); });
+	});
+
+	/* Help article: was this helpful? */
+	(function () {
+		var box = $("[data-help-feedback]"); if (!box || !window.fetch) return;
+		$$("[data-vote]", box).forEach(function (b) {
+			b.addEventListener("click", function () {
+				var body = new URLSearchParams({ article: box.getAttribute("data-help-feedback"), helpful: b.getAttribute("data-vote") });
+				$$("[data-vote]", box).forEach(function (x) { x.disabled = true; });
+				fetch("/api/method/abenext_website.help.feedback", { method: "POST", credentials: "same-origin", headers: { "Accept": "application/json", "X-Frappe-CSRF-Token": box.dataset.csrf || "" }, body: body })
+					.catch(function () {}).then(function () { $(".abx-hfeedback__done", box).hidden = false; });
+			});
+		});
+	})();
+
+	/* Help article: enlarge screenshots */
+	(function () {
+		var dlg = $("[data-lightbox]"), art = $("[data-help-article]");
+		if (!dlg || !art || typeof dlg.showModal !== "function") return;
+		var img = $("img", dlg), cap = $("p", dlg), opener = null;
+		$$("figure img, img.abx-shot", art).forEach(function (im) {
+			var btn = doc.createElement("button");
+			btn.type = "button"; btn.className = "abx-zoom";
+			btn.setAttribute("aria-label", "Enlarge screenshot: " + (im.alt || ""));
+			im.parentNode.insertBefore(btn, im); btn.appendChild(im);
+			btn.addEventListener("click", function () {
+				opener = btn; img.src = im.currentSrc || im.src; img.alt = im.alt;
+				var fc = im.closest("figure") && $("figcaption", im.closest("figure"));
+				cap.textContent = fc ? fc.textContent : (im.alt || ""); dlg.showModal();
+			});
+		});
+		function shut() { dlg.close(); }
+		$("[data-lightbox-close]", dlg).addEventListener("click", shut);
+		dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+		dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
+	})();
+
 })();

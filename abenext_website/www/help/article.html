@@ -1,0 +1,59 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs -%}
+{% block abx_content %}
+<section class="abx-phead abx-phead--article">
+	<div class="abx-container">
+		{{ crumbs([("/help", "Help Center"), (c.url, c.title), ("/" + doc.route, doc.title)]) }}
+		<p class="abx-eyebrow">{{ c.title }}{% if doc.abx_section %} · <a href="{{ c.url }}#{{ section_key }}">{{ doc.abx_section }}</a>{% endif %}</p>
+		<h1>{{ doc.title }}</h1>
+		{% if doc.abx_summary %}<p class="abx-lead abx-phead__lead">{{ doc.abx_summary }}</p>{% endif %}
+		<p class="abx-hmeta">
+			{% if doc.abx_app_version %}<span>{{ icon("layers", 16) }}Applies to version {{ doc.abx_app_version }}</span>{% endif %}
+			{% if verified %}<span>{{ icon("circle-check", 16) }}Last verified {{ verified }}</span>{% endif %}
+		</p>
+	</div>
+</section>
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-harticle">
+		{% if toc|length > 1 %}
+		<nav class="abx-harticle__toc" aria-label="On this page">
+			<p>{{ icon("list", 16) }}On this page</p>
+			<ol>{% for id, text in toc %}<li><a href="#{{ id }}">{{ text }}</a></li>{% endfor %}</ol>
+		</nav>
+		{% endif %}
+		<div class="abx-harticle__main">
+			<article class="abx-prose" data-help-article>{{ body }}</article>
+
+			<div class="abx-hfeedback" data-help-feedback="{{ doc.name }}" data-csrf="{{ csrf_token or '' }}">
+				<p id="fb-q">Was this article helpful?</p>
+				<div role="group" aria-labelledby="fb-q">
+					<button type="button" class="abx-btn abx-btn--secondary" data-vote="1">{{ icon("thumbs-up", 18) }}<span>Yes</span></button>
+					<button type="button" class="abx-btn abx-btn--secondary" data-vote="0">{{ icon("thumbs-down", 18) }}<span>No</span></button>
+				</div>
+				<p class="abx-hfeedback__done" role="status" hidden>Thanks for telling us. <a href="/contact?interest=support">Still stuck? Contact support.</a></p>
+			</div>
+
+			{% if prev or next %}
+			<nav class="abx-hpager" aria-label="More in {{ c.title }}">
+				{% if prev %}<a href="{{ prev.url }}"><small>Previous</small><span>{{ prev.title }}</span></a>{% else %}<span></span>{% endif %}
+				{% if next %}<a class="abx-hpager__next" href="{{ next.url }}"><small>Next</small><span>{{ next.title }}</span></a>{% endif %}
+			</nav>
+			{% endif %}
+
+			{% if related %}
+			<aside class="abx-hrelated" aria-labelledby="rel-h">
+				<h2 id="rel-h">Related articles</h2>
+				<ul class="abx-hlist">{% for r in related %}<li><a href="{{ r.url }}">{{ icon("file-text", 18) }}<span><b>{{ r.title }}</b>{% if r.abx_summary %}<small>{{ r.abx_summary }}</small>{% endif %}</span></a></li>{% endfor %}</ul>
+			</aside>
+			{% endif %}
+		</div>
+	</div>
+</section>
+<dialog class="abx-lightbox" data-lightbox aria-label="Enlarged screenshot">
+	<button type="button" class="abx-lightbox__close" data-lightbox-close aria-label="Close">{{ icon("x", 22) }}</button>
+	<img alt="">
+	<p></p>
+</dialog>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":{{ doc.title|tojson }},"description":{{ (doc.abx_summary or "")|tojson }},"dateModified":{{ (doc.modified|string)[:10]|tojson }},"publisher":{"@type":"Organization","name":"Abenext Pvt. Ltd."}{% if doc.abx_app_version %},"version":{{ doc.abx_app_version|tojson }}{% endif %}}</script>
+{% endblock %}

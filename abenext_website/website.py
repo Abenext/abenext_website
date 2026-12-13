@@ -57,6 +57,9 @@ def base_context(context, path, title=None, description=None):
 	context.abx_v = asset_version()
 	context.abx_year = frappe.utils.now_datetime().year
 	context.abx_path = path
+	from abenext_website.site_data import nav
+
+	context.abx_nav = nav()
 	if title:
 		context.abx_title = title
 	if description:

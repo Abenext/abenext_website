@@ -1,0 +1,11 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, link_card, contact_band -%}
+{% block abx_content %}
+{{ page_head([("/services", "Services")], "Services", "One technology partner. Connected solutions.", "From the first workshop to years of support, one team owns your ERPNext system end to end.") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container"><div class="abx-lgrid">
+		{%- for s in services %}{{ link_card("/services/" + s.slug, s.icon, s.name, s.tagline) }}{% endfor %}
+	</div></div>
+</section>
+{{ contact_band() }}
+{% endblock %}

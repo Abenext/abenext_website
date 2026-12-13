@@ -1,0 +1,42 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, link_card, contact_band -%}
+{% block abx_content %}
+{{ page_head([("/about", "About")], "About Abenext", "ERPNext is our focus. Not a side line.", "We work on ERPNext and Frappe every day, from implementations to custom apps and our own AI tools. That depth shows in every project.") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		<div class="abx-fgrid">
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("compass", 22) }}</span><h2 class="abx-fcard__h">One team, end to end</h2><p>The people who plan your system also build, host and support it.</p></article>
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("pencil-ruler", 22) }}</span><h2 class="abx-fcard__h">Fitted to your processes</h2><p>We customize ERPNext where it matters and keep it standard where it doesn't, so upgrades stay simple.</p></article>
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("sparkles", 22) }}</span><h2 class="abx-fcard__h">AI that does real work</h2><p>Our own tools reconcile, check and follow up inside ERPNext, with your team approving every step.</p></article>
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("lock", 22) }}</span><h2 class="abx-fcard__h">Your data stays yours</h2><p>Open-source software on servers you control, with regular backups.</p></article>
+		</div>
+	</div>
+</section>
+<section class="abx-section abx-section--alt">
+	<div class="abx-container abx-split">
+		<div>
+			<p class="abx-eyebrow">How we work</p>
+			<h2>A clear path from first call to go-live.</h2>
+			<ol class="abx-steps-list">
+				<li><b>Discover.</b> We learn how your business runs today and what has to change.</li>
+				<li><b>Design.</b> A plan for modules, data, roles and any custom work, agreed up front.</li>
+				<li><b>Build.</b> Configuration, customization and data migration, tested with your team.</li>
+				<li><b>Launch.</b> Training, go-live and close support through the first closing cycle.</li>
+				<li><b>Evolve.</b> Ongoing support, upgrades and AI tools as your business grows.</li>
+			</ol>
+		</div>
+		<div>
+			<p class="abx-eyebrow">Company</p>
+			<h2>Abenext Pvt. Ltd.</h2>
+			<p>Based in Karachi, Pakistan. Built on Frappe and ERPNext.</p>
+			<div class="abx-lgrid abx-lgrid--1">
+				{{ link_card("/work", "layers", "Our work", "ERPNext projects, step by step.") }}
+				{{ link_card("/products", "sparkles", "Our products", "Abenext AI, Connect, Engage, CRM and Studio.") }}
+				{{ link_card("https://github.com/Abenext", "github", "Abenext on GitHub", "Open-source apps, including Abenext AI.") }}
+			</div>
+		</div>
+	</div>
+</section>
+{{ contact_band() }}
+{% endblock %}

@@ -54,15 +54,7 @@
 			<div class="abx-field">
 				<label for="f-interest">I'm interested in</label>
 				<select id="f-interest" name="interest">
-					{%- for val, label in [
-						("erpnext-implementation", "ERPNext implementation"),
-						("erpnext-customization", "ERPNext customization"),
-						("fbr-e-invoicing", "FBR e-invoicing"),
-						("cloud-hosting", "Cloud hosting for ERPNext"),
-						("support", "Support and maintenance"),
-						("abenext-ai", "Abenext AI"),
-						("other", "Something else"),
-					] %}
+					{%- for val, label in interests %}
 					<option value="{{ val }}"{% if val == interest %} selected{% endif %}>{{ label }}</option>
 					{%- endfor %}
 				</select>

@@ -1,0 +1,26 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, contact_band -%}
+{% block abx_content %}
+{{ page_head([("/industries", "Industries")], "Industries", "Built around how your industry works.", "ERPNext set up for the processes, costing and reporting each sector depends on.") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		<div class="abx-ind-grid">
+			{%- for i in industries %}
+			<a class="abx-ind abx-ind--link" href="/industries/{{ i.slug }}" data-spot>
+				<div class="abx-ind__photo abx-ind__photo--plain">
+					{% if i.image in abx_imgs %}<img src="/assets/abenext_website/images/{{ i.image }}" alt="" loading="lazy" decoding="async" width="900" height="380">{% else %}<span class="abx-ind__ghost" aria-hidden="true">{{ icon(i.icon, 160) }}</span>{% endif %}
+				</div>
+				<div class="abx-ind__body">
+					<span class="abx-ind__icon" aria-hidden="true">{{ icon(i.icon, 26) }}</span>
+					<h2 class="abx-ind__h">{{ i.name }}</h2>
+					<p>{{ i.text }}</p>
+					<div class="abx-ind__foot"><span class="abx-ind__bar" aria-hidden="true"></span><span class="abx-ind__go" aria-hidden="true">{{ icon("arrow-right", 20) }}</span></div>
+				</div>
+			</a>
+			{%- endfor %}
+		</div>
+	</div>
+</section>
+{{ contact_band() }}
+{% endblock %}

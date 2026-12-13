@@ -1,0 +1,40 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs -%}
+{% block abx_content %}
+<section class="abx-phead">
+	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
+	<div class="abx-container">
+		{{ crumbs([("/help", "Help Center"), (c.url, c.title)]) }}
+		<p class="abx-eyebrow">Help Center{% if not c.available %} · Coming soon{% endif %}</p>
+		<h1>{{ c.title }}</h1>
+		<p class="abx-lead abx-phead__lead">{{ c.text }}</p>
+		<form class="abx-hsearch abx-hsearch--sm" action="/help" method="get" role="search" data-help-search>
+			<label class="sr-only" for="help-q">Search the Help Center</label>
+			{{ icon("search", 20) }}
+			<input id="help-q" name="q" type="search" placeholder="Search the Help Center" autocomplete="off" maxlength="100" aria-controls="help-suggest" aria-autocomplete="list">
+			<button class="abx-btn abx-btn--primary" type="submit">Search</button>
+			<ul class="abx-hsearch__suggest" id="help-suggest" role="listbox" hidden></ul>
+		</form>
+	</div>
+</section>
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-hcat">
+		{% if groups %}
+		<nav class="abx-hcat__nav" aria-label="Sections">
+			<ul>{% for g in groups %}<li><a href="#{{ g.key }}">{{ g.label }}<span>{{ g.articles|length }}</span></a></li>{% endfor %}</ul>
+		</nav>
+		<div class="abx-hcat__body">
+			{% for g in groups %}
+			<section id="{{ g.key }}" class="abx-hgroup">
+				<h2>{{ g.label }}</h2>
+				<ul class="abx-hlist">{% for a in g.articles %}<li><a href="{{ a.url }}">{{ icon("file-text", 18) }}<span><b>{{ a.title }}</b>{% if a.abx_summary %}<small>{{ a.abx_summary }}</small>{% endif %}</span></a></li>{% endfor %}</ul>
+			</section>
+			{% endfor %}
+		</div>
+		{% else %}
+		<p class="abx-muted">Articles for {{ c.title }} are being written. <a href="/contact?interest=support">Ask us</a> in the meantime.</p>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}

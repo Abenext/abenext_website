@@ -1,0 +1,32 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, checks -%}
+{% block abx_content %}
+{{ page_head([("/security", "Security")], "Security", "How we protect licences, access and your data.", "What our applications do today, described plainly. We don't claim certifications we don't hold.") }}
+<section class="abx-section abx-section--tight">
+	<div class="abx-container">
+		<div class="abx-fgrid">
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("server", 22) }}</span><h2 class="abx-fcard__h">Your data stays on your server</h2><p>Abenext applications run inside your own ERPNext site. Bank statements are read on your server. When you use an AI feature, only what that task needs is sent: for bank matching, the unmatched lines and possible ledger entries; for collection emails, the customer name, invoice count and total; for Watchdog, the finding being explained.</p></article>
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("key-round", 22) }}</span><h2 class="abx-fcard__h">Signed requests</h2><p>Each licensed site has its own licence and signing secret. Every request to Abenext's servers is signed (HMAC-SHA256) and the secret never leaves your site.</p></article>
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("shield-check", 22) }}</span><h2 class="abx-fcard__h">People approve</h2><p>Nothing posts to your books without a person's click. AI suggestions are checked on the server and always wait for approval.</p></article>
+			<article class="abx-fcard"><span class="abx-chip-icon">{{ icon("lock", 22) }}</span><h2 class="abx-fcard__h">No lock-in</h2><p>If a subscription lapses, paid AI features pause; your ERPNext and your data keep working.</p></article>
+		</div>
+	</div>
+</section>
+<section class="abx-section abx-section--alt">
+	<div class="abx-container abx-split">
+		<div>
+			<h2>Your account</h2>
+			{{ checks([
+				"Only signed-in users of a customer account see its licences, invoices and secrets",
+				"Revealing or replacing a signing secret is recorded on the licence",
+				"Staff accounts can't be used as customer accounts",
+			]) }}
+		</div>
+		<div>
+			<h2>Report a security issue</h2>
+			<p>Email <a href="mailto:hello@abenext.com">hello@abenext.com</a> with "Security" in the subject. Describe the issue and how to reproduce it; please don't access other customers' data or disrupt services while testing.</p>
+		</div>
+	</div>
+</section>
+{% endblock %}

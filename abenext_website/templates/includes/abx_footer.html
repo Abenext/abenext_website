@@ -19,41 +19,31 @@
 				{%- endif %}
 			</div>
 			<div>
-				<h2>Services</h2>
-				<ul>
-					<li><a href="/#erpnext-implementation">ERPNext implementation</a></li>
-					<li><a href="/#erpnext-customization">ERPNext customization</a></li>
-					<li><a href="/#fbr-e-invoicing">FBR e-invoicing</a></li>
-					<li><a href="/#cloud-hosting">Cloud hosting</a></li>
-					<li><a href="/#support">Support and maintenance</a></li>
-				</ul>
+				<h2>Products</h2>
+				<ul>{% for it in (abx_nav.products if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}<li><a href="/pricing">Pricing</a></li></ul>
 			</div>
 			<div>
-				<h2>Abenext AI</h2>
-				<ul>
-					<li><a href="/#abenext-ai">Bank Reconciliation</a></li>
-					<li><a href="/#abenext-ai">Audit Watchdog</a></li>
-					<li><a href="/#abenext-ai">Collections Agent</a></li>
-					<li><a href="/#tab-connect">Abenext Connect</a></li>
-				<li><a href="/#tab-engage">Abenext Engage</a></li>
-				<li><a href="https://github.com/Abenext/abenext_ai" rel="noopener">GitHub</a></li>
-					{%- if abx_site and abx_site.linkedin_url %}<li><a href="{{ abx_site.linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></li>{% endif %}
-				</ul>
+				<h2>Services</h2>
+				<ul>{% for it in (abx_nav.services if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}</ul>
+			</div>
+			<div>
+				<h2>Resources</h2>
+				<ul>{% for it in (abx_nav.resources if abx_nav else []) %}<li><a href="{{ it.url }}">{{ it.name }}</a></li>{% endfor %}<li><a href="https://github.com/Abenext/abenext_ai" rel="noopener">GitHub</a></li></ul>
 			</div>
 			<div>
 				<h2>Company</h2>
 				<ul>
-					<li><a href="/#why-abenext">About Abenext</a></li>
-					<li><a href="/#industries">Industries</a></li>
-					<li><a href="/#projects">Projects</a></li>
-					<li><a href="/work">Case studies</a></li>
-					<li><a href="/#approach">How we work</a></li>
+					<li><a href="/about">About Abenext</a></li>
+					<li><a href="/industries">Industries</a></li>
+					<li><a href="/work">Our work</a></li>
 					<li><a href="/contact">Contact</a></li>
+					{%- if abx_site and abx_site.linkedin_url %}<li><a href="{{ abx_site.linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></li>{% endif %}
 				</ul>
 			</div>
 		</div>
+		<nav class="abx-footer__legal" aria-label="Legal">{% for it in (abx_nav.legal if abx_nav else []) %}<a href="{{ it.url }}">{{ it.name }}</a>{% endfor %}</nav>
 		<div class="abx-footer__base">
-			<span>© {{ abx_year or "2026" }} Abenext. All rights reserved.</span>
+			<span>© {{ abx_year or "2026" }} Abenext Pvt. Ltd. All rights reserved.</span>
 			<span>Built on Frappe and ERPNext.</span>
 		</div>
 	</div>

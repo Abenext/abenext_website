@@ -1,0 +1,24 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs -%}
+{% block abx_content %}
+<section class="abx-phead abx-phead--article">
+	<div class="abx-container abx-container--narrow">
+		{{ crumbs([("/legal", "Legal"), ("/legal/" + doc.slug, doc.title)]) }}
+		<h1>{{ doc.title }}</h1>
+		<p class="abx-hmeta">
+			<span>{{ icon("file-text", 16) }}Revision {{ doc.revision }}</span>
+			{% if effective %}<span>{{ icon("circle-check", 16) }}Effective {{ effective }}</span>{% endif %}
+		</p>
+		{% if draft %}<p class="abx-draft-note" role="note">{{ icon("triangle-alert", 18) }}<span><b>Draft for review.</b> Only staff can see this page. Highlighted text needs a decision before it can be published.{% if doc.owner_notes %} Open questions: {{ doc.owner_notes }}{% endif %}</span></p>{% endif %}
+	</div>
+</section>
+<section class="abx-section abx-section--tight">
+	<div class="abx-container abx-container--narrow">
+		<article class="abx-prose abx-prose--legal">{{ doc.content }}</article>
+		{% if others %}
+		<nav class="abx-legal-more" aria-label="Other policies"><h2>Other policies</h2><ul>{% for p in others %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul></nav>
+		{% endif %}
+	</div>
+</section>
+{% endblock %}

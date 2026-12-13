@@ -16,5 +16,8 @@ def get_context(context):
 		context.csrf_token = frappe.sessions.get_csrf_token()
 	except Exception:
 		context.csrf_token = ""
+	from abenext_website.api import INTERESTS
+
+	context.interests = list(INTERESTS.items())
 	context.interest = (frappe.form_dict.get("interest") or "").strip()
 	return context
