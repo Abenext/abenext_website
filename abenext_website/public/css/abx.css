@@ -1608,3 +1608,5 @@ p { margin: 0; }
 .abx-code [data-secret-field] { font-size: 15px; letter-spacing: .02em; }
 .abx-licence__facts code { font: 600 14px var(--font-mono); }
 [data-plan-price][hidden] { display: none !important; }
+.abx-prose :not(pre) > code { overflow-wrap: anywhere; }
+.abx-prose ol.steps { grid-template-columns: minmax(0, 1fr); }

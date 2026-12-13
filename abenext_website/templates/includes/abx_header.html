@@ -39,7 +39,7 @@
 				<li class="abx-nav__item"><a class="abx-nav__link" href="/about"{% if abx_path == "/about" %} aria-current="page"{% endif %}>About</a></li>
 			</ul>
 		</nav>
-		<a class="abx-nav__link abx-header__signin" href="/login">Sign in</a>
+		<a class="abx-nav__link abx-header__signin" href="/login" data-account-link>Sign in</a>
 		<a class="abx-btn abx-btn--primary abx-btn--sm abx-header__cta" href="/contact"><span>Book a consultation</span></a>
 		<button class="abx-burger" type="button" aria-expanded="false" aria-controls="abx-mobile" aria-label="Open menu">
 			<span class="abx-ico-open">{{ icon("menu", 22) }}</span><span class="abx-ico-close" hidden>{{ icon("x", 22) }}</span>
@@ -62,7 +62,7 @@
 		</details>
 		<a href="/work">Our work</a>
 		<a href="/about">About</a>
-		<a href="/login">Sign in</a>
+		<a href="/login" data-account-link>Sign in</a>
 		<a class="abx-btn abx-btn--primary" href="/contact"><span>Book a consultation</span></a>
 	</div>
 </header>

@@ -1011,4 +1011,12 @@
 		dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
 	})();
 
+	/* Signed in? Pages are cached for everyone, so the header learns it from Frappe's user_id cookie. */
+	(function () {
+		var m = doc.cookie.match(/(?:^|;\s*)user_id=([^;]*)/);
+		var user = m ? decodeURIComponent(m[1]) : "";
+		if (!user || user === "Guest") return;
+		$$("[data-account-link]").forEach(function (a) { a.textContent = "Your account"; a.setAttribute("href", "/portal"); });
+	})();
+
 })();

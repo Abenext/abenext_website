@@ -54,6 +54,33 @@ class TestHelpCenter(FrappeTestCase):
 		self.assertIsNotNone(help_center.article("help/abenext-ai/zz-test-visible"))
 
 
+class TestHelpSync(FrappeTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+
+	def test_sync_is_idempotent(self):
+		help_center.sync_content()
+		report = help_center.sync_content()
+		self.assertEqual(report["created"] + report["updated"], 0)
+
+	def test_desk_edit_is_kept(self):
+		help_center.sync_content()
+		name = frappe.db.get_value("Help Article", {"route": "help/abenext-ai/faq"})
+		doc = frappe.get_doc("Help Article", name)
+		doc.content = "<p>Edited in Desk.</p>"
+		doc.save()
+		self.assertEqual(doc.abx_source, "")
+		help_center.sync_content()
+		self.assertEqual(frappe.db.get_value("Help Article", name, "content"), "<p>Edited in Desk.</p>")
+
+	def test_every_article_file_is_valid(self):
+		for category, slug, path in help_center.content_files():
+			meta, body = help_center._parse(path)
+			self.assertTrue(body.strip(), path)
+			for route in meta.get("related") or []:
+				self.assertTrue(route.startswith("help/"), path)
+
+
 class TestLegal(FrappeTestCase):
 	def setUp(self):
 		legal.sync_content()

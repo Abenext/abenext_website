@@ -266,3 +266,11 @@ website_redirects = [
 	{"source": r"/kb", "target": "/help"},
 	{"source": r"/kb/(.*)", "target": "/help"},
 ]
+
+doc_events = {
+	"Help Article": {
+		"validate": "abenext_website.help.article_validate",
+		"on_update": "abenext_website.help.clear_cache",
+		"on_trash": "abenext_website.help.clear_cache",
+	},
+}

@@ -10,6 +10,7 @@
     bench --site <site> execute abenext_website.help.sync_content
 """
 
+import hashlib
 import json
 import os
 import re
@@ -113,6 +114,19 @@ def _parse(path):
 	return meta, body.strip()
 
 
+def article_validate(doc, method=None):
+	"""An article edited in Desk is the editor's from then on: the repository sync leaves it alone."""
+	if doc.flags.from_repository or doc.is_new() or not doc.get("abx_source"):
+		return
+	if any(doc.has_value_changed(f) for f in ("content", "title", "abx_summary")):
+		doc.abx_source = ""
+
+
+def _digest(path, publish):
+	with open(path, "rb") as f:
+		return hashlib.sha1(f.read() + (b"1" if publish else b"0")).hexdigest()[:12]
+
+
 def content_files():
 	out = []
 	if not os.path.isdir(CONTENT_DIR):
@@ -153,7 +167,7 @@ def sync_content(publish=True):
 			"abx_verified_on": meta.get("verified") or None,
 			"abx_keywords": "\n".join(meta.get("keywords") or []),
 			"abx_related": "\n".join(meta.get("related") or []),
-			"abx_source": f"help_content/{category}/{slug}.html",
+			"abx_source": f"help_content/{category}/{slug}.html#{_digest(path, publish)}",
 		}
 		if not values["published"]:
 			report["drafts"] += 1
@@ -162,15 +176,19 @@ def sync_content(publish=True):
 			doc = frappe.get_doc("Help Article", name)
 			if not doc.get("abx_source"):
 				continue  # written in Desk: never overwritten
-			changed = any(str(doc.get(k) or "") != str(v or "") for k, v in values.items())
+			# Frappe normalises Text Editor HTML on save, so compare the source file's digest, not the content.
+			changed = doc.abx_source != values["abx_source"] or doc.category != values["category"]
 			if changed:
 				doc.update(values)
+				doc.flags.from_repository = True
 				doc.save(ignore_permissions=True)
 				report["updated"] += 1
 			else:
 				report["unchanged"] += 1
 		else:
-			frappe.get_doc({"doctype": "Help Article", **values}).insert(ignore_permissions=True)
+			new = frappe.get_doc({"doctype": "Help Article", **values})
+			new.flags.from_repository = True
+			new.insert(ignore_permissions=True)
 			report["created"] += 1
 	frappe.db.commit()
 	clear_cache()
@@ -365,5 +383,5 @@ def verified_label(value):
 	return getdate(value).strftime("%-d %B %Y") if value else ""
 
 
-def clear_cache():
+def clear_cache(*args, **kwargs):
 	frappe.cache().delete_value("abx_help_categories")
