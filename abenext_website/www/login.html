@@ -2,6 +2,42 @@
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 
 {% block abx_head %}<meta name="robots" content="noindex">
+<style id="abx-ecosystem-v2">
+.abx-auth__story .abx-eyebrow{display:none}
+.abx-auth__story .abx-auth__headline{font-size:clamp(28px,3.05vw,43px);line-height:1.13;letter-spacing:-.035em;margin:0 0 14px;max-width:22ch}
+.abx-auth__story .abx-lead{font-size:clamp(14px,1.25vw,17px);line-height:1.6;max-width:55ch}
+.abx-ecosystem{position:relative;isolation:isolate;margin:24px 0 0;max-width:640px;padding:19px 12px 13px;border:1px solid #efdae4;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#fbe4ee 0%,transparent 58%),linear-gradient(145deg,#ffffffbc,#ffffff55);box-shadow:0 14px 44px #8d245609}
+.abx-ecosystem:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#c9b8ca22 1px,transparent 1px),linear-gradient(90deg,#c9b8ca22 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse,#000,transparent 78%)}
+.abx-eco-map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,22%,120px) minmax(0,1fr);grid-template-rows:repeat(3,minmax(68px,auto));gap:13px 12px;align-items:stretch}
+.abx-eco-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.abx-eco-wire{fill:none;stroke:#d62a62;stroke-width:1.15;stroke-opacity:.32;vector-effect:non-scaling-stroke}
+.abx-eco-flow{fill:none;stroke:#e91c56;stroke-width:2.4;stroke-dasharray:3 22;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:abxEcoSignal 2.6s linear infinite}
+.abx-eco-flow--reverse{animation-direction:reverse;animation-duration:3.1s}
+.abx-eco-orbit{position:absolute;top:50%;left:50%;width:64%;aspect-ratio:1;max-width:270px;transform:translate(-50%,-50%);border:1px solid #ee8cab45;border-radius:50%;z-index:-1;pointer-events:none}
+.abx-eco-orbit:after{content:"";position:absolute;inset:14%;border:1px dashed #d91c5455;border-radius:50%;animation:abxEcoSpin 28s linear infinite}
+.abx-eco-core{grid-column:2;grid-row:2;position:relative;align-self:center;display:grid;place-items:center;align-content:center;gap:4px;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 20%,#ff86ab,#e91c56 46%,#ab1045 100%);color:#fff;box-shadow:0 0 0 7px #ee236715,0 0 0 14px #ee236709,0 8px 32px #c20d4945;text-align:center;z-index:1}
+.abx-eco-core:before{content:"";position:absolute;inset:-7px;border:1.5px dashed #dc316a99;border-radius:50%;animation:abxEcoSpin 18s linear infinite}
+.abx-eco-core:after{content:"";position:absolute;inset:-3px;border:1px solid #f64e85;border-radius:50%;animation:abxEcoPulse 3s ease-out infinite;pointer-events:none}
+.abx-eco-core .abx-icon{width:25px;height:25px;filter:drop-shadow(0 0 5px #fff8)}
+.abx-eco-core strong{font-size:clamp(8px,1vw,12px);line-height:1.1;letter-spacing:.06em;color:#fff}
+.abx-eco-core small{font-size:10px;letter-spacing:.24em;line-height:1.2;color:#fff}
+.abx-eco-node{position:relative;z-index:1;display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:8px;min-width:0;padding:11px 9px;min-height:68px;border:1px solid #eddbe3;border-radius:15px;background:#fffffff2;box-shadow:0 8px 22px #00102a0b;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.abx-eco-node:hover{transform:translateY(-3px);border-color:#ef82a4;box-shadow:0 12px 28px #b81a4f22}
+.abx-eco-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:#c20d49;background:linear-gradient(145deg,#fff0f5,#f9d7e4);box-shadow:inset 0 1px 0 #fff}
+.abx-eco-node strong,.abx-eco-node small{display:block;overflow-wrap:anywhere}
+.abx-eco-node strong{font-size:clamp(11px,1vw,14px);line-height:1.2;font-weight:750;color:#08152a}
+.abx-eco-node small{font-size:11px;line-height:1.3;margin-top:3px;color:#53637b}
+.abx-eco-node--billing{border-color:#e9b1c5;background:linear-gradient(140deg,#fff,#fff7fa)}
+.abx-eco-node--billing .abx-eco-icon{color:white;background:linear-gradient(145deg,#ef3971,#bd1048)}
+.abx-eco-caption{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;margin:15px 0 0;color:#53637b;font-size:10px;font-weight:700;line-height:1.4;letter-spacing:.11em;text-transform:uppercase}
+.abx-eco-caption:before,.abx-eco-caption:after{content:"";height:1px;width:24px;background:#e9a5ba}
+@keyframes abxEcoSignal{to{stroke-dashoffset:-50}}
+@keyframes abxEcoSpin{to{transform:rotate(360deg)}}
+@keyframes abxEcoPulse{0%{transform:scale(1);opacity:.65}80%,100%{transform:scale(1.26);opacity:0}}
+@media(max-width:960px){.abx-ecosystem{margin-top:16px;max-width:580px}.abx-auth__story .abx-auth__headline{font-size:clamp(26px,5vw,38px)}}
+@media(max-width:560px){.abx-ecosystem{padding:12px 6px 10px;border-radius:18px}.abx-eco-map{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);grid-template-rows:repeat(3,minmax(50px,auto));gap:7px 6px}.abx-eco-node{display:flex;min-height:50px;padding:6px;gap:5px;border-radius:10px}.abx-eco-icon{width:22px;height:22px;flex:none;border-radius:7px}.abx-eco-icon svg{width:14px;height:14px}.abx-eco-node strong{font-size:10px}.abx-eco-node small{display:none}.abx-eco-core .abx-icon{width:17px;height:17px}.abx-eco-core strong{font-size:7px}.abx-eco-core small{font-size:8px}.abx-eco-core:before{inset:-4px}.abx-eco-caption{font-size:9px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.abx-eco-flow,.abx-eco-orbit:after,.abx-eco-core:before,.abx-eco-core:after{animation:none}.abx-eco-node{transition:none}.abx-eco-node:hover{transform:none}}
+</style>
 {{ abx_custom_head_html | default("") | safe }}
 {% endblock %}
 
@@ -40,15 +76,33 @@
 
 	<div class="abx-auth__wrap">
 		<div class="abx-auth__story">
-			<p class="abx-eyebrow">Abenext account</p>
 			<h1 class="abx-auth__headline">Everything you run on Abenext, <span class="abx-grad-text">in one place.</span></h1>
 			<p class="abx-lead">Licences, subscriptions, invoices and activation codes for your ERPNext sites, with your data staying in your own system.</p>
-			<ul class="abx-auth__chips" aria-hidden="true">
-				<li class="abx-auth__chip"><span class="abx-chip-icon">{{ icon("key-round", 18) }}</span><span><strong>Licence</strong><em><i class="abx-dot abx-dot--ok"></i>Active</em></span></li>
-				<li class="abx-auth__chip"><span class="abx-chip-icon">{{ icon("receipt-text", 18) }}</span><span><strong>Invoice</strong><em><i class="abx-dot abx-dot--ok"></i>Paid</em></span></li>
-				<li class="abx-auth__chip"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span><span><strong>Activation</strong><em><i class="abx-dot abx-dot--pink"></i>Bound to your site</em></span></li>
-			</ul>
-			<p class="abx-auth__note">Illustrative. Your own account shows your real records.</p>
+			<div class="abx-ecosystem" role="group" aria-label="Abenext connected platform">
+				<div class="abx-eco-map">
+					<div class="abx-eco-orbit" aria-hidden="true"></div>
+					<svg class="abx-eco-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+						<path class="abx-eco-wire" d="M50 50 C37 50 41 16 18 16 M50 50 H18 M50 50 C37 50 41 84 18 84 M50 50 C63 50 59 16 82 16 M50 50 H82 M50 50 C63 50 59 84 82 84"/>
+						<path class="abx-eco-flow" d="M50 50 C37 50 41 16 18 16 M50 50 H18 M50 50 C37 50 41 84 18 84"/>
+						<path class="abx-eco-flow abx-eco-flow--reverse" d="M50 50 C63 50 59 16 82 16 M50 50 H82 M50 50 C63 50 59 84 82 84"/>
+					</svg>
+					<div class="abx-eco-core">{{ icon("sparkles", 26) }}<strong>ABENEXT</strong><small>AI</small></div>
+					{% for item in [
+						("Abenext Connect", "ERP integrations", "git-branch", 1, 1),
+						("Abenext Engage", "AI conversations", "message-circle", 3, 1),
+						("Licensing", "Plans & licences", "key-round", 1, 2),
+						("Billing", "Invoices & payments", "receipt-text", 3, 2),
+						("Automation", "Smart workflows", "settings-2", 1, 3),
+						("Security", "Secure activation", "shield-check", 3, 3)
+					] %}
+					<div class="abx-eco-node{% if item[0] == 'Billing' %} abx-eco-node--billing{% endif %}" style="grid-column:{{ item[3] }};grid-row:{{ item[4] }}">
+						<span class="abx-eco-icon">{{ icon(item[2], 18) }}</span>
+						<span><strong>{{ item[0] }}</strong><small>{{ item[1] }}</small></span>
+					</div>
+					{% endfor %}
+				</div>
+				<p class="abx-eco-caption">One connected ecosystem</p>
+			</div>
 		</div>
 
 		<div class="abx-auth__card" id="abx-auth" data-home="{{ portal_home }}" data-signup="{{ 0 if disable_signup else 1 }}" data-link="{{ 1 if login_with_email_link else 0 }}">
