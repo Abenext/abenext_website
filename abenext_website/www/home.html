@@ -8,6 +8,14 @@
 <section class="abx-hero abx-hero--eco" aria-labelledby="hero-title">
 	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
 	<span class="abx-glow abx-glow--b" aria-hidden="true"></span>
+	<svg class="abx-path abx-hero__path" viewBox="0 0 600 700" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+		<path id="abx-hero-line" d="M20 640 C 180 640, 230 520, 300 420 S 420 180, 590 110" stroke="#F2115C" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+		<path d="M120 690 C 260 660, 330 560, 380 470 S 480 260, 600 230" stroke="#C20D49" stroke-width="1.5" stroke-linecap="round" opacity=".18" data-delay="250"/>
+		<circle class="abx-signal" r="5" cx="0" cy="0" opacity="0">
+			<animateMotion dur="5s" begin="1.6s" repeatCount="indefinite" rotate="auto"><mpath href="#abx-hero-line"/></animateMotion>
+			<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="5s" begin="1.6s" repeatCount="indefinite"/>
+		</circle>
+	</svg>
 	<div class="abx-container">
 		<div class="abx-hero__grid">
 			<div>
@@ -42,7 +50,48 @@
 				</ul>
 			</div>
 		</div>
+		<div class="abx-caps-wrap" data-reveal>
+			<ul class="abx-caps" aria-label="ERPNext services">
+				<li style="--k:0"><a href="/services/erpnext-implementation">
+					<span class="abx-cap__icon">{{ icon("layers", 30) }}</span>
+					<span class="abx-cap__text"><strong>ERPNext implementation</strong><small>From plan to go-live</small></span>
+					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
+				</a></li>
+				<li style="--k:1"><a href="/services/erpnext-customization">
+					<span class="abx-cap__icon">{{ icon("settings-2", 30) }}</span>
+					<span class="abx-cap__text"><strong>Customization</strong><small>Fitted to how you work</small></span>
+					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
+				</a></li>
+				<li style="--k:2"><a href="/services/frappe-development">
+					<span class="abx-cap__icon">{{ icon("code", 30) }}</span>
+					<span class="abx-cap__text"><strong>Frappe development</strong><small>Custom apps, maintained</small></span>
+					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
+				</a></li>
+				<li style="--k:3"><a href="/services/fbr-e-invoicing">
+					<span class="abx-cap__icon">{{ icon("receipt-text", 30) }}</span>
+					<span class="abx-cap__text"><strong>FBR digital invoicing</strong><small>Invoices posted to FBR</small></span>
+					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
+				</a></li>
+				<li style="--k:4"><a href="/services/cloud-hosting">
+					<span class="abx-cap__icon">{{ icon("cloud", 30) }}</span>
+					<span class="abx-cap__text"><strong>Cloud hosting</strong><small>Managed, backed up</small></span>
+					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
+				</a></li>
+			</ul>
+		</div>
 	</div>
+	<svg class="abx-divider" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+		<defs>
+			<linearGradient id="abx-div-grad" x1="0" x2="1" y1="0" y2="0">
+				<stop offset="0" stop-color="#F2115C" stop-opacity="0"/>
+				<stop offset=".25" stop-color="#F2115C" stop-opacity=".55"/>
+				<stop offset=".6" stop-color="#C20D49" stop-opacity=".9"/>
+				<stop offset="1" stop-color="#FF759F" stop-opacity="0"/>
+			</linearGradient>
+		</defs>
+		<path class="abx-divider__fill" d="M0 70 C 300 110, 560 20, 860 40 S 1260 95, 1440 55 V110 H0 Z"/>
+		<g class="abx-path"><path id="abx-div-line" d="M0 70 C 300 110, 560 20, 860 40 S 1260 95, 1440 55" stroke="url(#abx-div-grad)" stroke-width="2" stroke-linecap="round"/></g>
+	</svg>
 </section>
 
 <!-- Two ways we help -->
