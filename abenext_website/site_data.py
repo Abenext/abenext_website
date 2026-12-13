@@ -10,6 +10,7 @@ Rules for this file:
 import frappe
 
 from abenext_website import legal
+from abenext_website.site_content import PRODUCT_PAGES, SERVICE_PAGES, SOLUTIONS
 
 AI_VERSION = "1.4.4"
 
@@ -145,6 +146,36 @@ SERVICES = [
 		"interest": "erpnext-customization",
 	},
 	{
+		"slug": "frappe-development",
+		"anchor": "frappe-development",
+		"name": "Frappe development",
+		"icon": "code",
+		"tagline": "Custom apps on the Frappe framework, built and maintained by the same team.",
+		"intro": "When a process needs its own application, we build it on Frappe: its own documents, workflows, reports and portal pages, installed alongside ERPNext or on its own.",
+		"points": ["Custom Frappe apps with their own documents and workflows", "Portal and website pages for your customers", "Reports, dashboards and print formats", "Versioned code, tests and documented deployment"],
+		"interest": "frappe-development",
+	},
+	{
+		"slug": "erpnext-data-migration",
+		"anchor": "erpnext-data-migration",
+		"name": "ERPNext data migration",
+		"icon": "database",
+		"tagline": "Your masters, balances and history moved into ERPNext, checked and reconciled.",
+		"intro": "We move customers, suppliers, items, opening balances and open documents from your current system or an older ERPNext version, and reconcile the totals before you go live.",
+		"points": ["Masters: customers, suppliers, items and accounts", "Opening balances and open documents", "Upgrades between ERPNext versions", "Totals reconciled with your current system before go-live"],
+		"interest": "erpnext-data-migration",
+	},
+	{
+		"slug": "erpnext-integrations",
+		"anchor": "erpnext-integrations",
+		"name": "ERPNext integrations and API",
+		"icon": "plug",
+		"tagline": "ERPNext connected to tax systems, websites and the tools you already use.",
+		"intro": "We connect ERPNext with government systems, websites, order channels and other software through APIs, with logs and retries so nothing goes missing quietly.",
+		"points": ["REST API integrations in both directions", "Government and tax system APIs", "Website and order channels", "Logs, retries and alerts for failed transfers"],
+		"interest": "erpnext-integrations",
+	},
+	{
 		"slug": "fbr-e-invoicing",
 		"anchor": "fbr-e-invoicing",
 		"name": "FBR e-invoicing",
@@ -244,6 +275,8 @@ def products():
 		row["summary"] = (s.summary if s else "") or p["tagline"]
 		row["highlights"] = [h.strip() for h in ((s.highlights if s else "") or "").splitlines() if h.strip()]
 		row["url"] = f"/products/{p['slug']}"
+		row["status_label"] = "Available" if row["available"] else "In development"
+		row.update({k: v for k, v in PRODUCT_PAGES.get(p["slug"], {}).items() if k not in row})
 		rows.append(row)
 	return rows
 
@@ -253,7 +286,22 @@ def product(slug):
 
 
 def service(slug):
-	return next((s for s in SERVICES if s["slug"] == slug), None)
+	s = next((s for s in SERVICES if s["slug"] == slug), None)
+	if not s:
+		return None
+	page = SERVICE_PAGES.get(slug, {})
+	return {**s, **{k: v for k, v in page.items() if k not in s}, "display_name": page.get("display_name") or s["name"]}
+
+
+def services_grouped():
+	groups = {"build": [], "run": []}
+	for s in SERVICES:
+		groups[SERVICE_PAGES.get(s["slug"], {}).get("group", "run")].append(s)
+	return groups
+
+
+def solution(slug):
+	return next((s for s in SOLUTIONS if s["slug"] == slug), None)
 
 
 def industry(slug):
@@ -264,11 +312,34 @@ def nav():
 	"""Navigation shared by the header and footer, so every link goes to a real page."""
 	return frappe._dict(
 		products=[
-			{"url": p["url"], "icon": p["icon"], "name": p["name"], "text": p["tagline"], "available": p["available"]}
+			{"url": p["url"], "icon": p["icon"], "name": p["name"], "text": p["tagline"], "available": p["available"], "status": p["status_label"]}
 			for p in products()
 		],
+		service_groups=[
+			(label, [{"url": f"/services/{s['slug']}", "icon": s["icon"], "name": s["name"], "text": s["tagline"]} for s in services_grouped()[key]])
+			for key, label in (("build", "Build"), ("run", "Run and connect"))
+		],
+		solutions=[{"url": f"/solutions/{s['slug']}", "icon": s["icon"], "name": s["name"], "text": s["tagline"]} for s in SOLUTIONS],
 		services=[{"url": f"/services/{s['slug']}", "icon": s["icon"], "name": s["name"], "text": s["tagline"]} for s in SERVICES],
-		industries=[{"url": f"/industries/{i['slug']}", "icon": i["icon"], "name": i["name"]} for i in INDUSTRIES],
+		industries=[{"url": f"/industries/{i['slug']}", "icon": i["icon"], "name": i["name"], "text": i["text"]} for i in INDUSTRIES],
 		resources=[{"url": u, "icon": ic, "name": n, "text": t} for u, ic, n, t in RESOURCES],
 		legal=[{"url": p.url, "name": p.title} for p in legal.published()],
 	)
+
+
+def links(kind, slugs):
+	"""Link items ({url, icon, name, text}) for related products, services, solutions or industries, in the order given."""
+	from abenext_website.site_content import SOLUTIONS
+
+	source = {
+		"product": (PRODUCTS, "/products/{}", "tagline"),
+		"service": (SERVICES, "/services/{}", "tagline"),
+		"solution": (SOLUTIONS, "/solutions/{}", "tagline"),
+		"industry": (INDUSTRIES, "/industries/{}", "text"),
+	}[kind]
+	by_slug = {x["slug"]: x for x in source[0]}
+	return [
+		{"url": source[1].format(s), "icon": by_slug[s]["icon"], "name": by_slug[s].get("display_name") or by_slug[s]["name"], "text": by_slug[s].get(source[2])}
+		for s in slugs
+		if s in by_slug
+	]

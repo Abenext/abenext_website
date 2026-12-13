@@ -1,0 +1,92 @@
+{#- Reusable page sections (website architecture v2).
+    Each macro's inputs mirror a Studio component, so Studio's templates can render the same content later:
+    product_cards / service_cards / solution_cards → collection.cards, steps → timeline.progress,
+    problems → content.split-list, faq → (Studio FAQ, planned), related → collection.cards (icon variant). -#}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{%- macro section_head(eyebrow, title, lead=None, id=None, link=None) -%}
+<div class="abx-section-head">
+	<div>
+		{% if eyebrow %}<p class="abx-eyebrow" data-reveal>{{ eyebrow }}</p>{% endif %}
+		<h2{% if id %} id="{{ id }}"{% endif %} data-reveal>{{ title }}</h2>
+		{% if lead %}<p class="abx-lead" data-reveal>{{ lead }}</p>{% endif %}
+	</div>
+	{% if link %}<a class="abx-link" href="{{ link[0] }}" data-reveal><span>{{ link[1] }}</span>{{ icon("arrow-right", 18) }}</a>{% endif %}
+</div>
+{%- endmacro -%}
+
+{%- macro status_tag(available, label=None) -%}
+<span class="abx-tag {{ 'abx-tag--live' if available else 'abx-tag--dev' }}">{{ label or ("Available" if available else "In development") }}</span>
+{%- endmacro -%}
+
+{%- macro product_cta(p, trial_days=0) -%}
+{%- if p.available and p.open_source -%}
+<a class="abx-link" href="{{ p.url }}"><span>Explore {{ p.name }}</span>{{ icon("arrow-right", 18) }}</a>
+{%- elif p.available -%}
+<a class="abx-link" href="/pricing#{{ p.product }}"><span>{{ p.name }} plans{% if trial_days %} and free trial{% endif %}</span>{{ icon("arrow-right", 18) }}</a>
+{%- else -%}
+<a class="abx-link" href="{{ p.url }}"><span>See what {{ p.name }} will do</span>{{ icon("arrow-right", 18) }}</a>
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro product_cards(items, trial_days=0) -%}
+<div class="abx-pcards">
+	{%- for p in items %}
+	<article class="abx-pcard{% if p.available %} is-live{% endif %}" data-reveal>
+		<header><span class="abx-pcard__icon" aria-hidden="true">{{ icon(p.icon, 26) }}</span>{{ status_tag(p.available) }}</header>
+		<h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
+		<p>{{ p.positioning or p.tagline }}</p>
+		{% set caps = (p.planned or [])[:3] if not p.available else (p.highlights or [])[:3] %}
+		{% if caps %}<ul class="abx-pcard__caps" aria-label="{{ 'Included' if p.available else 'Planned' }}">{% for c in caps %}<li>{{ icon("check" if p.available else "clock", 16) }}<span>{{ c }}</span></li>{% endfor %}</ul>{% endif %}
+		<footer>{{ product_cta(p, trial_days) }}</footer>
+	</article>
+	{%- endfor %}
+</div>
+{%- endmacro -%}
+
+{%- macro icon_cards(items, cols=3) -%}
+<div class="abx-icards abx-icards--{{ cols }}">
+	{%- for it in items %}
+	<a class="abx-icard" href="{{ it.url }}" data-reveal>
+		<span class="abx-chip-icon" aria-hidden="true">{{ icon(it.icon, 22) }}</span>
+		<strong>{{ it.name }}</strong>
+		{% if it.text %}<span>{{ it.text }}</span>{% endif %}
+		{% if it.meta %}<small>{{ it.meta }}</small>{% endif %}
+	</a>
+	{%- endfor %}
+</div>
+{%- endmacro -%}
+
+{%- macro problems(pairs) -%}
+<ul class="abx-problems">
+	{%- for prob, out in pairs %}
+	<li data-reveal><p class="abx-problems__p">{{ icon("circle-alert", 20) }}<span>{{ prob }}</span></p><p class="abx-problems__o">{{ icon("circle-check", 20) }}<span>{{ out }}</span></p></li>
+	{%- endfor %}
+</ul>
+{%- endmacro -%}
+
+{%- macro steps(items) -%}
+<ol class="abx-tsteps">
+	{%- for title, text in items %}
+	<li data-reveal><span class="abx-tsteps__n" aria-hidden="true">{{ loop.index }}</span><div><strong>{{ title }}</strong><p>{{ text }}</p></div></li>
+	{%- endfor %}
+</ol>
+{%- endmacro -%}
+
+{%- macro faq(items, id="faq") -%}
+<div class="abx-faq" id="{{ id }}">
+	{%- for q, a in items %}
+	<details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+	{%- endfor %}
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in items %}{% if not loop.first %},{% endif %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson }}}}{% endfor %}]}</script>
+{%- endmacro -%}
+
+{%- macro related(title, items) -%}
+{%- if items %}
+<div class="abx-related">
+	<h3>{{ title }}</h3>
+	<ul>{% for it in items %}<li><a href="{{ it.url }}">{{ icon(it.icon, 18) }}<span>{{ it.name }}</span></a></li>{% endfor %}</ul>
+</div>
+{%- endif %}
+{%- endmacro -%}

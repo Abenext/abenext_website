@@ -254,6 +254,7 @@ website_route_rules = [
 	{"from_route": "/products/<slug>", "to_route": "products/product"},
 	{"from_route": "/services/<slug>", "to_route": "services/service"},
 	{"from_route": "/industries/<slug>", "to_route": "industries/industry"},
+	{"from_route": "/solutions/<slug>", "to_route": "solutions/solution"},
 	{"from_route": "/help/<category>", "to_route": "help/category"},
 	{"from_route": "/help/<category>/<article>", "to_route": "help/article"},
 	{"from_route": "/legal/<policy>", "to_route": "legal/policy"},

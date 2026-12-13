@@ -1,6 +1,7 @@
 import frappe
 
-from abenext_website.site_data import INDUSTRIES, product
+from abenext_website.site_content import HELP_IMG
+from abenext_website.site_data import PRODUCTS, links, product
 from abenext_website.website import base_context
 
 
@@ -8,8 +9,14 @@ def get_context(context):
 	p = product(frappe.form_dict.get("slug") or "")
 	if not p:
 		raise frappe.PageDoesNotExistError
-	base_context(context, p["url"], title=f"{p['name']} | Abenext", description=p["summary"][:300])
+	base_context(context, p["url"], title=TITLES.get(p["slug"], f"{p['name']} | Abenext"), description=(p.get("positioning") or p["summary"])[:300])
 	context.p = p
+	context.help_img = HELP_IMG
+	context.rel_services = links("service", p.get("services") or [])
+	context.rel_solutions = links("solution", p.get("solutions") or [])
+	context.rel_industries = links("industry", p.get("industries") or [])
+	context.rel_products = links("product", [x["slug"] for x in PRODUCTS if x["slug"] != p["slug"]])
+	context.guides = []
 	context.help = None
 	context.notes = []
 	try:
@@ -18,6 +25,7 @@ def get_context(context):
 		cat = help_center.category(p["slug"])
 		if cat and cat.articles:
 			context.help = cat
+			context.guides = help_center.articles_by_slug(cat.name, p.get("help") or [])
 			context.notes = help_center.latest_release_notes(cat.name, limit=3)
 	except Exception:
 		frappe.log_error(title="Abenext website: Help Center unavailable on a product page")
@@ -28,3 +36,12 @@ def get_context(context):
 		context.trial_days = frappe.utils.cint(portal.settings().trial_days)
 	context.interest = p["product"].replace("_", "-")
 	return context
+
+
+TITLES = {
+	"abenext-ai": "Abenext AI: AI bank reconciliation and audit checks for ERPNext",
+	"connect": "Abenext Connect: customer portal and WhatsApp for ERPNext (in development)",
+	"engage": "Abenext Engage: calls and customer conversations for ERPNext (in development)",
+	"crm": "Abenext CRM: sales pipeline for Frappe (in development)",
+	"studio": "Abenext Studio: website builder and CMS for Frappe (in development)",
+}
