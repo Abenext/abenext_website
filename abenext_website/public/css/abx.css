@@ -1654,7 +1654,6 @@ p { margin: 0; }
 /* Two ways we help */
 .abx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .abx-two__panel { min-width: 0; }
-@media (max-width: 1080px) { .abx-two__panel ul { grid-template-columns: minmax(0, 1fr); } }
 .abx-two__panel { border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: clamp(24px, 3vw, 40px); background: var(--surface); box-shadow: var(--shadow-sm); }
 .abx-two__panel:last-child { background: var(--brand-navy); color: var(--white); border-color: var(--brand-navy); }
 .abx-two__panel:last-child .abx-eyebrow, .abx-two__panel:last-child p { color: var(--silver); }
@@ -1667,6 +1666,7 @@ p { margin: 0; }
 .abx-two__panel li .abx-icon { width: 18px; height: 18px; color: var(--pink-deep); flex: none; }
 .abx-two__panel:last-child li .abx-icon { color: var(--pink-soft); }
 .abx-two__panel li .abx-tag { margin-left: auto; }
+@media (max-width: 1080px) { .abx-two__panel ul { grid-template-columns: minmax(0, 1fr); } }
 
 /* Product cards */
 .abx-pcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
