@@ -1652,7 +1652,9 @@ p { margin: 0; }
 @keyframes abx-eco-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
 /* Two ways we help */
-.abx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.abx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.abx-two__panel { min-width: 0; }
+@media (max-width: 1080px) { .abx-two__panel ul { grid-template-columns: minmax(0, 1fr); } }
 .abx-two__panel { border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: clamp(24px, 3vw, 40px); background: var(--surface); box-shadow: var(--shadow-sm); }
 .abx-two__panel:last-child { background: var(--brand-navy); color: var(--white); border-color: var(--brand-navy); }
 .abx-two__panel:last-child .abx-eyebrow, .abx-two__panel:last-child p { color: var(--silver); }
