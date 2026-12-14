@@ -71,3 +71,14 @@ class TestSeoRoutes(FrappeTestCase):
 		redirects = {r["source"]: r["target"] for r in frappe.get_hooks("website_redirects")}
 		self.assertEqual(redirects.get(r"/release-notes"), "/releases")
 		self.assertEqual(redirects.get(r"/release-notes/(.*)"), r"/releases/\1")
+
+
+class TestStatusWording(FrappeTestCase):
+	def test_products_lead_follows_statuses(self):
+		from abenext_website.www.home import availability_sentence
+
+		rows = [{"name": "Abenext AI", "available": True}, {"name": "Abenext Connect", "available": True},
+			{"name": "Abenext CRM", "available": False}]  # fmt: skip
+		self.assertEqual(availability_sentence(rows),
+			"Abenext AI and Connect are available. CRM is in development, and each page says exactly what's ready.")  # fmt: skip
+		self.assertEqual(availability_sentence(rows[:1]), "Abenext AI is available, and each page says exactly what's ready.")

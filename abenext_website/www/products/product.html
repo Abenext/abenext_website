@@ -74,10 +74,17 @@
 <section class="abx-section abx-section--alt" aria-labelledby="planned-title">
 	<div class="abx-container abx-split">
 		<div>
+			{%- if p.available %}
+			<p class="abx-eyebrow">On the roadmap</p>
+			<h2 id="planned-title">What's coming next in {{ p.name }}</h2>
+			<p class="abx-lead">Approved scope still being built. We'll announce each part in the release notes.</p>
+			<a class="abx-btn abx-btn--secondary" href="/contact?interest={{ interest }}"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a>
+			{%- else %}
 			<p class="abx-eyebrow">{{ status_tag(False) }}</p>
 			<h2 id="planned-title">What {{ p.name }} is being built to do</h2>
 			<p class="abx-lead">{{ p.status_note }}</p>
 			<a class="abx-btn abx-btn--primary" href="/contact?interest={{ interest }}"><span>Ask about early access</span>{{ icon("arrow-right", 18) }}</a>
+			{%- endif %}
 		</div>
 		<ul class="abx-planned">{% for x in p.planned %}<li>{{ icon("clock", 18) }}<span>{{ x }}</span></li>{% endfor %}</ul>
 	</div>
