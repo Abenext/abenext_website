@@ -82,3 +82,12 @@ class TestStatusWording(FrappeTestCase):
 		self.assertEqual(availability_sentence(rows),
 			"Abenext AI and Connect are available. CRM is in development, and each page says exactly what's ready.")  # fmt: skip
 		self.assertEqual(availability_sentence(rows[:1]), "Abenext AI is available, and each page says exactly what's ready.")
+
+	def test_product_titles_follow_statuses(self):
+		from abenext_website.www.products.product import product_title
+
+		self.assertEqual(product_title({"slug": "connect", "name": "Abenext Connect", "available": True}),
+			"Abenext Connect: customer portal and WhatsApp for ERPNext")  # fmt: skip
+		self.assertEqual(product_title({"slug": "crm", "name": "Abenext CRM", "available": False}),
+			"Abenext CRM: sales pipeline for Frappe (in development)")  # fmt: skip
+		self.assertEqual(product_title({"slug": "new", "name": "New", "available": False}), "New | Abenext (in development)")

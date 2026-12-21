@@ -9,7 +9,7 @@ def get_context(context):
 	p = product(frappe.form_dict.get("slug") or "")
 	if not p:
 		raise frappe.PageDoesNotExistError
-	base_context(context, p["url"], title=TITLES.get(p["slug"], f"{p['name']} | Abenext"), description=(p.get("positioning") or p["summary"])[:300])
+	base_context(context, p["url"], title=product_title(p), description=(p.get("positioning") or p["summary"])[:300])
 	context.p = p
 	context.help_img = HELP_IMG
 	context.rel_services = links("service", p.get("services") or [])
@@ -40,8 +40,14 @@ def get_context(context):
 
 TITLES = {
 	"abenext-ai": "Abenext AI: AI bank reconciliation and audit checks for ERPNext",
-	"connect": "Abenext Connect: customer portal and WhatsApp for ERPNext (in development)",
-	"engage": "Abenext Engage: calls and customer conversations for ERPNext (in development)",
-	"crm": "Abenext CRM: sales pipeline for Frappe (in development)",
-	"studio": "Abenext Studio: website builder and CMS for Frappe (in development)",
+	"connect": "Abenext Connect: customer portal and WhatsApp for ERPNext",
+	"engage": "Abenext Engage: calls and customer conversations for ERPNext",
+	"crm": "Abenext CRM: sales pipeline for Frappe",
+	"studio": "Abenext Studio: website builder and CMS for Frappe",
 }
+
+
+def product_title(p):
+	"""Search engine title; "(in development)" follows the product's release status in Desk, like the page."""
+	title = TITLES.get(p["slug"], f"{p['name']} | Abenext")
+	return title if p.get("available") else f"{title} (in development)"
