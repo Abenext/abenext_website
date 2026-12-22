@@ -1,0 +1,27 @@
+{
+ "title": "Link and compare master names",
+ "section": "user-guides",
+ "order": 4,
+ "summary": "Link a record to its QuickBooks ID and spot when the name changes on one side.",
+ "keywords": [
+  "master synchronization",
+  "mapping",
+  "link",
+  "conflict",
+  "rename"
+ ],
+ "related": [
+  "help/connect/master-data",
+  "help/connect/faq"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<ol class="steps"><li>Open <span class="path">Connect → Master Synchronization</span> and click the company.</li><li>Click <span class="ui">+ New Mapping</span>, choose the capture, the master type and the exact provider ID.</li><li>Choose a direction: Two-way, Import only or Export only.</li><li>Click <span class="ui">Link master name</span>.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/master-sync.webp" alt="Linked master records for a company" width="1222" height="900" loading="lazy" decoding="async"><figcaption>One customer linked to its QuickBooks ID.</figcaption></figure>
+<h2>Compare</h2>
+<ol class="steps"><li>Open the linked record.</li><li>Change the <b>Local name</b> if you need to and click <span class="ui">Save local name</span>.</li><li>Click <span class="ui">Compare</span>.</li></ol>
+<table><thead><tr><th>Result</th><th>What to do</th></tr></thead><tbody><tr><td>Only QuickBooks changed</td><td>Click <span class="ui">Adopt remote name locally</span>.</td></tr><tr><td>Only your name changed</td><td>Rename the record in QuickBooks, then capture again. Connect doesn't send names to QuickBooks.</td></tr><tr><td>Both changed</td><td>A conflict. <span class="ui">Resolve conflict: use remote</span> takes the QuickBooks name.</td></tr></tbody></table>
+<p>Only names are compared: not addresses, prices, account types or stock. Nothing is deleted on either side.</p>

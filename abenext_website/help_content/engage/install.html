@@ -1,0 +1,32 @@
+{
+ "title": "Install Abenext Engage",
+ "section": "installation",
+ "order": 1,
+ "summary": "What your server needs, how the app is installed, and what the voice service adds.",
+ "keywords": [
+  "install",
+  "requirements",
+  "voice service",
+  "nginx",
+  "supervisor"
+ ],
+ "related": [
+  "help/engage/activate-licence",
+  "help/general/install-apps",
+  "help/engage/troubleshooting"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>What you need</h2>
+<ul><li>A Frappe Framework version 15 site. ERPNext isn't required, and Engage can run beside it.</li><li>Python 3.11 or later on the server.</li><li>A site whose name in the bench is its public domain, for example <code>erp.example.com</code>. The licence is tied to this name.</li><li>HTTPS. Engage refuses to save credentials or activate a licence over plain http.</li><li>Outbound HTTPS (port 443) to abenext.com, and to Twilio and Google for calls.</li><li>Scheduled jobs switched on, and a tested backup.</li></ul>
+<h2>How it's installed</h2>
+<p>Engage is a licensed application, not a public download. We install it with you. <a href="/contact?interest=abenext-engage">Contact us</a> with your site address and Frappe version.</p>
+<p>Installation creates a private Python environment for Engage inside the site's <code>private</code> folder, and encryption keys for call records.</p>
+<div class="warn"><p>Back up the site's <code>private</code> folder and <code>site_config.json</code>, and keep the copies secret. Without the keys in them, saved credentials, recordings and transcripts can't be read after a restore. Don't loosen the permissions on this folder: Engage refuses to use licence files other users can read.</p></div>
+<h2>The voice service</h2>
+<p>Phone calls use a separate service that connects Twilio's audio to the AI provider. It runs beside Frappe under Supervisor, with its own addresses under <code>/engage-live/</code> on your domain. We install it during a maintenance window. It isn't needed for contacts, reviews, follow-ups, knowledge or reports.</p>
+<h2>Check it's there</h2>
+<ol class="steps"><li>Sign in as <b>Administrator</b>.</li><li>Open <code>/engage</code>.</li><li>The version is at the bottom of the page.</li></ol>

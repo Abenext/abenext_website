@@ -1,0 +1,37 @@
+{
+ "title": "Connect QuickBooks Desktop",
+ "section": "integrations",
+ "order": 1,
+ "summary": "Create the Web Connector file, add it on your Windows computer and read your company's records.",
+ "keywords": [
+  "quickbooks desktop",
+  "web connector",
+  "QWC",
+  "qbw",
+  "password"
+ ],
+ "related": [
+  "help/connect/set-up-quickbooks",
+  "help/connect/master-data",
+  "help/connect/troubleshooting"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<div class="note"><p><b>Switched on by Abenext.</b> Ongoing reading from QuickBooks Desktop stays off until we've checked it on your server with you. <a href="/contact?interest=abenext-connect">Contact us</a> when you're ready.</p></div>
+<h2>Before you start</h2>
+<ul><li>Assign the company to its customer.</li><li>Have a current QuickBooks backup.</li><li>Install QuickBooks Web Connector on the computer that runs QuickBooks.</li><li>Know the full path of the company file, for example <code>C:\QuickBooks\Example Traders.qbw</code>.</li></ul>
+<h2>1. Create the connection file</h2>
+<ol class="steps"><li>Open the company in Connect and click <b>Open Desktop connection</b>.</li><li>Enter the <b>Company file (.QBW)</b> path exactly as it is on the Windows computer.</li><li>Tick <b>Request persistent read access</b>.</li><li>Click <span class="ui">Generate connection file (QWC)</span> and download it.</li><li>Copy the password. It's shown once.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/desktop.webp" alt="Desktop connection progress with registration completed" width="1222" height="948" loading="lazy" decoding="async"><figcaption>The registration is saved. Step 2 completes once we've switched on access.</figcaption></figure>
+<h2>2. Add it on Windows</h2>
+<ol class="steps"><li>Open QuickBooks with the correct company file, signed in as the QuickBooks administrator.</li><li>In QuickBooks Web Connector, add the QWC file.</li><li>When QuickBooks asks, allow access. Leave access to personal data off.</li><li>Paste the password in Web Connector.</li><li>Select the application and click <span class="ui">Update Selected</span>. Do this once by hand before turning on Auto-Run.</li></ol>
+<div class="note"><p>QuickBooks asks for read and write permission because Web Connector stores its own file ID in the company file. Connect's ongoing sessions only read.</p></div>
+<h2>What is read</h2>
+<p>Names, IDs, types and active status of customers, vendors, accounts and items, up to 2,000 records. No balances, card numbers or private notes. The records appear in <a href="/help/connect/master-data">Master Data</a>.</p>
+<h2>Password lost?</h2>
+<p>Generate the file again. This changes the password, so update it in Web Connector. If you only need the file, click <span class="ui">Download QWC again</span>: the password stays the same.</p>
+<h2>Disconnect</h2>
+<p>Click <span class="ui">Disconnect registration</span> in Connect, then remove the application in Web Connector.</p>

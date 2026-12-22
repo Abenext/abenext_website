@@ -1,0 +1,34 @@
+{
+ "title": "Connect QuickBooks Online",
+ "section": "integrations",
+ "order": 2,
+ "summary": "Save your Intuit app details, authorise the company and import its records.",
+ "keywords": [
+  "quickbooks online",
+  "intuit",
+  "realm id",
+  "client id",
+  "redirect url",
+  "oauth"
+ ],
+ "related": [
+  "help/connect/set-up-quickbooks",
+  "help/connect/master-data",
+  "help/connect/troubleshooting"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<div class="note"><p><b>Switched on by Abenext.</b> Scheduled reading from QuickBooks Online stays off until we've checked it on your server with you. <a href="/contact?interest=abenext-connect">Contact us</a> when you're ready.</p></div>
+<h2>Before you start</h2>
+<ul><li>An Intuit developer account with an application, its <b>Client ID</b> and <b>Client secret</b>.</li><li>The QuickBooks company ID, which Intuit calls the <b>Realm ID</b>.</li><li>The company assigned to its customer.</li></ul>
+<h2>Connect</h2>
+<ol class="steps"><li>Open the company in Connect and click <b>Open Online connection</b>.</li><li>Open <b>Intuit redirect URL</b> and copy it into your Intuit application. It must match exactly.</li><li>Choose the <b>Environment</b>. Use Sandbox for testing and Production for your real company.</li><li>Enter the <b>QuickBooks company ID (Realm ID)</b>, <b>Client ID</b> and <b>Client secret</b>.</li><li>Click <span class="ui">Save settings</span>.</li><li>Click <span class="ui">Connect to QuickBooks</span>, sign in at Intuit and approve the company.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/online.webp" alt="QuickBooks Online connection progress with four steps" width="1222" height="1170" loading="lazy" decoding="async"><figcaption>The four steps for QuickBooks Online.</figcaption></figure>
+<h2>Import records</h2>
+<ol class="steps"><li>Under step 3, click <span class="ui">Start import</span>.</li><li>If it stops with more to read, click <span class="ui">Continue import</span>.</li><li>The capture is saved when it's complete. Open it in <a href="/help/connect/master-data">Master Data</a>.</li></ol>
+<div class="warn"><p>Saving the settings again replaces the stored credentials. Treat the client secret like a password.</p></div>
+<h2>Disconnect</h2>
+<p>Click <span class="ui">Disconnect</span> in Connect, and remove the application's access in your Intuit account too.</p>

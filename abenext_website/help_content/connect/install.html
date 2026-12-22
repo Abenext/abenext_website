@@ -1,0 +1,30 @@
+{
+ "title": "Install Abenext Connect",
+ "section": "installation",
+ "order": 1,
+ "summary": "What your server needs and how installation is done.",
+ "keywords": [
+  "install",
+  "requirements",
+  "server",
+  "version"
+ ],
+ "related": [
+  "help/connect/activate-licence",
+  "help/general/install-apps",
+  "help/connect/storage-and-ocr"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>What you need</h2>
+<ul><li>A Frappe Framework version 15 site. ERPNext isn't required, and Connect can run beside it.</li><li>Python 3.10 or later.</li><li>The site on a public HTTPS address. Licence activation and provider connections need it.</li><li>Outbound HTTPS (port 443) to abenext.com.</li><li>Scheduled jobs switched on.</li><li>A tested backup of the database and files.</li></ul>
+<p>Only if you want them:</p>
+<ul><li><b>OCR</b>: a Linux background worker with bubblewrap, Poppler and Tesseract.</li><li><b>QuickBooks Desktop</b>: a Windows computer with QuickBooks and QuickBooks Web Connector.</li></ul>
+<h2>How it's installed</h2>
+<p>Connect is a licensed application, not a public download. We install it on your site with you. <a href="/contact?interest=abenext-connect">Contact us</a> with your site address and Frappe version.</p>
+<h2>Check it's there</h2>
+<ol class="steps"><li>Sign in as <b>Administrator</b>.</li><li>Open <code>/connect</code> on your site. The dashboard opens.</li><li>In Desk, the avatar menu → <b>About</b> lists Abenext Connect and its version.</li></ol>
+<div class="note"><p>Set the site's public address (<code>host_name</code>) before activating. The licence is tied to that domain.</p></div>

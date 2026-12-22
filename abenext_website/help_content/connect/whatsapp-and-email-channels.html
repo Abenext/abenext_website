@@ -1,0 +1,35 @@
+{
+ "title": "Add WhatsApp and email channels",
+ "section": "integrations",
+ "order": 4,
+ "summary": "Register the WhatsApp numbers and email accounts each company uses.",
+ "keywords": [
+  "whatsapp",
+  "email",
+  "channel",
+  "meta",
+  "twilio",
+  "callback url",
+  "webhook"
+ ],
+ "related": [
+  "help/connect/inbox-and-replies",
+  "help/connect/faq"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<div class="note"><p><b>Switched on by Abenext.</b> Receiving and sending live messages stays off until we've checked it on your server with you. <a href="/contact?interest=abenext-connect">Contact us</a> when you're ready.</p></div>
+<h2>Add a channel</h2>
+<ol class="steps"><li>Open <span class="path">Connect → WhatsApp & Email Setup</span>.</li><li>Choose the <b>Customer</b> and <b>Company</b>.</li><li>Click <span class="ui">+ Add Channel</span> (1) and choose the provider.</li><li>Enter the account detail from the table below.</li><li>Click <span class="ui">Save channel</span> and confirm the account belongs to this company.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/channels.webp" alt="Saved channels for a company" width="1222" height="620" loading="lazy" decoding="async"><figcaption>Two saved WhatsApp channels.</figcaption></figure>
+<table><thead><tr><th>Provider</th><th>What to enter</th></tr></thead><tbody><tr><td>Meta WhatsApp</td><td>The <b>Phone number ID</b> from Meta: digits only, not the phone number itself.</td></tr><tr><td>Twilio, 360dialog, Gupshup, Infobip, Vonage, Sinch</td><td>The WhatsApp number in international format, for example <code>+15005550006</code>.</td></tr><tr><td>Frappe Email</td><td>An existing <b>Email Account</b> on your site. Use one dedicated to this company.</td></tr></tbody></table>
+<h2>Connect a WhatsApp account</h2>
+<ol class="steps"><li>Open the saved channel to see <b>Connection setup</b>.</li><li>Enter the account ID and the signing secret: Meta's app secret, or Twilio's primary Auth Token.</li><li>For Meta, also enter a verify token of your choice.</li><li>Copy the <b>Callback URL</b> into your provider's webhook settings.</li><li>Click <span class="ui">Save connection settings</span>.</li></ol>
+<p>Secrets are stored encrypted and are never shown again.</p>
+<h2>Which providers do what</h2>
+<table><thead><tr><th>Provider</th><th>Set-up in Connect</th></tr></thead><tbody><tr><td>Meta, Twilio</td><td>Signed incoming messages, PDF, PNG and JPEG attachments, and approved replies.</td></tr><tr><td>360dialog</td><td>Stored credentials, incoming messages through a callback, and approved replies.</td></tr><tr><td>Infobip, Vonage, Sinch</td><td>Stored credentials and incoming messages through a callback.</td></tr><tr><td>Gupshup</td><td>Channel registration and stored credentials only.</td></tr></tbody></table>
+<h2>Email</h2>
+<p>Connect reads plain-text messages that Frappe has already received in the chosen Email Account. Open <b>Import received email</b>, click <span class="ui">Load received emails</span>, choose one and click <span class="ui">Import email</span>. Email isn't sent from Connect.</p>

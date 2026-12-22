@@ -1,0 +1,41 @@
+{
+ "title": "Upload and review documents",
+ "section": "user-guides",
+ "order": 1,
+ "summary": "Upload files, organise them in folders and enter or check their accounting details.",
+ "keywords": [
+  "upload",
+  "document",
+  "bill",
+  "invoice",
+  "bank statement",
+  "folder",
+  "draft",
+  "review"
+ ],
+ "related": [
+  "help/connect/approve-documents",
+  "help/connect/match-bank-transactions",
+  "help/connect/field-reference"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Upload</h2>
+<ol class="steps"><li>Open <span class="path">Connect → Documents</span> and choose the <b>QuickBooks configuration</b> (1).</li><li>Open a folder (4), or make one with <span class="ui">+ New folder</span> (2).</li><li>Click <span class="ui">Upload files</span> (3), choose or drop the files, tick the authorisation box and click <span class="ui">Upload files</span>.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/documents.webp" alt="Document library with folders and buttons" width="1222" height="620" loading="lazy" decoding="async"><figcaption>The document library for one company.</figcaption></figure>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/upload.webp" alt="Upload files window" width="632" height="526" loading="lazy" decoding="async"><figcaption>Up to 10 files at a time, 5 MiB each: PDF, JPG, PNG, XLSX, XLS or CSV (UTF-8).</figcaption></figure>
+<h2>Enter or check the details</h2>
+<ol class="steps"><li>Click the file to open it. The original is on the left and the form is on the right.</li><li>Choose the <b>Document type</b>. The form changes to match.</li><li>For bills and invoices, choose the saved <b>QuickBooks master data</b>, then pick the vendor or customer and the item on each line. Missing? Click <span class="ui">+ New Vendor</span> to propose one.</li><li>Check the reference, dates, currency, subtotal, tax and total against the original.</li><li>Click <span class="ui">Save draft</span>, then <span class="ui">Mark ready for review</span>.</li><li>Complete the three quality checks and click <span class="ui">Submit for approval</span>.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/review.webp" alt="A vendor bill open for review with its lines and totals" width="1222" height="1500" loading="lazy" decoding="async"><figcaption>A vendor bill. This one is already approved, so its fields are locked.</figcaption></figure>
+<h2>The three checks</h2>
+<ul><li>Source and header verified</li><li>All transaction rows verified</li><li>Amounts and mappings reviewed</li></ul>
+<h2>Rules for submitting</h2>
+<table><thead><tr><th>Document</th><th>What must be right</th></tr></thead><tbody><tr><td>Sales invoice, vendor bill</td><td>Party, reference, date, currency, tax and total are filled in, there's at least one line, and lines, discount, freight and tax add up to the total. Enter 0 for discount and freight if there are none.</td></tr><tr><td>Bank or card statement</td><td>Opening balance plus and minus the rows equals the closing balance.</td></tr><tr><td>Daily sales, POS or settlement report</td><td>Row totals match the reported gross, tax, refunds and net.</td></tr><tr><td>Anything else</td><td>At least one value. No calculation is checked.</td></tr></tbody></table>
+<p>Invoices with tax, discount or freight can be reviewed and approved, but only as a check of the arithmetic.</p>
+<h2>Organise files</h2>
+<ul><li>Star a file to find it under <b>Favorites</b>.</li><li><span class="ui">Search all folders</span> and <span class="ui">Recent files</span> look across the company.</li><li>Deleted drafts go to the <span class="ui">Recycle Bin</span> and can be restored.</li></ul>
+<h2>Status</h2>
+<table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>Draft</td><td>Being worked on.</td></tr><tr><td>Ready for review</td><td>Checked and ready to submit.</td></tr><tr><td>Pending Approval</td><td>Waiting for the reviewer.</td></tr><tr><td>Approved for review</td><td>The reviewer approved it.</td></tr><tr><td>Rejected</td><td>The reviewer sent it back. Correct it and submit again.</td></tr></tbody></table>

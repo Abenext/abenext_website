@@ -1,0 +1,29 @@
+{
+ "title": "Access and data security in Connect",
+ "section": "administrator-guides",
+ "order": 2,
+ "summary": "Who can do what, and how documents and credentials are protected.",
+ "keywords": [
+  "roles",
+  "permissions",
+  "administrator",
+  "security",
+  "privacy"
+ ],
+ "related": [
+  "help/connect/approve-documents",
+  "help/connect/manage-portal",
+  "help/general/security"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Who can do what</h2>
+<table><thead><tr><th>Person</th><th>Access</th></tr></thead><tbody><tr><td>Administrator</td><td>All Connect screens and settings. In this version, that means the site's Administrator user.</td></tr><tr><td>Reviewer</td><td>Only the approval queue of the companies they're assigned to.</td></tr><tr><td>Portal member</td><td>Only the customer portal: documents shared with them, their folders, requests and submissions.</td></tr><tr><td>Other users</td><td>No access.</td></tr></tbody></table>
+<div class="note"><p>The Administrator password opens everything on the site. Give it only to people who need it, and turn on two-factor sign-in.</p></div>
+<h2>How data is protected</h2>
+<ul><li>Every document, channel and share is tied to one customer and company, and checked on each request.</li><li>Originals are private files with no public link.</li><li>Passwords, tokens and secrets are stored encrypted and never shown again.</li><li>OCR runs on your server without network access.</li><li>Incoming WhatsApp messages are accepted only with a valid provider signature.</li><li>If a sender opts out, replies to them are blocked.</li></ul>
+<h2>What leaves your server</h2>
+<table><thead><tr><th>Where</th><th>What</th></tr></thead><tbody><tr><td>abenext.com</td><td>Your site address, app and Frappe versions, and licence checks. For messages and other outside operations: a one-way fingerprint of the request and the number of units, not the content.</td></tr><tr><td>Your own providers</td><td>What's needed to use them: Intuit, ShareFile, or your WhatsApp provider.</td></tr></tbody></table>

@@ -1,0 +1,29 @@
+{
+ "title": "Connect troubleshooting",
+ "section": "troubleshooting",
+ "order": 1,
+ "summary": "Messages you may see and what to do.",
+ "keywords": [
+  "error",
+  "problem",
+  "read-only",
+  "not permitted",
+  "refused"
+ ],
+ "related": [
+  "help/connect/activate-licence",
+  "help/connect/faq",
+  "help/general/get-support"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Licence</h2>
+<table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>Connect is read-only. Check or renew the central licence.</td><td>Renew if it's due, then click <span class="ui">Check licence</span>.</td></tr><tr><td>Enter a Connect activation code</td><td>The code must start with ABX-CONN. An Engage code doesn't work here.</td></tr><tr><td>ACTIVATION_CODE_INVALID</td><td>The code was used, has expired, or was made for another site. Get a new one from your account.</td></tr><tr><td>Existing activation: refresh licence or contact Abenext</td><td>The site is already activated. Click <span class="ui">Check licence</span>.</td></tr><tr><td>Configure the site's public HTTPS hostname</td><td>Set the site's <code>host_name</code> to its public https address.</td></tr><tr><td>Central service unavailable or invalid response</td><td>Your server can't reach abenext.com on port 443. Check the firewall.</td></tr></tbody></table>
+<h2>Documents and approval</h2>
+<table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>Filename and document signature do not match</td><td>The file isn't the type its name says. Export it again.</td></tr><tr><td>CSV must use UTF-8 encoding</td><td>Save the file as CSV UTF-8.</td></tr><tr><td>Assign an enabled independent reviewer first.</td><td><a href="/help/connect/approve-documents">Assign a reviewer</a> who isn't the submitter.</td></tr><tr><td>Save and mark ready using the current configuration first.</td><td>The company settings changed. Save the document again and mark it ready.</td></tr><tr><td>Invoice arithmetic differs; reconcile before submission.</td><td>Check lines, discount, freight, tax and total.</td></tr><tr><td>Statement opening/closing or running balance does not reconcile.</td><td>A row or a balance is wrong or missing.</td></tr><tr><td>Taxed invoices/bills require a future tax-aware validator.</td><td><span class="ui">Validate</span> covers untaxed invoices only. You can still submit a taxed invoice for approval.</td></tr><tr><td>Screening rejected this original.</td><td>The malware scan refused the file. Don't open it. Ask for a clean copy.</td></tr><tr><td>Draft changed. Reopen it before saving.</td><td>Someone else saved it. Open it again.</td></tr></tbody></table>
+<h2>Connections</h2>
+<table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>Desktop shows “Registered; activation blocked”</td><td>We haven't switched on access for your server yet. Contact us.</td></tr><tr><td>Web Connector rejects the password</td><td>Generating a new QWC file changed it. Use the newest password.</td></tr><tr><td>Intuit or ShareFile says the redirect address is wrong</td><td>Copy the redirect URL from Connect again. It must match exactly, including https.</td></tr><tr><td>No messages in the inbox</td><td>Check the callback URL and signing secret at your provider, and that we've switched on receiving.</td></tr></tbody></table>
+<p>Still stuck? <a href="/help/general/get-support">Contact support</a> with the exact message.</p>
