@@ -1,0 +1,31 @@
+{
+ "title": "Add a voice provider (Twilio)",
+ "section": "integrations",
+ "order": 1,
+ "summary": "Save your Twilio account and calling number.",
+ "keywords": [
+  "twilio",
+  "account sid",
+  "auth token",
+  "calling number",
+  "sip",
+  "provider"
+ ],
+ "related": [
+  "help/engage/ai-provider",
+  "help/engage/create-an-agent",
+  "help/engage/call-policy"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<p>Live calls in this version work with <b>Twilio</b>. The list also has other providers, including Zong, Jazz Business, Telnyx and SIP. You can save them as notes for planning, but Engage can't place calls through them yet.</p>
+<h2>Before you start</h2>
+<ul><li>A Twilio account with a voice-enabled number.</li><li>The <b>Account SID</b> and <b>Auth Token</b> from the Twilio Console.</li><li><span class="ui">Enable Provider &amp; AI Setup</span> clicked once in <span class="path">Engage → Setup &amp; Readiness</span>.</li></ul>
+<h2>Add it</h2>
+<ol class="steps"><li>Open <span class="path">Engage → Voice Providers</span> and click <span class="ui">+ Add Provider</span>.</li><li>Choose the country and <b>Twilio</b>, then click <span class="ui">Continue</span>.</li><li>Enter a <b>Connection Name</b> and choose <b>Voice API</b> as the <b>Connection Type</b>, then click <span class="ui">Continue</span>.</li><li>Enter the <b>Account SID</b>, <b>Auth Token</b> and <b>Calling Number (E.164)</b>, for example <code>+15005550006</code>.</li><li>Tick the authorisation box and click <span class="ui">Save Configuration</span>.</li><li>Click <span class="ui">Verify Account Access</span> to check that Twilio accepts the details. No call is made.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/engage/twilio.webp" alt="Provider connection setup for Twilio" width="1198" height="1000" loading="lazy" decoding="async"><figcaption>The three steps of a Twilio connection.</figcaption></figure>
+<h2>Good to know</h2>
+<ul><li>The token is stored encrypted and never shown again.</li><li>To replace the details, enter all three values again. Leave all three empty to keep what's saved.</li><li>You pay Twilio directly for calls and numbers.</li><li>Check the rules on automated calls and caller ID in the countries you call.</li></ul>

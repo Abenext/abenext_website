@@ -1,0 +1,32 @@
+{
+ "title": "Private storage and OCR",
+ "section": "configuration",
+ "order": 3,
+ "summary": "Limits for stored documents, and what OCR needs on your server.",
+ "keywords": [
+  "storage",
+  "quota",
+  "ocr",
+  "tesseract",
+  "malware",
+  "backup"
+ ],
+ "related": [
+  "help/connect/review-documents",
+  "help/connect/install",
+  "help/connect/roles-and-security"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<div class="note"><p><b>Switched on by Abenext.</b> Private file storage and OCR stays off until we've checked it on your server with you. <a href="/contact?interest=abenext-connect">Contact us</a> when you're ready.</p></div>
+<h2>Storage limits</h2>
+<ol class="steps"><li>Open <span class="path">Connect → Customers</span>, click the customer and open <b>Users, document access &amp; advanced settings</b>.</li><li>Open <b>Customer private storage</b>.</li><li>Set the <b>Document quota</b> and <b>Storage quota (MiB)</b>. The form suggests 100 documents and 512 MiB.</li><li>Tick <b>Enable private original intake</b> and click <span class="ui">Save storage policy</span>.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/storage-policy.webp" alt="Customer private storage settings" width="1134" height="334" loading="lazy" decoding="async"><figcaption>The limits cover all of the customer's companies. The line below the button shows what's used.</figcaption></figure>
+<p>If you see <i>Backup/restore verification required</i>, the server check hasn't been done yet.</p>
+<div class="warn"><p>Private originals are kept outside Frappe's usual files folder, so a normal <code>bench backup --with-files</code> may not include them. Add the folder <code>private/abenext-connect-originals</code> to your server backup and test restoring it.</p></div>
+<h2>How OCR works</h2>
+<ul><li>It runs on your own server, in an isolated process without network access. Documents aren't sent to an outside service.</li><li>Each file is scanned for malware first. A rejected file can't be submitted for approval.</li><li>It reads PDFs, images and spreadsheets, up to 12 pages or worksheets.</li><li>Languages: English, or English and Urdu.</li><li>It suggests values. A person still checks them.</li></ul>
+<p>OCR needs a Linux worker with bubblewrap, Poppler and Tesseract with its language files. Without OCR you can still upload documents and type the values.</p>

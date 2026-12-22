@@ -1,0 +1,32 @@
+{
+ "title": "Access, consent and data security in Engage",
+ "section": "administrator-guides",
+ "order": 2,
+ "summary": "Who can use Engage, what callers agree to and where call data goes.",
+ "keywords": [
+  "security",
+  "privacy",
+  "consent",
+  "permissions",
+  "administrator",
+  "data"
+ ],
+ "related": [
+  "help/engage/call-policy",
+  "help/engage/call-history",
+  "help/general/security"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Who can use it</h2>
+<p>In this version all Engage pages are for the site's <b>Administrator</b> user. Other users have no access. Give the Administrator password only to people who need it, and turn on two-factor sign-in.</p>
+<h2>Consent on calls</h2>
+<ul><li>Every call says that it's an AI assistant and asks the person to press 1.</li><li>Recording, transcripts and summaries need a second yes.</li><li>If the person doesn't agree, the call ends.</li><li>Before an outgoing call, you confirm that you have permission to contact the person.</li></ul>
+<div class="warn"><p>Rules on automated calls, recording and consent differ by country. Check what applies where you and the people you call are. This page isn't legal advice.</p></div>
+<h2>Where data goes</h2>
+<table><thead><tr><th>Where</th><th>What</th></tr></thead><tbody><tr><td>Your server</td><td>Contacts, reviews, follow-ups, knowledge, transcripts and recordings. Recordings, transcripts and summaries are encrypted.</td></tr><tr><td>Twilio</td><td>The numbers and the audio of calls.</td></tr><tr><td>Your AI provider</td><td>The voice on a call and the agent's instructions, plus the Ready knowledge if that's switched on for calls. Also anything you send in a preview.</td></tr><tr><td>abenext.com</td><td>Your site address, app and Frappe versions, licence checks and the amount used. Not phone numbers, audio or transcripts.</td></tr></tbody></table>
+<h2>Credentials</h2>
+<p>Tokens and keys are encrypted on your site and never shown again. Engage saves them only over HTTPS.</p>

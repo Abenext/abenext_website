@@ -1,0 +1,36 @@
+{
+ "title": "Connect ShareFile and import files",
+ "section": "integrations",
+ "order": 3,
+ "summary": "Authorise ShareFile, choose one folder for the company and import documents from it.",
+ "keywords": [
+  "sharefile",
+  "folder",
+  "import",
+  "client id",
+  "sync"
+ ],
+ "related": [
+  "help/connect/review-documents",
+  "help/connect/storage-and-ocr",
+  "help/connect/faq"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<div class="note"><p><b>Switched on by Abenext.</b> Downloading files from ShareFile stays off until we've checked it on your server with you. <a href="/contact?interest=abenext-connect">Contact us</a> when you're ready.</p></div>
+<h2>Connect</h2>
+<ol class="steps"><li>Open <span class="path">Connect → ShareFile</span> and click the business.</li><li>Enter the <b>ShareFile subdomain</b>, <b>Client ID</b> and <b>Client secret</b> from your ShareFile application.</li><li>Open <b>ShareFile redirect URL</b> and register that exact address in ShareFile.</li><li>Tick the authorisation box and click <span class="ui">Save settings</span>.</li><li>Click <span class="ui">Connect ShareFile</span> and approve access.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/sharefile.webp" alt="ShareFile connection progress with credential fields" width="1222" height="700" loading="lazy" decoding="async"><figcaption>Step 1 of 4: the ShareFile application's details.</figcaption></figure>
+<h2>Choose the folder</h2>
+<ol class="steps"><li>Click <span class="ui">Browse folders</span> and open the right folder.</li><li>Click <span class="ui">Select current folder</span>, then <span class="ui">Verify folder</span>.</li></ol>
+<p>Connect works only inside this folder.</p>
+<h2>Import</h2>
+<ol class="steps"><li>Choose the <b>Synchronization direction</b>.</li><li>Click <span class="ui">Sync Now</span> to list what's new.</li><li>Click <span class="ui">Import next 5</span> to import up to five files.</li></ol>
+<p>Imported files appear in <span class="path">Connect → Documents</span> as drafts for review. Files over 5 MiB or of another type are listed but not imported.</p>
+<h2>Status in the list</h2>
+<table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>Import candidate</td><td>New and can be imported.</td></tr><tr><td>Previously imported version</td><td>Already in Connect.</td></tr><tr><td>Unsupported document type</td><td>Not PDF, JPG, PNG, XLSX, XLS or CSV.</td></tr><tr><td>Size unknown or outside import limit</td><td>Empty, or larger than 5 MiB.</td></tr><tr><td>Remote name conflict; review required</td><td>ShareFile already has a file with that name.</td></tr></tbody></table>
+<h2>Sending files to ShareFile</h2>
+<p>You can prepare an approved document for upload. The upload itself needs separate approval for each file, and Connect never overwrites a file in ShareFile. Automatic sending isn't available.</p>

@@ -1,0 +1,31 @@
+{
+ "title": "Engage troubleshooting",
+ "section": "troubleshooting",
+ "order": 1,
+ "summary": "Messages you may see and what to do.",
+ "keywords": [
+  "error",
+  "problem",
+  "locked",
+  "read-only",
+  "not permitted"
+ ],
+ "related": [
+  "help/engage/activate-licence",
+  "help/engage/voice-studio",
+  "help/general/get-support"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Licence</h2>
+<table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>Abenext Engage licence is read-only. Check licence or renew.</td><td>Renew if it's due, then click <span class="ui">Check License</span>.</td></tr><tr><td>Invalid Engage activation code</td><td>The code must start with ABX-ENGA.</td></tr><tr><td>Installation already activated; check licence</td><td>Click <span class="ui">Check License</span> instead.</td></tr><tr><td>Activation unconfirmed</td><td>Don't use another code. Contact us.</td></tr><tr><td>The code is refused for your site</td><td>The code is made for one domain. It must match the site's name in the bench.</td></tr></tbody></table>
+<h2>Set-up</h2>
+<table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>Protected activation, configuration or setup required</td><td>Open Engage over https. If you already do, your proxy must pass on the <code>X-Forwarded-Proto</code> header.</td></tr><tr><td>The Twilio or Gemini fields are missing or disabled</td><td>Click <span class="ui">Enable Provider &amp; AI Setup</span> in Setup &amp; Readiness.</td></tr><tr><td>Invalid Account SID, Auth Token or international calling number format</td><td>Copy the values again. The number must start with +.</td></tr><tr><td>Site encryption key is unavailable</td><td>Restore the original <code>encryption_key</code> in the site's configuration. Don't create a new one: saved credentials would be lost.</td></tr><tr><td>Draft changed. Reload before editing.</td><td>Someone else saved it. Reload the page.</td></tr></tbody></table>
+<h2>Calls</h2>
+<table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>Telephone calls locked</td><td>Live calling isn't approved, or the voice service isn't running. See <a href="/help/engage/make-and-receive-calls">Make and receive calls</a>.</td></tr><tr><td>Voice Media Service: Not connected</td><td>The service isn't installed or has stopped. Contact us.</td></tr><tr><td>Destination not approved</td><td>The number is blocked, or isn't on the approved list.</td></tr><tr><td>Callers are cut off at the start</td><td>They didn't press 1, hid their number, another call was in progress, or the daily limit was reached.</td></tr><tr><td>Call submission not confirmed</td><td>Check Call History and Twilio before calling again.</td></tr></tbody></table>
+<h2>Knowledge</h2>
+<table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>No matching reviewed knowledge found</td><td>Check that the source is Ready and in the right language, or ask with fewer words.</td></tr><tr><td>Page has no extractable text</td><td>The PDF is a scan. Use a PDF with real text.</td></tr><tr><td>Document text is empty, too long…</td><td>Split the document into parts of up to 12,000 characters.</td></tr></tbody></table>
+<p>Still stuck? Click <span class="ui">Copy Support Report</span> in Setup &amp; Readiness and <a href="/help/general/get-support">contact support</a>.</p>

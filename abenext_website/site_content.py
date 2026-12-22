@@ -56,7 +56,7 @@ PRODUCT_PAGES = {
 	},
 	"connect": {
 		"positioning": "QuickBooks, accounting documents and client channels connected to your Frappe site.",
-		"problem": "Accounting teams juggle QuickBooks files, emailed documents, shared folders and WhatsApp messages from clients. Connect is being built to bring them into one reviewed workspace.",
+		"problem": "Accounting teams juggle QuickBooks files, emailed documents, shared folders and WhatsApp messages from clients. Connect brings them into one reviewed workspace.",
 		"problems": [
 			("Client documents arriving by email, WhatsApp and shared folders", "One intake with review before anything is stored or posted."),
 			("Re-keying between QuickBooks and the rest of the business", "Reads and synchronisation with QuickBooks Desktop and Online, with approved posting."),
@@ -76,10 +76,13 @@ PRODUCT_PAGES = {
 			"Hand a conversation to Abenext Engage for a call",
 		],
 		"integrations": [("QuickBooks Desktop and QuickBooks Online", "book-open"), ("ShareFile", "layers"), ("WhatsApp", "message-circle"), ("Email (IMAP accounts)", "inbox")],
+		"help": ["getting-started", "review-documents", "approve-documents", "manage-portal", "faq"],
 		"status_note": "Connect is in development. Licensing has been tested; features are going through acceptance before release. Prices are published at release.",
 		"faq": [
-			("Can I use Connect now?", "Not yet in production. Ask for early access and we'll tell you when your use case is ready."),
-			("Does Connect need ERPNext?", "It runs on Frappe and is designed to work alongside ERPNext and our other apps."),
+			("Which QuickBooks versions does it work with?", "QuickBooks Desktop, through QuickBooks Web Connector on Windows, and QuickBooks Online."),
+			("Does Connect need ERPNext?", "No. It runs on Frappe version 15 and works beside ERPNext if you have it."),
+			("Does it post to QuickBooks automatically?", "No. Your team prepares and approves documents in Connect. Approval doesn't post them to QuickBooks."),
+			("Do all features work straight away?", "Documents, approvals and customer records do. Provider connections, OCR and live messages are switched on with you, after checks on your server."),
 		],
 		"services": ["erpnext-integrations", "frappe-development", "support"],
 		"solutions": [],
@@ -87,7 +90,7 @@ PRODUCT_PAGES = {
 	},
 	"engage": {
 		"positioning": "AI voice agents that answer and place calls, and record every commitment.",
-		"problem": "Calls get missed, follow-ups slip and promises made on the phone are never written down. Engage is being built to handle calls under your rules and record the outcome.",
+		"problem": "Calls get missed, follow-ups slip and promises made on the phone are never written down. Engage handles calls under your rules and records the outcome.",
 		"problems": [
 			("Missed and after-hours calls", "Incoming AI calls answered under the call policy you set."),
 			("Follow-up calls that never happen", "Outgoing calls and scheduled callbacks."),
@@ -102,11 +105,14 @@ PRODUCT_PAGES = {
 			"Voice and microphone previews",
 			"Read-only verification of provider accounts and connections",
 		],
-		"integrations": [("Telephony and AI providers (confirmed at release)", "headset")],
+		"integrations": [("Twilio Voice", "headset"), ("Google Gemini", "sparkles")],
+		"help": ["getting-started", "create-an-agent", "call-policy", "make-and-receive-calls", "faq"],
 		"status_note": "Engage is in development. Licensing has been tested; live calls are not enabled until acceptance. Prices are published at release.",
 		"faq": [
-			("Can Engage make calls today?", "Not in production. Live calls are enabled only after acceptance testing."),
-			("Which languages?", "Bilingual calls are being tested; supported languages are confirmed at release."),
+			("Can Engage make and take calls?", "Yes, after we install the voice service on your server and make test calls with you. Until then, live calling is locked."),
+			("Which providers does it use?", "Live calls use your own Twilio and Google Gemini accounts."),
+			("Which languages?", "Agents can be set to English, Urdu or both. We test calls in your language with you before you go live."),
+			("Do callers know they're talking to AI?", "Yes. Every call says so, and the person must press 1 to continue. Recording needs a second yes."),
 		],
 		"services": ["erpnext-integrations", "support"],
 		"solutions": [],

@@ -1,0 +1,40 @@
+{
+ "title": "Make and receive calls",
+ "section": "user-guides",
+ "order": 9,
+ "summary": "How live calls work, from approval to consent, ending a call and scheduled callbacks.",
+ "keywords": [
+  "call",
+  "incoming",
+  "outgoing",
+  "callback",
+  "consent",
+  "end call",
+  "live"
+ ],
+ "related": [
+  "help/engage/call-policy",
+  "help/engage/call-history",
+  "help/engage/access-and-consent"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<div class="note"><p><b>Switched on by Abenext.</b> Live calling stays off until we've set up and checked the voice service on your server with you. <a href="/contact?interest=abenext-engage">Contact us</a> when you're ready.</p></div>
+<h2>Before the first call</h2>
+<ol class="steps"><li>The licence is active, and <a href="/help/engage/voice-provider">Twilio</a>, <a href="/help/engage/ai-provider">Google Gemini</a>, the <a href="/help/engage/create-an-agent">agent</a> and the <a href="/help/engage/call-policy">call policy</a> are saved.</li><li>We install the voice service and point your Twilio number to it.</li><li>In <span class="path">Engage → Licensing</span>, choose the agent and click <span class="ui">Check Saved Route</span>.</li><li>Read the summary, tick both boxes and click <span class="ui">Approve Licensed Route</span>.</li><li>We make test calls together, in each language you'll use.</li></ol>
+<p>If you change the agent, provider, key or call policy later, approve again.</p>
+<h2>What the caller hears</h2>
+<p>Every call, incoming or outgoing, starts with an announcement that this is an automated AI assistant and that the voice is processed by an AI provider. The person presses <b>1</b> to agree. If recording, transcript or summary is on, a second announcement lists them and how long they're kept, and the person presses <b>1</b> again. Without agreement the call ends.</p>
+<h2>Place a call</h2>
+<ol class="steps"><li>In Voice Studio, open step 5.</li><li>Choose a contact or enter the number.</li><li>Confirm that you have permission to call this person and that you accept the provider's charges.</li><li>Click <span class="ui">Check Outgoing Configuration</span>, then start the call.</li></ol>
+<p>Every call uses call seconds from your allowance and is also charged by Twilio and your AI provider.</p>
+<h2>One call at a time</h2>
+<p>Engage handles one call at a time on a site. While a call is in progress, or the result of the last one isn't confirmed, other callers aren't answered and new calls can't start. If your line is busy, forward unanswered calls to your team in Twilio.</p>
+<h2>End or stop</h2>
+<p><span class="ui">End Call</span> asks Twilio to end the current call. <span class="ui">Disable Live Calling</span> stops all new calls. To turn calling back on afterwards, contact us.</p>
+<h2>Scheduled callbacks</h2>
+<p>You can approve one <a href="/help/engage/follow-ups">follow-up</a> at a time for an automatic callback. It needs a callback rule, an active contact whose number is on the approved list, and the automatic greeting. The callback and its retries must fit within the next 24 hours.</p>
+<div class="warn"><p>If the result of a call is uncertain, check Call History and your Twilio log before calling again.</p></div>

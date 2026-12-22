@@ -1,0 +1,32 @@
+{
+ "title": "Match bank transactions",
+ "section": "user-guides",
+ "order": 5,
+ "summary": "Check a statement's balances and compare its rows with a QuickBooks register.",
+ "keywords": [
+  "bank statement",
+  "reconcile",
+  "register",
+  "csv",
+  "credit card"
+ ],
+ "related": [
+  "help/connect/review-documents",
+  "help/connect/connect-quickbooks-desktop"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<p>Use this on a document with the type <b>Bank Statement</b> or <b>Credit Card Statement</b>.</p>
+<h2>Check the balances</h2>
+<p>Click <span class="ui">Check balances</span>. Connect adds the deposits and subtracts the withdrawals from the opening balance, and compares the result with the closing balance. Dates and row balances must be complete.</p>
+<h2>Compare with QuickBooks</h2>
+<ol class="steps"><li>Save the statement.</li><li>Under <b>Match bank transactions</b>, choose the <b>Bank / card account</b>.</li><li>For QuickBooks Online, click <span class="ui">Match Accounts</span>. For Desktop, Connect uses your connection, or gives you a temporary Web Connector file and password.</li><li>Review the matches and what's left over.</li></ol>
+<h2>Compare with a CSV file</h2>
+<p>If you have the register as a file, open <b>Import register CSV</b> and paste rows with these columns, then click <span class="ui">Compare CSV register</span>:</p>
+<p><code>TxnID,AccountListID,Date,Currency,Reference,Amount</code>, and optionally <code>Description,CounterAccountListID</code>.</p>
+<h2>Limits</h2>
+<ul><li>Comparisons cover up to 93 days.</li><li>Only supported transaction types are compared, so it isn't a full register.</li><li>Nothing is posted or marked as reconciled in QuickBooks.</li></ul>
+<p>Do you keep your books in ERPNext? <a href="/help/abenext-ai/reconcile-a-bank-statement">Abenext AI reconciles statements there</a>.</p>

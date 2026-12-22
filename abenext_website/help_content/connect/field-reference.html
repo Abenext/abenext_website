@@ -1,0 +1,36 @@
+{
+ "title": "Connect field reference",
+ "section": "feature-reference",
+ "order": 1,
+ "summary": "Every main field in Connect, with its limits.",
+ "keywords": [
+  "fields",
+  "reference",
+  "limits",
+  "document types"
+ ],
+ "related": [
+  "help/connect/set-up-quickbooks",
+  "help/connect/review-documents",
+  "help/connect/whatsapp-and-email-channels"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Customer</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Customer name</td><td>1 to 140 characters.</td></tr><tr><td>Unique customer code</td><td>2 to 40 characters: lowercase letters, numbers and hyphens.</td></tr><tr><td>Status</td><td>Active or Disabled.</td></tr></tbody></table>
+<h2>QuickBooks company</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Business name</td><td>1 to 140 characters.</td></tr><tr><td>QuickBooks type</td><td>Desktop or Online.</td></tr><tr><td>Company name in QuickBooks</td><td>1 to 140 characters, as shown in QuickBooks.</td></tr><tr><td>Master types</td><td>Customers, Vendors, Chart of accounts, Items. At least one.</td></tr><tr><td>Sync frequency</td><td>Manual, 15 minutes, 30 minutes, Hourly or Daily.</td></tr></tbody></table>
+<h2>Documents</h2>
+<table><thead><tr><th>Item</th><th>Limit</th></tr></thead><tbody><tr><td>File types</td><td>PDF, JPG, JPEG, PNG, XLSX, XLS, CSV (UTF-8).</td></tr><tr><td>File size</td><td>5 MiB.</td></tr><tr><td>Files per upload</td><td>10.</td></tr><tr><td>Rows per document</td><td>200.</td></tr><tr><td>Text in one field</td><td>256 characters.</td></tr><tr><td>Folder name</td><td>1 to 80 characters.</td></tr><tr><td>OCR</td><td>12 pages or worksheets.</td></tr></tbody></table>
+<h2>Fields by document type</h2>
+<table><thead><tr><th>Document type</th><th>Header</th><th>Rows</th></tr></thead><tbody><tr><td>Sales Invoice, Vendor Bill, Sales Receipt, Credit Note, Debit Note, Utility Bill</td><td>Reference, Date, Due Date, Party, Currency, Subtotal, Tax, Total</td><td>Description, Quantity, Rate, Amount, QuickBooks Item/Account, QuickBooks Account</td></tr><tr><td>Bank Statement, Loan Statement</td><td>Institution, Account Last Four, Period Start, Period End, Currency, Opening Balance, Closing Balance</td><td>Date, Description, Reference, Withdrawal, Deposit, Balance, QuickBooks Account, Match Status</td></tr><tr><td>Credit Card Statement</td><td>As Bank Statement</td><td>Date, Description, Reference, Charge, Credit/Payment, QuickBooks Account, Match Status</td></tr><tr><td>Daily Sales Report, POS Sales Summary, Merchant Settlement Report</td><td>Reference, Date, Currency, Gross Sales, Discounts, Tax, Refunds, Net Sales</td><td>Date, Payment Method, Gross Amount, Tax, Refund, Net Amount, QuickBooks Account</td></tr><tr><td>Expense Receipt, Cheque, Payment Voucher, Deposit Slip</td><td>Reference, Date, Party, Currency, Total, Payment Method, QuickBooks Account</td><td>Description, Amount, QuickBooks Account, Linked Transaction</td></tr><tr><td>Payroll Summary, Tax Documents, General Ledger, Trial Balance, Profit &amp; Loss, Balance Sheet</td><td>Period Start, Period End, Currency, Company</td><td>Account, Description, Debit, Credit, Balance</td></tr><tr><td>Other Documents</td><td>Reference, Date, Description</td><td>Description, Value</td></tr></tbody></table>
+<p>Enter dates as YYYY-MM-DD, for example 2026-11-30. <b>Invoice (direction unverified)</b> means Connect couldn't tell whether it's a sales invoice or a bill. Choose one before you submit.</p>
+<h2>Channels and bot</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Phone number ID (Meta)</td><td>5 to 32 digits.</td></tr><tr><td>WhatsApp number</td><td>International format with +.</td></tr><tr><td>Reply text</td><td>Up to 1,600 characters.</td></tr><tr><td>Bot messages and replies</td><td>Up to 500 characters.</td></tr><tr><td>Menu options</td><td>1 to 6.</td></tr><tr><td>Business FAQs</td><td>Up to 20.</td></tr><tr><td>Quick-reply buttons</td><td>1 to 3, up to 20 characters each.</td></tr></tbody></table>
+<h2>Portal</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Requested document</td><td>Up to 140 characters.</td></tr><tr><td>Due date</td><td>A date, or empty.</td></tr><tr><td>Client upload</td><td>PDF, PNG or JPEG. 5 files of 5 MiB at a time, 5 an hour per member, 25 a day per customer.</td></tr></tbody></table>
+<h2>Buttons</h2>
+<table><thead><tr><th>Button</th><th>Where</th><th>What it does</th></tr></thead><tbody><tr><td>Check setup</td><td>QuickBooks</td><td>Checks the saved company settings. It doesn't contact QuickBooks.</td></tr><tr><td>Share folder</td><td>Documents</td><td>Shares the approved documents in a folder with one portal member. Drafts, subfolders and later uploads aren't included.</td></tr><tr><td>Retry OCR, Refresh OCR status</td><td>Document</td><td>Runs OCR again, or shows its progress.</td></tr><tr><td>Reapply suggestions</td><td>Document</td><td>Fills in the OCR values again.</td></tr><tr><td>Check invoice arithmetic</td><td>Document</td><td>Adds up lines, discount, freight and tax.</td></tr><tr><td>Suggest master mappings</td><td>Document → Advanced options</td><td>Suggests QuickBooks records with exactly the same name.</td></tr><tr><td>Test Connection</td><td>WhatsApp channel</td><td>Checks the saved provider credentials. No message is sent.</td></tr><tr><td>Disable receiving</td><td>WhatsApp channel</td><td>Stops accepting incoming messages.</td></tr><tr><td>View files</td><td>ShareFile</td><td>Lists the files in the chosen folder.</td></tr><tr><td>Check onboarding</td><td>Customers</td><td>Checks what a portal member still needs.</td></tr><tr><td>Refresh operation status</td><td>Licence</td><td>Updates the counts of outside operations.</td></tr></tbody></table>

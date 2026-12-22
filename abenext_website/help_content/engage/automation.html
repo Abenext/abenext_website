@@ -1,0 +1,34 @@
+{
+ "title": "Automation rules and the follow-up queue",
+ "section": "user-guides",
+ "order": 7,
+ "summary": "Plan callbacks, reminders and retries, and see when each follow-up is due.",
+ "keywords": [
+  "automation",
+  "rule",
+  "queue",
+  "retry",
+  "reminder",
+  "callback",
+  "execution monitor"
+ ],
+ "related": [
+  "help/engage/follow-ups",
+  "help/engage/make-and-receive-calls"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<p>Rules plan the timing. By themselves they don't call or message anyone.</p>
+<h2>Create a rule</h2>
+<ol class="steps"><li>Open <span class="path">Engage → Automation</span> and click <span class="ui">+ New Rule</span>.</li><li>Enter a <b>Rule Name</b> and choose <b>Callback</b> or <b>Reminder</b>.</li><li>For a callback, set <b>Maximum retries</b> (0 to 5) and the <b>Retry interval</b> (1 to 1,440 minutes).</li><li>For a reminder, set how many minutes before the due time.</li><li>Leave the <b>Status</b> as <i>Draft</i> to use it, or <i>Paused</i> to stop it. Click <span class="ui">Save Rule</span>.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/engage/rule-new.webp" alt="New rule form" width="912" height="414" loading="lazy" decoding="async"><figcaption>A callback rule.</figcaption></figure>
+<h2>Follow-up Queue</h2>
+<p>Open <span class="path">Engage → Follow-up Queue</span> and choose a rule. Each follow-up shows its local time, UTC time and state.</p>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/engage/queue.webp" alt="Follow-up queue with two scheduled items" width="1198" height="340" loading="lazy" decoding="async"><figcaption>The queue.</figcaption></figure>
+<table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>Scheduled</td><td>Not due yet.</td></tr><tr><td>Due</td><td>The time has come.</td></tr><tr><td>Retry scheduled</td><td>Planned after No answer or Busy.</td></tr><tr><td>Blocked</td><td>Something stops it. The reason is shown, for example an inactive contact.</td></tr></tbody></table>
+<p>Only <i>No answer</i> and <i>Busy</i> lead to a retry. Failed, declined or uncertain calls are never retried automatically.</p>
+<h2>Execution Monitor</h2>
+<p><span class="path">Engage → Execution Monitor</span> lists callbacks approved for live calling and their results. It's empty until live calling is on. <a href="/help/engage/make-and-receive-calls">How approved callbacks work</a>.</p>

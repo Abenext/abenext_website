@@ -1,0 +1,34 @@
+{
+ "title": "Set your call policy",
+ "section": "configuration",
+ "order": 1,
+ "summary": "Decide who can call, who can be called, what is recorded and how long it's kept.",
+ "keywords": [
+  "call policy",
+  "limits",
+  "recording",
+  "transcript",
+  "retention",
+  "blocked numbers",
+  "consent"
+ ],
+ "related": [
+  "help/engage/make-and-receive-calls",
+  "help/engage/access-and-consent",
+  "help/engage/call-history"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<p>You need an agent linked to Twilio and Google Gemini.</p>
+<ol class="steps"><li>Open <span class="path">Engage → Voice Studio</span> and choose the agent.</li><li>Open step 4, <b>Call policy</b>.</li><li>Choose the options below.</li><li>Click <span class="ui">Save Live Configuration Draft</span>.</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/engage/call-policy.webp" alt="Call policy options and limits" width="1096" height="797" loading="lazy" decoding="async"><figcaption>A saved policy. Saving it doesn't start any calls.</figcaption></figure>
+<h2>Options</h2>
+<table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Request incoming calling</td><td>The agent may answer calls to your number.</td></tr><tr><td>Request outgoing calling</td><td>An administrator may place calls.</td></tr><tr><td>Automatic agent greeting</td><td>The agent speaks first. Needed for scheduled callbacks.</td></tr><tr><td>Request call recording</td><td>Keeps the audio, if the caller agrees.</td></tr><tr><td>Request transcript retention</td><td>Keeps the text, if the caller agrees.</td></tr><tr><td>Request automatic AI summary draft</td><td>Drafts a summary. Needs the transcript.</td></tr></tbody></table>
+<h2>Numbers</h2>
+<table><thead><tr><th>Setting</th><th>Choices</th></tr></thead><tbody><tr><td>Incoming number policy</td><td>Allow all incoming numbers, or approved numbers only. Callers who hide their number are refused.</td></tr><tr><td>Outgoing number policy</td><td>Manual number or contacts, or approved numbers only. Scheduled callbacks need approved numbers.</td></tr><tr><td>Blocked numbers</td><td>Never called or answered, whatever else is set.</td></tr></tbody></table>
+<h2>Limits</h2>
+<table><thead><tr><th>Setting</th><th>Starts at</th><th>Range</th></tr></thead><tbody><tr><td>Max call duration</td><td>60 seconds</td><td>30 seconds to 24 hours. Twilio and your licence may allow less.</td></tr><tr><td>Requested daily call limit</td><td>3</td><td>1 or more. Counts incoming and outgoing calls, per UTC day.</td></tr><tr><td>Requested artifact retention</td><td>1 day</td><td>1 day or more. After this, recordings, transcripts and summaries can't be opened any more.</td></tr></tbody></table>
+<p>Start with low limits, and raise them once you've listened to some calls.</p>

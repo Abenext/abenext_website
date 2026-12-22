@@ -1,0 +1,31 @@
+{
+ "title": "Approve accounting documents",
+ "section": "user-guides",
+ "order": 2,
+ "summary": "Assign a reviewer, check the submitted data and approve or reject it.",
+ "keywords": [
+  "approval",
+  "reviewer",
+  "approve",
+  "reject",
+  "withdraw"
+ ],
+ "related": [
+  "help/connect/review-documents",
+  "help/connect/roles-and-security",
+  "help/connect/faq"
+ ],
+ "version": "0.1.0.dev1",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>Assign a reviewer</h2>
+<p>Each company has one reviewer. It can be any enabled user on the site, but not the person who submits the documents.</p>
+<ol class="steps"><li>As Administrator, open <span class="path">Connect → Approvals</span>.</li><li>Under <b>Reviewer assignment</b>, choose the company.</li><li>Enter the user's ID, usually their email address, and click <span class="ui">Assign reviewer</span>.</li></ol>
+<p><span class="ui">Revoke access</span> removes the reviewer.</p>
+<h2>Review a document</h2>
+<ol class="steps"><li>The reviewer signs in and opens <span class="path">Connect → Approvals</span>.</li><li>Click a document with the status <i>Pending Approval</i>.</li><li>Compare the values with the original. <span class="ui">Download original</span> saves a copy.</li><li>Enter a <b>Review note</b> (1). It's required, up to 1,000 characters.</li><li>Click <span class="ui">Approve for review</span> (2) or <span class="ui">Reject</span> (3).</li></ol>
+<figure><img class="abx-hshot" src="/assets/abenext_website/help/connect/approval.webp" alt="Submitted bank statement data with the review note and decision buttons" width="624" height="857" loading="lazy" decoding="async"><figcaption>The reviewer sees the data exactly as it was submitted.</figcaption></figure>
+<h2>Good to know</h2>
+<ul><li>The data is frozen when it's submitted. If the document changes, the old approval no longer applies.</li><li>The submitter can take a pending document back with <span class="ui">Withdraw pending review</span>.</li><li>Connect warns about other drafts with the same party and reference, and refuses a second review of the same invoice.</li><li><b>Approval doesn't post anything to QuickBooks.</b></li></ul>

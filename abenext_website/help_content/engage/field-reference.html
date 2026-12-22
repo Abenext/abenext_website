@@ -1,0 +1,39 @@
+{
+ "title": "Engage field reference",
+ "section": "feature-reference",
+ "order": 1,
+ "summary": "Every main field in Engage, with its limits.",
+ "keywords": [
+  "fields",
+  "reference",
+  "limits"
+ ],
+ "related": [
+  "help/engage/contacts",
+  "help/engage/follow-ups",
+  "help/engage/call-policy"
+ ],
+ "version": "0.1.142",
+ "verified": "2026-12-22",
+ "author": "Syed Arab"
+}
+---
+<h2>AI agent</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Agent name</td><td>Up to 100 characters.</td></tr><tr><td>Language</td><td>English, Urdu, English + Urdu.</td></tr><tr><td>Voice Provider</td><td>A saved connection. Optional.</td></tr><tr><td>AI Provider</td><td>A provider saved in AI Configuration.</td></tr><tr><td>Greeting</td><td>Up to 500 characters.</td></tr><tr><td>Agent instructions</td><td>Up to 4,000 characters.</td></tr></tbody></table>
+<h2>Voice provider</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Connection Name</td><td>Up to 100 characters.</td></tr><tr><td>Country / Region</td><td>Pakistan, United Kingdom, United States or Other.</td></tr><tr><td>Connection Type</td><td>SIP Trunk, Voice API, Existing PBX or Other.</td></tr><tr><td>SIP Server, SIP Port, Transport</td><td>For planning SIP connections.</td></tr><tr><td>HTTPS API Base URL</td><td>Optional.</td></tr><tr><td>Account SID, Auth Token</td><td>From Twilio. Stored encrypted.</td></tr><tr><td>Calling Number</td><td>International format with +.</td></tr></tbody></table>
+<h2>Contact</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Contact Name</td><td>Up to 100 characters. Required.</td></tr><tr><td>Company</td><td>Optional.</td></tr><tr><td>Mobile Number</td><td>International format, 8 to 15 digits after the +.</td></tr><tr><td>Reference</td><td>Letters, numbers, dot, underscore, slash, hyphen. Required.</td></tr><tr><td>Timezone</td><td>For example Asia/Karachi. Required.</td></tr><tr><td>Status</td><td>Active or Inactive.</td></tr></tbody></table>
+<h2>Call review</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Contact, Review Title, Call Outcome, Review Notes</td><td>Required. Notes up to 1,000 characters.</td></tr><tr><td>AI Agent, Call Evidence</td><td>Optional.</td></tr><tr><td>Status</td><td>Draft or Reviewed.</td></tr></tbody></table>
+<h2>Follow-up</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Contact, Follow-up Subject, Due Date, Due Time, Timezone</td><td>Required.</td></tr><tr><td>Call Review, Notes</td><td>Optional. Notes up to 1,000 characters.</td></tr><tr><td>Status</td><td>Pending, Completed or Cancelled.</td></tr></tbody></table>
+<p>Times that don't exist or happen twice because the clocks change are refused. Choose another time.</p>
+<h2>Automation rule</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Action Type</td><td>Callback or Reminder.</td></tr><tr><td>Reminder lead</td><td>0 to 10,080 minutes.</td></tr><tr><td>Maximum retries</td><td>0 to 5. Callback only.</td></tr><tr><td>Retry interval</td><td>1 to 1,440 minutes.</td></tr><tr><td>Status</td><td>Draft or Paused.</td></tr></tbody></table>
+<h2>Knowledge</h2>
+<table><thead><tr><th>Field</th><th>What it accepts</th></tr></thead><tbody><tr><td>Title</td><td>Up to 100 characters.</td></tr><tr><td>FAQ question</td><td>Up to 500 characters.</td></tr><tr><td>FAQ answer</td><td>Up to 2,000 characters.</td></tr><tr><td>Other text</td><td>Up to 12,000 characters.</td></tr><tr><td>Status</td><td>Draft, Ready or Archived.</td></tr></tbody></table>
+<p>Text fields accept plain text only: no &lt; or &gt; characters.</p>
+<h2>Buttons</h2>
+<table><thead><tr><th>Button</th><th>Where</th><th>What it does</th></tr></thead><tbody><tr><td>Check Saved Configuration</td><td>Voice Providers</td><td>Checks that the details are saved. No call is made.</td></tr><tr><td>Remove Credentials</td><td>Voice Providers</td><td>Deletes the saved account details. The connection stays.</td></tr><tr><td>Remove API Key</td><td>AI Configuration</td><td>Deletes the saved key.</td></tr><tr><td>Delete Agent</td><td>AI Agents</td><td>Deletes the agent. Its phone and AI set-up stay.</td></tr><tr><td>Clear Filters, List Settings, Actions</td><td>Lists</td><td>Reset the filters, choose columns, or act on the selected rows.</td></tr><tr><td>Run GUI Checks</td><td>Voice Studio</td><td>Checks the page and its services in your browser.</td></tr><tr><td>Check Live Setup, Refresh Status</td><td>Voice Studio</td><td>Shows whether the saved set-up and the voice service are ready.</td></tr><tr><td>Calculate Scenario</td><td>Billing &amp; Usage</td><td>Works out the cost from the numbers you entered.</td></tr></tbody></table>
+<p>For call settings, see <a href="/help/engage/call-policy">Set your call policy</a>.</p>
