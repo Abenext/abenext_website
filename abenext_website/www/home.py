@@ -14,10 +14,11 @@ def get_context(context):
 	context.abx_imgs = existing_images()
 	context.abx_projects = with_media(context.abx_imgs)
 	context.abx_kinds = KINDS
-	from abenext_website.site_content import SOLUTIONS
+	from abenext_website.site_content import PRODUCT_MODULES, SOLUTIONS
 	from abenext_website.site_data import SERVICES, products
 
 	context.abx_products = products()
+	context.abx_modules = PRODUCT_MODULES
 	context.abx_live = {p["product"]: p["available"] for p in context.abx_products}
 	context.abx_products_lead = availability_sentence(context.abx_products)
 	context.abx_services = SERVICES
