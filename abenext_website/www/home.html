@@ -88,23 +88,27 @@
 <!-- Products in action -->
 <section class="abx-section abx-ai" id="abenext-ai" aria-labelledby="ai-title">
 	<div class="abx-container">
-		{{ section_head("Products in action", "See every product at work.", "Choose a product, then a module. The screens are demonstrations with sample data.", "ai-title", ("/products", "Compare all products")) }}
-		<div class="abx-ptabs" role="tablist" aria-label="Products" data-reveal>
-			{%- for p in abx_products %}
-			<button class="abx-ptab" role="tab" id="tab-{{ p.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="modules-{{ p.slug }}"{% if not loop.first %} tabindex="-1"{% endif %} type="button"><i>{{ icon(p.icon, 20) }}</i><span><b>{{ p.name }}</b><em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></span></button>
-			{%- endfor %}
-		</div>
-		{%- for p in abx_products %}
-		<div class="abx-mods" role="tabpanel" id="modules-{{ p.slug }}" aria-labelledby="tab-{{ p.slug }}"{% if not loop.first %} hidden{% endif %}>
-			<div class="abx-ai__panel">
-				<div class="abx-tabs" role="tablist" aria-label="{{ p.name }} modules" aria-orientation="vertical">
-					{%- for m in (abx_modules or {}).get(p.slug, []) %}
-					<button class="abx-tab" role="tab" id="mod-{{ m.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="panel-{{ m.key }}"{% if not loop.first %} tabindex="-1"{% endif %} type="button"><span class="abx-chip-icon">{{ icon(m.icon, 20) }}</span><span><b>{{ m.name }}</b><small>{{ m.hint }}</small></span></button>
+		{{ section_head("Products in action", "See every product at work.", "Every module, one after another. The screens are demonstrations with sample data.", "ai-title", ("/products", "Compare all products")) }}
+		<div class="abx-ai__panel abx-tour" data-tour data-reveal>
+			<div class="abx-mlist">
+				<div class="abx-mlist__top"><span>Products and modules</span><button type="button" class="abx-app__btn" data-tour-toggle aria-pressed="false" hidden><svg class="abx-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path/></svg><span>Pause</span></button></div>
+				<div class="abx-tabs" role="tablist" aria-label="Product modules" aria-orientation="vertical">
+					{%- for p in abx_products %}{% set first = loop.first %}
+					<div class="abx-mgroup" role="presentation">
+						<p class="abx-mgroup__h">{{ icon(p.icon, 16) }}<b>{{ p.name }}</b><em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></p>
+						{%- for m in (abx_modules or {}).get(p.slug, []) %}{% set on = first and loop.first %}
+						<button class="abx-tab" role="tab" id="mod-{{ m.key }}" aria-selected="{{ 'true' if on else 'false' }}" aria-controls="panel-{{ m.key }}" aria-label="{{ p.name }}: {{ m.name }}"{% if not on %} tabindex="-1"{% endif %} type="button"><i>{{ icon(m.icon, 17) }}</i><b>{{ m.name }}</b></button>
+						{%- endfor %}
+					</div>
 					{%- endfor %}
 				</div>
+			</div>
+			<div class="abx-mpanels">
+				{%- for p in abx_products %}{% set first = loop.first %}
 				{%- for m in (abx_modules or {}).get(p.slug, []) %}
-				<div class="abx-tabpanel" role="tabpanel" id="panel-{{ m.key }}" aria-labelledby="mod-{{ m.key }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+				<div class="abx-tabpanel" role="tabpanel" id="panel-{{ m.key }}" aria-labelledby="mod-{{ m.key }}" tabindex="0"{% if not (first and loop.first) %} hidden{% endif %}>
 					<div>
+						<p class="abx-mfrom">{{ icon(p.icon, 16) }}{{ p.name }}</p>
 						<h3>{{ m.name }}</h3>
 						<p class="abx-muted">{{ m.text }}</p>
 						<ul class="abx-ticks">
@@ -117,16 +121,15 @@
 					<div class="abx-tabpanel__demo">{{ module_demo(m.key) }}</div>
 				</div>
 				{%- endfor %}
+				{%- endfor %}
 			</div>
-			{%- if p.open_source %}
-			<div class="abx-ai__foot">
-				<span>Abenext AI's ERPNext tools are free and open source, with optional paid AI plans.</span>
-				<code>bench get-app https://github.com/Abenext/abenext_ai --branch version-15</code>
-				<a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener">{{ icon("git-branch", 18) }}<span>View on GitHub</span></a>
-			</div>
-			{%- endif %}
 		</div>
-		{%- endfor %}
+
+		<div class="abx-ai__foot" data-reveal>
+			<span>Abenext AI's ERPNext tools are free and open source, with optional paid AI plans.</span>
+			<code>bench get-app https://github.com/Abenext/abenext_ai --branch version-15</code>
+			<a class="abx-link" href="https://github.com/Abenext/abenext_ai" rel="noopener">{{ icon("git-branch", 18) }}<span>View on GitHub</span></a>
+		</div>
 	</div>
 </section>
 
