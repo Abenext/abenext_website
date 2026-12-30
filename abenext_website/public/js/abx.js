@@ -689,13 +689,14 @@
 		var tabs = $$("[role=tab]", ws), panels = $$("[role=tabpanel]", ws), side = $("[role=tablist]", ws);
 		var marker = $(".abx-ws__marker", ws), bar = $("[data-ws-progress]", ws), crumb = $("[data-ws-crumb]", ws);
 		var cur = 0, runs = [], raf = 0, ease = "cubic-bezier(0.16,1,0.3,1)";
+		var speed = 0.5; /* scales every delay and duration below; time per screen is .abx-ws__progress in abx.css */
 		function place() {
 			var t = tabs[cur];
 			marker.style.width = t.offsetWidth + "px"; marker.style.height = t.offsetHeight + "px";
 			marker.style.transform = "translate(" + t.offsetLeft + "px," + t.offsetTop + "px)";
 			if (side.scrollWidth > side.clientWidth) side.scrollLeft = t.offsetLeft - (side.clientWidth - t.offsetWidth) / 2;
 		}
-		function run(el, frames, duration, delay) { runs.push(el.animate(frames, { duration: duration, delay: delay || 0, easing: ease, fill: "backwards" })); }
+		function run(el, frames, duration, delay) { runs.push(el.animate(frames, { duration: duration * speed, delay: (delay || 0) * speed, easing: ease, fill: "backwards" })); }
 		/* Numbers count up to the text already in the page */
 		function count(els) {
 			var t0 = null;
@@ -703,7 +704,7 @@
 			(function step(ts) {
 				if (ts) {
 					t0 = t0 || ts;
-					var k = Math.min(1, (ts - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+					var k = Math.min(1, (ts - t0) / (900 * speed)), e = 1 - Math.pow(1 - k, 3);
 					els.forEach(function (el) {
 						el.textContent = k === 1 ? el.dataset.final : el.dataset.final.replace(/[\d,.]+/, function (n) {
 							var dec = (n.split(".")[1] || "").length;
@@ -741,8 +742,8 @@
 			if (canAnimate && panels[n].animate) play(panels[n], first);
 			restart();
 		}
-		/* Choosing a product stops the tour; the play button starts it again */
-		function choose(n) { if (canAnimate && !paused && pauseBtn) pauseBtn.click(); select(n); }
+		/* Choosing a product shows it at once; the tour waits while the pointer is inside, then carries on from there */
+		function choose(n) { select(n); }
 		tabs.forEach(function (t, i) {
 			t.addEventListener("click", function () { choose(i); });
 			t.addEventListener("keydown", function (e) {
