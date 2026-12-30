@@ -5,7 +5,7 @@
 {%- from "abenext_website/templates/includes/abx_workspace.html" import workspace -%}
 
 {% block abx_content %}
-<!-- Hero: a living ERP workspace -->
+<!-- Hero: Abenext products workspace -->
 <section class="abx-hero" aria-labelledby="hero-title">
 	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
 	<span class="abx-glow abx-glow--b" aria-hidden="true"></span>
@@ -28,7 +28,7 @@
 					<a class="abx-btn abx-btn--secondary" href="/services"><span>ERPNext services</span></a>
 				</div>
 			</div>
-			{{ workspace() }}
+			{{ workspace(abx_products) }}
 		</div>
 		<div class="abx-caps-wrap" data-reveal>
 			<ul class="abx-caps" aria-label="ERPNext services">
