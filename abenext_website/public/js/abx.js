@@ -188,25 +188,33 @@
 		});
 	});
 
-	/* Approach timeline: progress follows scroll */
-	var tl = $(".abx-timeline");
-	if (tl) {
-		var steps = $$(".abx-step", tl), fill = $(".abx-timeline__fill", tl);
-		if (!canAnimate) { steps.forEach(function (s) { s.classList.add("is-on"); }); }
-		else {
-			var ticking = false, maxP = 0;
-			function update() {
-				ticking = false;
-				var r = tl.getBoundingClientRect(), vh = window.innerHeight;
-				var p = Math.max(0, Math.min(1, (vh * 0.78 - r.top) / (r.height + vh * 0.3)));
-				if (window.innerWidth > 900) p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5)));
-				p = maxP = Math.max(maxP, p);
-				fill.style.setProperty("--progress", p.toFixed(3));
-				steps.forEach(function (s, i) { s.classList.toggle("is-on", p >= (i + 0.2) / steps.length); });
-			}
-			window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-			window.addEventListener("resize", update); update();
+	/* How we work: the process plays step by step while it is on screen. Each step's line keeps the time. */
+	var proc = $("[data-proc]"), procBtn = $("[data-proc-toggle]");
+	if (proc && canAnimate) {
+		var steps = $$(".abx-proc__step", proc), stepNow = -1;
+		function goStep(n) {
+			stepNow = n;
+			steps.forEach(function (s, i) { s.classList.toggle("is-done", i < n); s.classList.toggle("is-now", i === n); });
 		}
+		function setProc(on) {
+			proc.classList.toggle("is-off", !on);
+			procBtn.setAttribute("aria-pressed", on ? "false" : "true");
+			$("svg", procBtn).innerHTML = on ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M7 5v14l12-7z"/>';
+			$("span", procBtn).textContent = on ? "Pause" : "Play";
+		}
+		proc.classList.add("is-playing"); procBtn.hidden = false; setProc(true);
+		procBtn.addEventListener("click", function () { setProc(proc.classList.contains("is-off")); });
+		proc.addEventListener("animationend", function (e) {
+			if (e.animationName !== "abx-fill" && e.animationName !== "abx-fill-y") return;
+			/* After the last step the finished path stays for a moment, then it starts again */
+			if (stepNow < steps.length - 1) goStep(stepNow + 1);
+			else { goStep(steps.length); setTimeout(function () { goStep(0); }, 2500); }
+		});
+		new IntersectionObserver(function (en) {
+			var on = en[en.length - 1].isIntersecting;
+			proc.classList.toggle("is-running", on);
+			if (on && stepNow < 0) goStep(0);
+		}, { threshold: 0.3 }).observe(proc);
 	}
 
 	/* Contact form: posts to the server, confirms only after the server does */
