@@ -138,8 +138,8 @@ p { margin: 0; }
 .abx-hero h1 { margin-bottom: 24px; }
 .abx-hero .abx-lead { margin-bottom: 36px; }
 .abx-hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-/* Next Path: runs under the workspace and out to the right */
-.abx-hero__path { inset: auto 0 clamp(64px, 6vw, 96px) auto; width: min(68%, 1100px); height: auto; aspect-ratio: 1000 / 170; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+/* Next Path: edge to edge, passing under the workspace. The SVG stretches, so its strokes and dot keep their own size */
+.abx-hero__path { inset: auto 0 clamp(64px, 6vw, 96px) 0; width: 100%; height: clamp(110px, 11.5vw, 187px); }
 
 /* Hero workspace (illustrative product UI) */
 .abx-stage { position: relative; aspect-ratio: 16 / 12.2; min-height: 0; }
@@ -343,6 +343,7 @@ p { margin: 0; }
 .abx-glow--a { background: rgba(242, 17, 92, .22); top: -180px; right: 8%; animation: abx-drift 18s ease-in-out infinite alternate; }
 .abx-glow--b { background: rgba(255, 117, 159, .18); bottom: -220px; left: 30%; animation: abx-drift 22s ease-in-out infinite alternate-reverse; }
 @keyframes abx-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, 40px) scale(1.12); } }
+line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .abx-signal { fill: var(--brand-pink); filter: drop-shadow(0 0 6px rgba(242, 17, 92, .7)); }
 
 /* Rotating headline word */
