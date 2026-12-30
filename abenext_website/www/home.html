@@ -1,8 +1,9 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 {%- from "abenext_website/templates/includes/abx_project.html" import project_detail -%}
-{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, product_cards, icon_cards, status_tag -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, product_cards, icon_cards -%}
 {%- from "abenext_website/templates/includes/abx_workspace.html" import workspace -%}
+{%- from "abenext_website/templates/includes/abx_demos.html" import product_demo -%}
 
 {% block abx_content %}
 <!-- Hero: Abenext products workspace -->
@@ -84,131 +85,42 @@
 	</div>
 </section>
 
-<!-- Abenext AI -->
+<!-- Products in action -->
 <section class="abx-section abx-ai" id="abenext-ai" aria-labelledby="ai-title">
 	<div class="abx-container">
-		<div class="abx-section-head">
-			<div>
-				<p class="abx-eyebrow" data-reveal>Abenext AI in action</p>
-				<h2 id="ai-title" data-reveal>See Abenext AI at work in ERPNext.</h2>
-				<p class="abx-lead" data-reveal>Our released product: bank reconciliation, nightly audit checks and payment reminders. The app is open source; AI features come with a plan.</p>
-			</div>
-		</div>
-
+		{{ section_head("Products in action", "See every product at work.", "Pick a product to see what it does. The screens are demonstrations with sample data.", "ai-title", ("/products", "Compare all products")) }}
 		<div class="abx-ai__panel" data-reveal>
-			<div class="abx-tabs" role="tablist" aria-label="Abenext AI tools" aria-orientation="vertical">
-				<button class="abx-tab" role="tab" id="tab-bank" aria-selected="true" aria-controls="panel-bank" type="button"><span class="abx-chip-icon">{{ icon("landmark", 18) }}</span>Bank Reconciliation{% if abx_live.get("abenext_ai") %}<span class="abx-tag abx-tag--live">Available</span>{% else %}<span class="abx-tag abx-tag--soon">Coming soon</span>{% endif %}</button>
-				<button class="abx-tab" role="tab" id="tab-watchdog" aria-selected="false" aria-controls="panel-watchdog" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("shield-check", 18) }}</span>Audit Watchdog{% if abx_live.get("abenext_ai") %}<span class="abx-tag abx-tag--live">Available</span>{% else %}<span class="abx-tag abx-tag--soon">Coming soon</span>{% endif %}</button>
-				<button class="abx-tab" role="tab" id="tab-collections" aria-selected="false" aria-controls="panel-collections" tabindex="-1" type="button"><span class="abx-chip-icon">{{ icon("wallet", 18) }}</span>Collections Agent{% if abx_live.get("abenext_ai") %}<span class="abx-tag abx-tag--live">Available</span>{% else %}<span class="abx-tag abx-tag--soon">Coming soon</span>{% endif %}</button>
+			<div class="abx-tabs" role="tablist" aria-label="Abenext products in action" aria-orientation="vertical">
+				{%- for p in abx_products %}
+				<button class="abx-tab" role="tab" id="tab-{{ p.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="panel-{{ p.slug }}"{% if not loop.first %} tabindex="-1"{% endif %} type="button"><span class="abx-chip-icon">{{ icon(p.icon, 20) }}</span><span><b>{{ p.name }}</b><em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></span></button>
+				{%- endfor %}
 			</div>
-
-			<div class="abx-tabpanel" role="tabpanel" id="panel-bank" aria-labelledby="tab-bank" tabindex="0">
+			{%- for p in abx_products %}
+			<div class="abx-tabpanel" role="tabpanel" id="panel-{{ p.slug }}" aria-labelledby="tab-{{ p.slug }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
 				<div>
-					<h3>Bank Reconciliation</h3>
-					<p class="abx-muted">Upload your bank statement. Abenext AI reads it, matches each line to payments and invoices in ERPNext, and suggests entries for the rest.</p>
+					<h3>{{ p.name }}</h3>
+					<p class="abx-muted">{{ p.problem }}</p>
+					{%- if p.slug == "abenext-ai" %}
+					<div class="abx-picks" role="group" aria-label="Abenext AI tools">
+						{%- for key, ic, name, text in [
+							["bank", "landmark", "Bank Reconciliation", "Reads the statement and matches each line to ERPNext"],
+							["audit", "shield-check", "Audit Watchdog", "13 checks across accounts and stock, every night"],
+							["collections", "wallet", "Collections Agent", "Polite reminders for overdue invoices, on your schedule"]] %}
+						<button type="button" data-demo-pick="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ icon(ic, 18) }}<span><b>{{ name }}</b><small>{{ text }}</small></span></button>
+						{%- endfor %}
+					</div>
+					{%- else %}
 					<ul class="abx-ticks">
-						<li>{{ icon("check", 18) }}<span>Ready-made formats for common banks, and new formats added by mapping</span></li>
-						<li>{{ icon("check", 18) }}<span>Matches by amount, date and reference</span></li>
-						<li>{{ icon("check", 18) }}<span>Nothing posts until your team approves it</span></li>
+						{%- for _need, out in p.problems[:3] %}
+						<li>{{ icon("check" if p.available else "clock", 18) }}<span>{{ out }}</span></li>
+						{%- endfor %}
 					</ul>
+					{%- endif %}
+					<a class="abx-two__more" href="{{ p.url }}"><span>{% if p.available %}Explore {{ p.name }}{% else %}See what's planned{% endif %}</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
-				<div class="abx-app" data-demo="bank" aria-label="Demonstration of bank reconciliation with sample data">
-								<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Bank Reconciliation · Current account statement</span>
-								<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
-								<div class="abx-app__body">
-									<div class="abx-app__tool"><span>1–30 Nov · 48 lines read</span><span class="abx-meter"><i data-meter style="width:80%"></i></span><span><b data-count>4</b>/5 resolved</span></div>
-									<div class="abx-bk__head"><span>Bank statement</span><span>ERPNext match</span><span>Status</span></div>
-									
-									<div class="abx-bk__row" data-row>
-										<div class="abx-bk__line"><small>03 Nov</small><span>Transfer from Al Noor Traders</span><b class="pos">+125,000</b></div>
-										<div class="abx-bk__match" data-match><b>PE-0412</b><small>Customer payment</small></div>
-										<em class="abx-st abx-st--ok" data-status data-final="Matched">Matched</em>
-									</div>
-									<div class="abx-bk__row" data-row>
-										<div class="abx-bk__line"><small>05 Nov</small><span>IBFT to Steel Supplies</span><b class="neg">−84,500</b></div>
-										<div class="abx-bk__match" data-match><b>PE-0388</b><small>Supplier payment</small></div>
-										<em class="abx-st abx-st--ok" data-status data-final="Matched">Matched</em>
-									</div>
-									<div class="abx-bk__row" data-row>
-										<div class="abx-bk__line"><small>08 Nov</small><span>Bank charges</span><b class="neg">−1,250</b></div>
-										<div class="abx-bk__match" data-match><b>New entry</b><small>Bank charges account</small></div>
-										<em class="abx-st abx-st--sug" data-status data-final="Entry suggested">Entry suggested</em>
-									</div>
-									<div class="abx-bk__row" data-row>
-										<div class="abx-bk__line"><small>12 Nov</small><span>Cheque deposit 004512</span><b class="pos">+46,000</b></div>
-										<div class="abx-bk__match" data-match><b>SINV-0577</b><small>Invoice paid in full</small></div>
-										<em class="abx-st abx-st--ok" data-status data-final="Matched">Matched</em>
-									</div>
-									<div class="abx-bk__row" data-row>
-										<div class="abx-bk__line"><small>15 Nov</small><span>Cash deposit</span><b class="pos">+18,000</b></div>
-										<div class="abx-bk__match is-none" data-match><small>No match found</small></div>
-										<em class="abx-st abx-st--rev" data-status data-final="Needs review">Needs review</em>
-									</div>
-								</div>
-								<p class="abx-app__note">Demonstration · sample data. Nothing is posted until your team approves it.</p>
-							</div>
+				<div class="abx-tabpanel__demo">{{ product_demo(p.slug) }}</div>
 			</div>
-
-			<div class="abx-tabpanel" role="tabpanel" id="panel-watchdog" aria-labelledby="tab-watchdog" tabindex="0" hidden>
-				<div>
-					<h3>Audit Watchdog</h3>
-					<p class="abx-muted">Runs daily checks across your books and stock and flags what needs attention, before it reaches month-end or an auditor.</p>
-					<ul class="abx-ticks">
-						<li>{{ icon("check", 18) }}<span>13 built-in checks across accounts and stock</span></li>
-						<li>{{ icon("check", 18) }}<span>A dashboard and a morning report by email</span></li>
-						<li>{{ icon("check", 18) }}<span>Explain with AI: a plain-language reason and a suggested fix</span></li>
-					</ul>
-				</div>
-				<div class="abx-app" data-demo="audit" aria-label="Demonstration of audit checks with sample data">
-								<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Audit Watchdog · Daily checks</span>
-								<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
-								<div class="abx-app__body">
-									<div class="abx-app__tool"><span>Today, 7:00 am</span><span class="abx-meter"><i data-meter style="width:100%"></i></span><span><b data-count>5</b>/5 checked</span></div>
-									
-									<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Duplicate invoices</span><em class="abx-st abx-st--rev" data-status data-final="1 to review">1 to review</em></div>
-									<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Stock below zero</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
-									<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Journal balance</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
-									<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Posting dates</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
-									<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Unpaid overdue bills</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
-									<div class="abx-au__explain" data-explain>
-										<div class="abx-au__explain-head">{{ icon("sparkles", 15) }}<b>Explain with AI</b><small>Duplicate invoices</small></div>
-										<p data-type>Two purchase invoices from the same supplier share the bill number and amount on 14 Nov. One may be entered twice. Open both, and cancel the duplicate if confirmed.</p>
-									</div>
-								</div>
-								<p class="abx-app__note">Demonstration · sample data. 13 checks run every day, with a morning report by email.</p>
-							</div>
-			</div>
-
-			<div class="abx-tabpanel" role="tabpanel" id="panel-collections" aria-labelledby="tab-collections" tabindex="0" hidden>
-				<div>
-					<h3>Collections Agent</h3>
-					<p class="abx-muted">Sends polite, well-timed payment reminders for overdue invoices, written to suit each customer, so cash comes in without awkward calls.</p>
-					<ul class="abx-ticks">
-						<li>{{ icon("check", 18) }}<span>Email reminders on a schedule you set</span></li>
-						<li>{{ icon("check", 18) }}<span>AI-written wording that stays courteous</span></li>
-						<li>{{ icon("check", 18) }}<span>Test mode to review every message before customers see it</span></li>
-					</ul>
-				</div>
-				<div class="abx-app" data-demo="collections" aria-label="Demonstration of a payment reminder draft with sample data">
-								<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Collections Agent · Overdue invoices</span>
-								<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
-								<div class="abx-app__body abx-co">
-									<div class="abx-co__list">
-										<div class="abx-co__inv" data-inv><b>Al Noor Traders</b><small>INV-0531 · 38 days overdue</small><span>PKR 92,400</span></div>
-										<div class="abx-co__inv is-sel" data-inv><b>Crescent Foods</b><small>INV-0547 · 21 days overdue</small><span>PKR 45,800</span></div>
-										<div class="abx-co__inv" data-inv><b>Metro Builders</b><small>INV-0552 · 9 days overdue</small><span>PKR 17,250</span></div>
-									</div>
-									<div class="abx-co__mail" data-mail>
-										<div class="abx-co__meta"><small>To</small><span>accounts@crescentfoods.example</span></div>
-										<div class="abx-co__meta"><small>Subject</small><span>Friendly reminder: INV-0547</span></div>
-										<p data-type>Dear Crescent Foods team, I hope you're well. This is a gentle reminder that invoice INV-0547 for PKR 45,800 is now 21 days overdue. If it's already on its way, please ignore this note. Thank you!</p>
-										<div class="abx-co__foot"><em class="abx-st abx-st--rev">Awaiting your approval</em><span class="abx-co__btn">Approve and send</span></div>
-									</div>
-								</div>
-								<p class="abx-app__note">Demonstration · sample data. In test mode, nothing reaches customers until you approve it.</p>
-							</div>
-			</div>
-
+			{%- endfor %}
 		</div>
 
 		<div class="abx-ai__foot" data-reveal>

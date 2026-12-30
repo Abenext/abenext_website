@@ -1,0 +1,175 @@
+{#- Home page "Products in action": one animated demonstration per product, sample data only.
+    The HTML holds each final state; makeDemo() in abx.js replays the story. Rows: data-row, data-match, data-status.
+    Step demos: data-step is the order an element appears in. -#}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+
+{%- macro bar(title) -%}
+<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">{{ title }}</span>
+	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+{%- endmacro -%}
+
+{%- macro ai_demos() -%}
+<div class="abx-app" data-demo="bank" aria-label="Demonstration of bank reconciliation with sample data">
+	<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Bank Reconciliation · Current account statement</span>
+	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+	<div class="abx-app__body">
+		<div class="abx-app__tool"><span>1–30 Nov · 48 lines read</span><span class="abx-meter"><i data-meter style="width:80%"></i></span><span><b data-count>4</b>/5 resolved</span></div>
+		<div class="abx-bk__head"><span>Bank statement</span><span>ERPNext match</span><span>Status</span></div>
+		<div class="abx-bk__row" data-row>
+			<div class="abx-bk__line"><small>03 Nov</small><span>Transfer from Al Noor Traders</span><b class="pos">+125,000</b></div>
+			<div class="abx-bk__match" data-match><b>PE-0412</b><small>Customer payment</small></div>
+			<em class="abx-st abx-st--ok" data-status data-final="Matched">Matched</em>
+		</div>
+		<div class="abx-bk__row" data-row>
+			<div class="abx-bk__line"><small>05 Nov</small><span>IBFT to Steel Supplies</span><b class="neg">−84,500</b></div>
+			<div class="abx-bk__match" data-match><b>PE-0388</b><small>Supplier payment</small></div>
+			<em class="abx-st abx-st--ok" data-status data-final="Matched">Matched</em>
+		</div>
+		<div class="abx-bk__row" data-row>
+			<div class="abx-bk__line"><small>08 Nov</small><span>Bank charges</span><b class="neg">−1,250</b></div>
+			<div class="abx-bk__match" data-match><b>New entry</b><small>Bank charges account</small></div>
+			<em class="abx-st abx-st--sug" data-status data-final="Entry suggested">Entry suggested</em>
+		</div>
+		<div class="abx-bk__row" data-row>
+			<div class="abx-bk__line"><small>12 Nov</small><span>Cheque deposit 004512</span><b class="pos">+46,000</b></div>
+			<div class="abx-bk__match" data-match><b>SINV-0577</b><small>Invoice paid in full</small></div>
+			<em class="abx-st abx-st--ok" data-status data-final="Matched">Matched</em>
+		</div>
+		<div class="abx-bk__row" data-row>
+			<div class="abx-bk__line"><small>15 Nov</small><span>Cash deposit</span><b class="pos">+18,000</b></div>
+			<div class="abx-bk__match is-none" data-match><small>No match found</small></div>
+			<em class="abx-st abx-st--rev" data-status data-final="Needs review">Needs review</em>
+		</div>
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. Nothing is posted until your team approves it.</p>
+</div>
+<div class="abx-app" data-demo="audit" hidden aria-label="Demonstration of audit checks with sample data">
+	<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Audit Watchdog · Daily checks</span>
+	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+	<div class="abx-app__body">
+		<div class="abx-app__tool"><span>Today, 7:00 am</span><span class="abx-meter"><i data-meter style="width:100%"></i></span><span><b data-count>5</b>/5 checked</span></div>
+		<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Duplicate invoices</span><em class="abx-st abx-st--rev" data-status data-final="1 to review">1 to review</em></div>
+		<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Stock below zero</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
+		<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Journal balance</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
+		<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Posting dates</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
+		<div class="abx-au__row" data-row><span class="abx-au__spin" aria-hidden="true"></span><span>Unpaid overdue bills</span><em class="abx-st abx-st--ok" data-status data-final="Passed">Passed</em></div>
+		<div class="abx-au__explain" data-explain>
+			<div class="abx-au__explain-head">{{ icon("sparkles", 15) }}<b>Explain with AI</b><small>Duplicate invoices</small></div>
+			<p data-type>Two purchase invoices from the same supplier share the bill number and amount on 14 Nov. One may be entered twice. Open both, and cancel the duplicate if confirmed.</p>
+		</div>
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. 13 checks run every day, with a morning report by email.</p>
+</div>
+<div class="abx-app" data-demo="collections" hidden aria-label="Demonstration of a payment reminder draft with sample data">
+	<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Collections Agent · Overdue invoices</span>
+	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
+	<div class="abx-app__body abx-co">
+		<div class="abx-co__list">
+			<div class="abx-co__inv" data-inv><b>Al Noor Traders</b><small>INV-0531 · 38 days overdue</small><span>PKR 92,400</span></div>
+			<div class="abx-co__inv is-sel" data-inv><b>Crescent Foods</b><small>INV-0547 · 21 days overdue</small><span>PKR 45,800</span></div>
+			<div class="abx-co__inv" data-inv><b>Metro Builders</b><small>INV-0552 · 9 days overdue</small><span>PKR 17,250</span></div>
+		</div>
+		<div class="abx-co__mail" data-mail>
+			<div class="abx-co__meta"><small>To</small><span>accounts@crescentfoods.example</span></div>
+			<div class="abx-co__meta"><small>Subject</small><span>Friendly reminder: INV-0547</span></div>
+			<p data-type>Dear Crescent Foods team, I hope you're well. This is a gentle reminder that invoice INV-0547 for PKR 45,800 is now 21 days overdue. If it's already on its way, please ignore this note. Thank you!</p>
+			<div class="abx-co__foot"><em class="abx-st abx-st--rev">Awaiting your approval</em><span class="abx-co__btn">Approve and send</span></div>
+		</div>
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. In test mode, nothing reaches customers until you approve it.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro connect_demo() -%}
+<div class="abx-app" data-demo="connect" aria-label="Demonstration of document review in Abenext Connect with sample data">
+	{{ bar("Connect · Document review") }}
+	<div class="abx-app__body">
+		<div class="abx-app__tool"><span>Example Traders</span><span class="abx-meter"><i data-meter style="width:80%"></i></span><span><b data-count>4</b>/5 checked</span></div>
+		<div class="abx-bk__head"><span>Document</span><span>Details checked</span><span>Status</span></div>
+		{%- for src, ic, doc, ref, note, status, cls in [
+			["Email", "inbox", "Vendor bill", "BILL-1042", "Vendor and account filled", "Approved", "ok"],
+			["WhatsApp", "message-circle", "Sales invoice", "SI-0318", "Lines add up to the total", "Approved", "ok"],
+			["ShareFile", "layers", "Bank statement", "42 rows", "Closing balance agrees", "Approved", "ok"],
+			["Portal", "users", "Card statement", "18 rows", "Ready for a second person", "Pending approval", "sug"],
+			["Email", "inbox", "Vendor bill", "", "Date is missing", "Needs review", "rev"]] %}
+		<div class="abx-bk__row" data-row>
+			<div class="abx-bk__line abx-bk__line--doc"><i>{{ icon(ic, 15) }}</i><span>{{ doc }}</span><small>{{ src }}</small></div>
+			<div class="abx-bk__match{% if not ref %} is-none{% endif %}" data-match>{% if ref %}<b>{{ ref }}</b>{% endif %}<small>{{ note }}</small></div>
+			<em class="abx-st abx-st--{{ cls }}" data-status data-final="{{ status }}">{{ status }}</em>
+		</div>
+		{%- endfor %}
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. Approving a document doesn't post it to QuickBooks.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro engage_demo() -%}
+<div class="abx-app abx-play" data-demo="engage" aria-label="Demonstration of an AI call in Abenext Engage with sample data">
+	{{ bar("Engage · Call with Example Foods") }}
+	<div class="abx-app__body abx-en">
+		<div class="abx-en__call" data-step="0"><span class="abx-en__who">{{ icon("headset", 18) }}</span><div><b>Outgoing AI call</b><small>Payment follow-up</small></div><span class="abx-en__wave" aria-hidden="true">{% for h in [30, 60, 90, 50, 100, 70, 40, 80, 55, 95, 45, 65, 35] %}<i style="height:{{ h }}%;--d:{{ loop.index0 * 90 }}ms"></i>{% endfor %}</span></div>
+		<p class="abx-en__note" data-step="1">{{ icon("shield-check", 14) }}<span>Caller told it's an AI, and pressed 1 to continue</span></p>
+		<p class="abx-en__msg" data-step="2"><b>AI agent</b>Hello, I'm calling about your open invoice. When can we expect the payment?</p>
+		<p class="abx-en__msg is-caller" data-step="3"><b>Customer</b>We'll pay it on Thursday.</p>
+		<p class="abx-en__msg" data-step="4"><b>AI agent</b>Thank you. I'll note Thursday.</p>
+		<div class="abx-au__explain" data-step="5">
+			<div class="abx-au__explain-head">{{ icon("clipboard-check", 15) }}<b>Call review</b><em class="abx-st abx-st--rev">For your team to check</em></div>
+			<p data-type>Commitment made: Example Foods will pay on Thursday. Follow-up suggested for Friday morning if the payment hasn't arrived.</p>
+		</div>
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. We switch on live calls with you, after test calls.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro crm_demo() -%}
+<div class="abx-app abx-play" data-demo="crm" aria-label="Preview of the Abenext CRM pipeline with sample data">
+	{{ bar("CRM · Sales pipeline") }}
+	<div class="abx-app__body">
+		<div class="abx-crm">
+			{%- for stage, cards in [
+				["New", [["Example Stores", "Website enquiry", 0], ["Example Mills", "Referral", 1]]],
+				["Qualified", [["Example Traders", "Needs confirmed", 2], ["Example Foods", "Meeting booked", 3]]],
+				["Proposal", [["Example Metals", "Quote sent", 4]]],
+				["Won", [["Example Textiles", "Order confirmed", 5]]]] %}
+			<div class="abx-crm__col{% if loop.last %} is-won{% endif %}"><h4>{{ stage }}<span>{{ cards | length }}</span></h4>
+				{%- for name, note, n in cards %}<div class="abx-crm__card" data-step="{{ n }}"><b>{{ name }}</b><small>{{ note }}</small></div>{% endfor %}
+			</div>
+			{%- endfor %}
+		</div>
+		<div class="abx-au__explain" data-step="6">
+			<div class="abx-au__explain-head">{{ icon("calendar", 15) }}<b>Next activity</b><small>Example Metals</small></div>
+			<p data-type>Call on Tuesday to go through the quote. Contact, notes and past activities are on the same record.</p>
+		</div>
+	</div>
+	<p class="abx-app__note">Preview · sample data. Abenext CRM is in development.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro studio_demo() -%}
+<div class="abx-app abx-play" data-demo="studio" aria-label="Preview of building a page in Abenext Studio with sample content">
+	{{ bar("Studio · Home page") }}
+	<div class="abx-app__body abx-sb">
+		<ol class="abx-sb__list">
+			{%- for name in ["Menu", "Banner", "Services", "Enquiry form"] %}
+			<li data-step="{{ loop.index0 }}">{{ icon("check", 13) }}<span>{{ name }}</span></li>
+			{%- endfor %}
+			<li class="is-publish" data-step="4">{{ icon("rocket", 14) }}<span>Published</span></li>
+		</ol>
+		<div class="abx-sb__page" aria-hidden="true">
+			<div class="abx-sb__nav" data-step="0"><b>Example Stores</b><i></i><i></i><i></i></div>
+			<div class="abx-sb__hero" data-step="1"><div><b>Fresh stock, every week.</b><i></i><u>Contact us</u></div><em></em></div>
+			<div class="abx-sb__cards" data-step="2">{% for ic in ["package", "truck", "star"] %}<div>{{ icon(ic, 16) }}<i></i><i></i></div>{% endfor %}</div>
+			<div class="abx-sb__form" data-step="3"><i></i><i></i><u>Send</u></div>
+		</div>
+		<div class="abx-au__explain" data-step="5">
+			<div class="abx-au__explain-head">{{ icon("clock", 15) }}<b>Version history</b><small>Version 5</small></div>
+			<p data-type>Version 5 is live. Something wrong? Go back to version 4 in one step.</p>
+		</div>
+	</div>
+	<p class="abx-app__note">Preview · sample content. Abenext Studio is in development.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro product_demo(slug) -%}
+{%- if slug == "abenext-ai" %}{{ ai_demos() }}{% elif slug == "connect" %}{{ connect_demo() }}{% elif slug == "engage" %}{{ engage_demo() }}{% elif slug == "crm" %}{{ crm_demo() }}{% elif slug == "studio" %}{{ studio_demo() }}{% endif -%}
+{%- endmacro -%}
