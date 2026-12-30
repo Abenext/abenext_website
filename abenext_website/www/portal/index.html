@@ -80,6 +80,9 @@
 				</header>
 				<dl class="abx-licence__facts">
 					<div><dt>Site</dt><dd>{{ (lic.site_domain or "Not set")|e }}{% if lic.activated %} <span class="abx-licence__ok">· activated</span>{% endif %}</dd></div>
+					{% if lic.sites_used is defined %}
+					<div><dt>Websites</dt><dd>{{ lic.sites_used }} of {{ lic.site_limit if lic.site_limit else "unlimited" }}</dd></div>
+					{% endif %}
 					{% if lic.trial %}
 					<div><dt>Trial until</dt><dd>{{ frappe.utils.formatdate(lic.paid_through, "d MMM yyyy") }}</dd></div>
 					{% elif lic.paid_through %}
@@ -116,6 +119,11 @@
 					{% endif %}
 				</div>
 
+				{% if lic.studio_console %}
+				<div class="abx-licence__actions">
+					<a class="abx-btn abx-btn--primary abx-btn--sm" href="{{ lic.studio_console|e }}" rel="noopener"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</a>
+				</div>
+				{% endif %}
 				{% if lic.can_get_code %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
 					<div class="abx-field">
