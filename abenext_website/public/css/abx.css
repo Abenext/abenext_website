@@ -1747,6 +1747,14 @@ p { margin: 0; }
 .abx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .abx-two__panel { min-width: 0; }
 .abx-two__panel { border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: clamp(24px, 3vw, 40px); background: var(--surface); box-shadow: var(--shadow-sm); }
+/* Products panel: the same pink surface and travelling border as the hero's service panel */
+.abx-two__panel:first-child { border: 1.5px solid transparent; background:
+	radial-gradient(420px 320px at 100% 0%, rgba(242, 17, 92, .14), transparent 70%) padding-box,
+	linear-gradient(160deg, #FFF9FB 0%, #FDEBF1 100%) padding-box,
+	conic-gradient(from var(--abx-angle), rgba(242, 17, 92, .25), rgba(242, 17, 92, .9), rgba(255, 117, 159, .5), rgba(248, 207, 221, .9), rgba(242, 17, 92, .25)) border-box,
+	#fff; box-shadow: 0 24px 60px rgba(0, 11, 32, .08), 0 6px 18px rgba(194, 13, 73, .08); animation: abx-spin 8s linear infinite; }
+.abx-paused .abx-two__panel:first-child { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .abx-two__panel:first-child { animation: none; } }
 .abx-two__panel:last-child { background: var(--brand-navy); color: var(--white); border-color: var(--brand-navy); }
 .abx-two__panel:last-child .abx-eyebrow, .abx-two__panel:last-child p { color: var(--silver); }
 .abx-two__panel:last-child a, .abx-two__panel:last-child h3 { color: var(--white); }
