@@ -71,7 +71,6 @@
 			<i></i><i></i><i></i><span aria-hidden="true">abenext / <b data-ws-crumb>{{ products[0].name | replace("Abenext ", "") | lower }}</b></span>
 			<em class="abx-ws__sample">Sample data</em>
 			<button type="button" class="abx-ws__pause" data-pause aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="sr-only">Pause animation</span></button>
-			<u class="abx-ws__progress" data-ws-progress aria-hidden="true"></u>
 		</div>
 		<div class="abx-side" role="tablist" aria-label="Abenext products" aria-orientation="vertical">
 			<s class="abx-ws__marker" aria-hidden="true"></s>
@@ -99,6 +98,7 @@
 			</div>
 		</div>
 		{%- endfor %}
+		<u class="abx-ws__progress" data-ws-progress aria-hidden="true"></u>
 	</div>
 </div>
 {%- endmacro -%}
