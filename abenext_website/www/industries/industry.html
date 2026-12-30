@@ -1,20 +1,28 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 {%- from "abenext_website/templates/includes/abx_page.html" import crumbs, link_card, contact_band -%}
-{%- from "abenext_website/templates/includes/abx_sections.html" import related -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, project_flow, related -%}
 {% block abx_content %}
 <section class="abx-phead abx-phead--photo">
 	<div class="abx-container abx-prod__grid">
 		<div>
 			{{ crumbs([("/industries", "Industries"), ("/industries/" + i.slug, i.name)]) }}
 			<p class="abx-eyebrow">Industries</p>
-			<h1>ERPNext for {{ i.name|lower }}</h1>
+			<h1>ERPNext for {{ i.name|lower|replace("fmcg", "FMCG") }}</h1>
 			<p class="abx-lead">{{ i.text }}</p>
 			<div class="abx-hero__ctas"><a class="abx-btn abx-btn--primary" href="/contact?interest=erpnext-implementation"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a></div>
 		</div>
 		{% if i.image in abx_imgs %}<img class="abx-phead__img" src="/assets/abenext_website/images/{{ i.image }}" alt="" width="900" height="380">{% endif %}
 	</div>
 </section>
+{% if projects and projects[0].steps %}
+<section class="abx-section" aria-labelledby="flow-title">
+	<div class="abx-container">
+		{{ section_head("From our project", projects[0].title, projects[0].challenge, "flow-title", ("/work/" + projects[0].slug, "Read the case study")) }}
+		<div class="abx-iflow-wrap" data-reveal>{{ project_flow(projects[0], True) }}</div>
+	</div>
+</section>
+{% endif %}
 {% if projects %}
 <section class="abx-section abx-section--tight">
 	<div class="abx-container">
@@ -32,9 +40,9 @@
 {% endif %}
 <section class="abx-section abx-section--alt">
 	<div class="abx-container">
-		<h2>ERPNext services used in {{ i.name|lower }}</h2>
+		<h2>ERPNext services used in {{ i.name|lower|replace("fmcg", "FMCG") }}</h2>
 		<div class="abx-lgrid">{% for s in services %}{{ link_card("/services/" + s.slug, s.icon, s.name, s.tagline) }}{% endfor %}</div>
-		{% if rel_products or rel_solutions %}<div class="abx-related-grid abx-mt">{{ related("Abenext products for " + i.name|lower, rel_products) }}{{ related("Solutions", rel_solutions) }}</div>{% endif %}
+		{% if rel_products or rel_solutions %}<div class="abx-related-grid abx-mt">{{ related("Abenext products for " + i.name|lower|replace("fmcg", "FMCG"), rel_products) }}{{ related("Solutions", rel_solutions) }}</div>{% endif %}
 		<h2 class="abx-mt">Other industries</h2>
 		<div class="abx-chips">{% for x in others %}<a class="abx-chiplink" href="/industries/{{ x.slug }}">{{ icon(x.icon, 16) }}{{ x.name }}</a>{% endfor %}</div>
 	</div>

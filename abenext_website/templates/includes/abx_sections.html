@@ -65,3 +65,12 @@
 </div>
 {%- endif %}
 {%- endmacro -%}
+
+{#- The steps of a delivered project as a connected line. text=True adds each step's description. -#}
+{%- macro project_flow(p, text=False) -%}
+<ol class="abx-iflow{{ ' abx-iflow--text' if text }}" style="--n:{{ p.steps|length }}">
+	{%- for st in p.steps %}
+	<li style="--k:{{ loop.index0 }}"><span class="abx-iflow__dot" aria-hidden="true">{{ icon(st.icon, 18) }}</span><strong>{{ st.title }}</strong>{% if text and st.text %}<span class="abx-iflow__text">{{ st.text }}</span>{% endif %}</li>
+	{%- endfor %}
+</ol>
+{%- endmacro -%}

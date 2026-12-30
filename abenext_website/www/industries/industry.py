@@ -10,7 +10,7 @@ def get_context(context):
 	i = industry(frappe.form_dict.get("slug") or "")
 	if not i:
 		raise frappe.PageDoesNotExistError
-	base_context(context, f"/industries/{i['slug']}", title=f"ERPNext for {i['name'].lower()} | Abenext", description=i["text"])
+	base_context(context, f"/industries/{i['slug']}", title=f"ERPNext for {i['name'].lower().replace('fmcg', 'FMCG')} | Abenext", description=i["text"])
 	context.i = i
 	context.abx_imgs = existing_images()
 	projects = {p["slug"]: p for p in with_media(context.abx_imgs)}
