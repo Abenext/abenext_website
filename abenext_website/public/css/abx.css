@@ -2078,3 +2078,32 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 	.abx-proc.is-playing .is-now .abx-proc__line s { animation-name: abx-proc-y; }
 }
 .abx-mcta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+
+/* ===== Two logo colours: products are pink, services are navy =====
+   Icons follow the link they sit in, so a product or service looks the same in menus, cards and lists. */
+.abx-btn--navy { background: var(--brand-navy); color: var(--white); border: 1px solid var(--brand-navy); }
+.abx-btn--navy:hover { background: var(--navy-elevated); color: var(--white); }
+.abx-mprod__icon, a[href^="/products/"] .abx-chip-icon { background: linear-gradient(145deg, var(--pink-tint), #fff); box-shadow: inset 0 0 0 1px #F8CFDD; color: var(--pink-deep); }
+.abx-mprod:hover .abx-mprod__icon, a[href^="/products/"]:hover .abx-chip-icon { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); box-shadow: none; color: #fff; }
+a[href^="/services/"] .abx-chip-icon { background: linear-gradient(145deg, var(--navy-elevated), var(--brand-navy)); box-shadow: none; color: var(--pink-soft); }
+a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg, #203556, var(--navy-elevated)); color: #fff; }
+.abx-related a[href^="/services/"] .abx-icon { color: var(--brand-navy); }
+/* Home: the Services tiles sit on navy, like the Services panel at the top */
+#services .abx-caps { background: radial-gradient(620px 380px at 100% 0%, rgba(242, 17, 92, .28), transparent 70%), radial-gradient(520px 340px at 0% 100%, rgba(242, 17, 92, .15), transparent 70%), linear-gradient(160deg, var(--navy-elevated), var(--brand-navy) 70%); }
+#services .abx-caps-wrap { background: conic-gradient(from var(--abx-angle), var(--dark-border), rgba(242, 17, 92, .95), rgba(255, 117, 159, .5), var(--dark-border), var(--dark-border)); box-shadow: 0 24px 60px rgba(0, 11, 32, .22); }
+#services .abx-caps li + li::before { background: rgba(255, 255, 255, .12); }
+#services .abx-caps a, #services .abx-caps a:hover .abx-cap__text strong { color: var(--white); }
+#services .abx-cap__text small { color: #C3CEDC; }
+#services .abx-cap__icon { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); color: var(--pink-soft); }
+#services .abx-caps a:hover, #services .abx-caps a:focus-visible { background: rgba(255, 255, 255, .09); box-shadow: 0 16px 36px rgba(0, 0, 0, .35); }
+#services .abx-caps a:hover .abx-cap__icon, #services .abx-caps a:focus-visible .abx-cap__icon { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); border-color: transparent; color: #fff; }
+#services .abx-caps a:focus-visible { outline-color: var(--white); }
+/* Page headers */
+.abx-area-products .abx-phead { background: radial-gradient(760px 420px at 100% 0%, rgba(242, 17, 92, .16), transparent 68%), linear-gradient(160deg, #FFF9FB, #FDEBF1); border-bottom-color: #F6D5E0; }
+.abx-area-services .abx-phead { background: radial-gradient(760px 420px at 100% 0%, rgba(242, 17, 92, .30), transparent 68%), linear-gradient(160deg, var(--navy-elevated), var(--brand-navy) 70%); border-bottom-color: var(--brand-navy); }
+.abx-area-services .abx-phead .abx-glow { display: none; }
+.abx-area-services .abx-phead h1 { color: var(--white); }
+.abx-area-services .abx-phead .abx-lead, .abx-area-services .abx-phead .abx-eyebrow, .abx-area-services .abx-phead .abx-crumbs, .abx-area-services .abx-phead .abx-crumbs a, .abx-area-services .abx-phead .abx-crumbs span { color: #C3CEDC; }
+.abx-area-services .abx-phead .abx-crumbs a:hover { color: var(--white); }
+.abx-area-services .abx-phead a:focus-visible { outline-color: var(--white); }
+.abx-area-services .abx-tsteps__n { background: var(--brand-navy); color: var(--white); }
