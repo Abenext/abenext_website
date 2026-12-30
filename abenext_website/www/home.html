@@ -56,7 +56,7 @@
 				<p>Licensed per site, with free trials and an open-source edition of Abenext AI.</p>
 				<ul>
 					{%- for p in abx_products %}
-					<li><a href="{{ p.url }}"><i>{{ icon(p.icon, 20) }}</i><span><b>{{ p.name }}</b>{% if loop.first %}<small>{{ p.tagline }}</small>{% endif %}<em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></span>{{ icon("arrow-right", 16) }}</a></li>
+					<li><a href="{{ p.url }}"><i>{{ icon(p.icon, 20) }}</i><span><b>{{ p.name }}</b><em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></span>{{ icon("arrow-right", 16) }}</a></li>
 					{%- endfor %}
 				</ul>
 				<a class="abx-two__more" href="/products"><span>Compare all five products</span>{{ icon("arrow-right", 18) }}</a>
