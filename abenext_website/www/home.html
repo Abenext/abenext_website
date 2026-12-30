@@ -1,7 +1,7 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 {%- from "abenext_website/templates/includes/abx_project.html" import project_detail -%}
-{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, product_cards, icon_cards -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import section_head -%}
 {%- from "abenext_website/templates/includes/abx_workspace.html" import workspace -%}
 {%- from "abenext_website/templates/includes/abx_demos.html" import module_demo -%}
 
@@ -77,18 +77,10 @@
 	</div>
 </section>
 
-<!-- Products -->
-<section class="abx-section abx-section--alt" id="products" aria-labelledby="products-title">
-	<div class="abx-container">
+<!-- Products: every application and its modules, played in turn -->
+<section class="abx-section abx-ai" id="products" aria-labelledby="products-title">
+	<div class="abx-container" id="abenext-ai">
 		{{ section_head("Products", "Five applications. One licence per site.", abx_products_lead, "products-title", ("/pricing", "Plans and prices")) }}
-		{{ product_cards(abx_products, trial_days) }}
-	</div>
-</section>
-
-<!-- Products in action -->
-<section class="abx-section abx-ai" id="abenext-ai" aria-labelledby="ai-title">
-	<div class="abx-container">
-		{{ section_head("Products in action", "See every product at work.", "Every module, one after another. The screens are demonstrations with sample data.", "ai-title", ("/products", "Compare all products")) }}
 		<div class="abx-ai__panel abx-tour" data-tour data-reveal>
 			<div class="abx-mlist">
 				<div class="abx-mlist__top"><span>Products and modules</span><button type="button" class="abx-app__btn" data-tour-toggle aria-pressed="false" hidden><svg class="abx-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path/></svg><span>Pause</span></button></div>
@@ -116,7 +108,10 @@
 							<li>{{ icon("check" if p.available else "clock", 18) }}<span>{{ point }}</span></li>
 							{%- endfor %}
 						</ul>
-						<a class="abx-two__more" href="{{ p.url }}"><span>{% if p.available %}Explore {{ p.name }}{% else %}See what's planned{% endif %}</span>{{ icon("arrow-right", 18) }}</a>
+						<div class="abx-mcta">
+							<a class="abx-two__more" href="{{ p.url }}"><span>{% if p.available %}Explore {{ p.name }}{% else %}See what's planned{% endif %}</span>{{ icon("arrow-right", 18) }}</a>
+							{%- if p.available %}<a class="abx-link" href="/pricing#{{ p.product }}"><span>Plans{% if trial_days %} and free trial{% endif %}</span></a>{% endif %}
+						</div>
 					</div>
 					<div class="abx-tabpanel__demo">{{ module_demo(m.key) }}</div>
 				</div>
