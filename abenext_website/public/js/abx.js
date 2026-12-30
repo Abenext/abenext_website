@@ -170,7 +170,7 @@
 		}
 		function selectLinkedProduct() {
 			var hash = window.location.hash;
-			if (!/^#tab-(bank|watchdog|collections|whatsapp|portal|connect|engage)$/.test(hash)) return;
+			if (!/^#tab-(abenext-ai|connect|engage|crm|studio)$/.test(hash)) return;
 			var linked = tabs.find(function (t) { return "#" + t.id === hash; });
 			if (linked) select(linked);
 		}
@@ -797,7 +797,7 @@
 		}, { passive: true });
 	}
 
-	/* Abenext AI demo screens. The HTML holds the final state; JS replays the story on top of it. */
+	/* Product demo screens. The HTML holds the final state; JS replays the story on top of it. */
 	var demos = {};
 	function typeInto(el, text, speed, timers) {
 		el.textContent = ""; el.classList.add("abx-caret");
@@ -813,6 +813,8 @@
 		var kind = app.dataset.demo, timers = [], btn = $("[data-demo-toggle]", app);
 		var rows = $$("[data-row]", app), meter = $("[data-meter]", app), count = $("[data-count]", app);
 		rows.forEach(function (r) { var em = $("[data-status]", r); em.dataset.cls = em.className.replace("abx-st abx-st--", ""); });
+		var done = rows.filter(function (r) { return $("[data-status]", r).dataset.cls !== "rev"; }).length;
+		var matching = kind === "bank" || kind === "connect"; /* rows matched one by one; the rest need a person */
 		var typer = $("[data-type]", app), fullText = typer ? typer.textContent.trim() : "";
 		var flowChoices = $$("[data-flow-choice]", app), flowScenes = $$("[data-flow-scene]", app);
 		var flowKey = flowChoices.length ? flowChoices[0].dataset.flowChoice : "";
@@ -858,8 +860,8 @@
 				r.classList.remove("is-scan", "is-run"); var m = $("[data-match]", r); if (m) m.classList.remove("is-hidden");
 				if (kind === "audit" && em.dataset.cls === "rev") r.classList.add("is-flag");
 			});
-			if (meter) meter.style.width = kind === "bank" ? "80%" : "100%";
-			if (count) count.textContent = kind === "bank" ? "4" : String(rows.length);
+			if (meter) meter.style.width = matching ? (done / rows.length * 100) + "%" : "100%";
+			if (count) count.textContent = String(matching ? done : rows.length);
 			$$(".is-hidden", app).forEach(function (h) { h.classList.remove("is-hidden"); });
 			if (typer) { typer.textContent = fullText; typer.classList.remove("abx-caret"); }
 			if (flowChoices.length) selectFlow(flowKey, false);
@@ -869,20 +871,20 @@
 			if (!canAnimate) { finish(); return; }
 			if (flowChoices.length && kind !== "portal") { playFlows(flowChoices[0].dataset.flowChoice, true); return; }
 			var resolved = 0;
-			if (kind === "bank") {
+			if (matching) {
 				rows.forEach(function (r) { r.classList.remove("is-scan"); $("[data-match]", r).classList.add("is-hidden"); setStatus($("[data-status]", r), "wait", "Waiting"); });
 				meter.style.width = "0%"; count.textContent = "0";
 				rows.forEach(function (r, i) {
-					var t = 300 + i * 750;
+					var t = 200 + i * 480;
 					at(t, function () { rows.forEach(function (x) { x.classList.remove("is-scan"); }); r.classList.add("is-scan"); setStatus($("[data-status]", r), "wait", "Matching"); });
-					at(t + 420, function () {
+					at(t + 280, function () {
 						$("[data-match]", r).classList.remove("is-hidden");
 						var em = $("[data-status]", r); setStatus(em, em.dataset.cls, em.dataset.final);
 						if (em.dataset.cls !== "rev") { resolved++; count.textContent = String(resolved); }
 						meter.style.width = ((i + 1) / rows.length * 100) + "%";
 					});
 				});
-				at(300 + rows.length * 750 + 200, function () { rows.forEach(function (x) { x.classList.remove("is-scan"); }); meter.style.width = "80%"; });
+				at(200 + rows.length * 480 + 150, function () { rows.forEach(function (x) { x.classList.remove("is-scan"); }); meter.style.width = (done / rows.length * 100) + "%"; });
 			} else if (kind === "audit") {
 				var ex = $("[data-explain]", app); ex.classList.add("is-hidden"); typer.textContent = "";
 				rows.forEach(function (r) { r.classList.remove("is-flag"); r.classList.add("is-run"); setStatus($("[data-status]", r), "wait", "Checking"); });
@@ -912,18 +914,14 @@
 					});
 				});
 				at(450 + portalRows.length * 700, function () { output.classList.remove("is-hidden"); typeInto(typer, fullText, 18, timers); if (preview) preview.classList.remove("abx-stage-wait"); if (flowChoices.length) playFlows(flowChoices[0].dataset.flowChoice, false); });
-			} else if (["whatsapp", "connect", "engage"].indexOf(kind) !== -1) {
-				var stages = $$("[data-stage]", app);
-				stages.forEach(function (el) { el.classList.add("abx-stage-wait"); });
-				if (typer) { typer.textContent = ""; typer.classList.remove("abx-caret"); }
+			} else if (app.classList.contains("abx-play")) {
+				var steps = $$("[data-step]", app), last = 0;
+				steps.forEach(function (el) { el.classList.add("abx-stage-wait"); last = Math.max(last, +el.dataset.step); });
+				typer.textContent = ""; typer.classList.remove("abx-caret");
 				app.classList.add("abx-demo-playing");
-				stages.forEach(function (el, i) {
-					at(180 + i * (kind === "connect" ? 440 : 650), function () { el.classList.remove("abx-stage-wait"); });
-				});
-				at(250 + stages.length * (kind === "connect" ? 440 : 650), function () {
-					app.classList.remove("abx-demo-playing");
-					if (typer) typeInto(typer, fullText, 20, timers);
-				});
+				steps.forEach(function (el) { at(150 + el.dataset.step * 420, function () { el.classList.remove("abx-stage-wait"); }); });
+				at(150 + last * 420 + 250, function () { typeInto(typer, fullText, 14, timers); });
+				at(150 + last * 420 + 400 + fullText.length * 14, function () { app.classList.remove("abx-demo-playing"); });
 			} else if (kind === "collections") {
 				var invs = $$("[data-inv]", app), mail = $("[data-mail]", app);
 				invs.forEach(function (x) { x.classList.remove("is-sel"); }); mail.classList.add("is-hidden"); typer.textContent = "";
@@ -937,9 +935,18 @@
 		return { play: play, finish: finish, stop: stop };
 	}
 	$$("[data-demo]").forEach(function (app) { demos[app.dataset.demo] = makeDemo(app); });
+	/* Abenext AI has three tools: each button shows its own screen */
+	$$("[data-demo-pick]").forEach(function (b) {
+		b.addEventListener("click", function () {
+			var panel = b.closest("[role=tabpanel]");
+			$$("[data-demo-pick]", panel).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+			$$("[data-demo]", panel).forEach(function (a) { a.hidden = a.dataset.demo !== b.dataset.demoPick; demos[a.dataset.demo].finish(); });
+			demos[b.dataset.demoPick].play();
+		});
+	});
 	if (canAnimate) {
 		function playIn(panel) {
-			var app = panel && $("[data-demo]", panel);
+			var app = panel && $("[data-demo]:not([hidden])", panel);
 			Object.keys(demos).forEach(function (k) { demos[k].finish(); });
 			if (app && demos[app.dataset.demo]) demos[app.dataset.demo].play();
 		}
@@ -947,7 +954,7 @@
 			t.addEventListener("click", function () { playIn(doc.getElementById(t.getAttribute("aria-controls"))); });
 			t.addEventListener("keyup", function (e) { if (/Arrow|Home|End/.test(e.key)) playIn($("#abenext-ai [role=tabpanel]:not([hidden])")); });
 		});
-		window.addEventListener("hashchange", function () { if (/^#tab-(bank|watchdog|collections|whatsapp|portal|connect|engage)$/.test(window.location.hash)) playIn($("#abenext-ai [role=tabpanel]:not([hidden])")); });
+		window.addEventListener("hashchange", function () { if (/^#tab-(abenext-ai|connect|engage|crm|studio)$/.test(window.location.hash)) playIn($("#abenext-ai [role=tabpanel]:not([hidden])")); });
 		var aiSec = $("#abenext-ai");
 		if (aiSec) {
 			var aio = new IntersectionObserver(function (en) {
