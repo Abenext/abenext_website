@@ -814,7 +814,7 @@
 		var rows = $$("[data-row]", app), meter = $("[data-meter]", app), count = $("[data-count]", app);
 		rows.forEach(function (r) { var em = $("[data-status]", r); em.dataset.cls = em.className.replace("abx-st abx-st--", ""); });
 		var done = rows.filter(function (r) { return $("[data-status]", r).dataset.cls !== "rev"; }).length;
-		var matching = kind === "bank" || kind === "connect"; /* rows matched one by one; the rest need a person */
+		var matching = !!$("[data-match]", app); /* rows matched one by one; the rest need a person */
 		var typer = $("[data-type]", app), fullText = typer ? typer.textContent.trim() : "";
 		var flowChoices = $$("[data-flow-choice]", app), flowScenes = $$("[data-flow-scene]", app);
 		var flowKey = flowChoices.length ? flowChoices[0].dataset.flowChoice : "";
@@ -935,32 +935,27 @@
 		return { play: play, finish: finish, stop: stop };
 	}
 	$$("[data-demo]").forEach(function (app) { demos[app.dataset.demo] = makeDemo(app); });
-	/* Abenext AI has three tools: each button shows its own screen */
-	$$("[data-demo-pick]").forEach(function (b) {
-		b.addEventListener("click", function () {
-			var panel = b.closest("[role=tabpanel]");
-			$$("[data-demo-pick]", panel).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-			$$("[data-demo]", panel).forEach(function (a) { a.hidden = a.dataset.demo !== b.dataset.demoPick; demos[a.dataset.demo].finish(); });
-			demos[b.dataset.demoPick].play();
-		});
-	});
 	if (canAnimate) {
-		function playIn(panel) {
-			var app = panel && $("[data-demo]:not([hidden])", panel);
-			Object.keys(demos).forEach(function (k) { demos[k].finish(); });
-			if (app && demos[app.dataset.demo]) demos[app.dataset.demo].play();
-		}
-		$$("#abenext-ai [role=tab]").forEach(function (t) {
-			t.addEventListener("click", function () { playIn(doc.getElementById(t.getAttribute("aria-controls"))); });
-			t.addEventListener("keyup", function (e) { if (/Arrow|Home|End/.test(e.key)) playIn($("#abenext-ai [role=tabpanel]:not([hidden])")); });
-		});
-		window.addEventListener("hashchange", function () { if (/^#tab-(abenext-ai|connect|engage|crm|studio)$/.test(window.location.hash)) playIn($("#abenext-ai [role=tabpanel]:not([hidden])")); });
+		/* Play the demo on screen: the open module of the open product */
 		var aiSec = $("#abenext-ai");
+		function playOpen() {
+			var open = null;
+			$$("[data-demo]", aiSec).forEach(function (app) {
+				demos[app.dataset.demo].finish();
+				if (app.offsetParent) open = app;
+			});
+			if (open) demos[open.dataset.demo].play();
+		}
 		if (aiSec) {
+			$$("[role=tab]", aiSec).forEach(function (t) {
+				t.addEventListener("click", playOpen);
+				t.addEventListener("keyup", function (e) { if (/Arrow|Home|End/.test(e.key)) playOpen(); });
+			});
+			window.addEventListener("hashchange", function () { if (/^#tab-(abenext-ai|connect|engage|crm|studio)$/.test(window.location.hash)) playOpen(); });
 			var aio = new IntersectionObserver(function (en) {
 				if (!en[0].isIntersecting) return; aio.disconnect();
-				playIn($("[role=tabpanel]:not([hidden])", aiSec));
-			}, { threshold: 0.3 });
+				playOpen();
+			}, { threshold: 0.2 });
 			aio.observe(aiSec);
 		}
 	}

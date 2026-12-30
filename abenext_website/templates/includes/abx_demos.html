@@ -1,4 +1,5 @@
-{#- Home page "Products in action": one animated demonstration per product, sample data only.
+{#- Home page "Products in action": one animated demonstration per product module, sample data only.
+    module_demo(key) takes the key from PRODUCT_MODULES in site_content.py.
     The HTML holds each final state; makeDemo() in abx.js replays the story. Rows: data-row, data-match, data-status.
     Step demos: data-step is the order an element appears in. -#}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
@@ -8,7 +9,7 @@
 	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
 {%- endmacro -%}
 
-{%- macro ai_demos() -%}
+{%- macro bank_demo() -%}
 <div class="abx-app" data-demo="bank" aria-label="Demonstration of bank reconciliation with sample data">
 	<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Bank Reconciliation · Current account statement</span>
 	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
@@ -43,7 +44,10 @@
 	</div>
 	<p class="abx-app__note">Demonstration · sample data. Nothing is posted until your team approves it.</p>
 </div>
-<div class="abx-app" data-demo="audit" hidden aria-label="Demonstration of audit checks with sample data">
+{%- endmacro -%}
+
+{%- macro audit_demo() -%}
+<div class="abx-app" data-demo="audit" aria-label="Demonstration of audit checks with sample data">
 	<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Audit Watchdog · Daily checks</span>
 	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
 	<div class="abx-app__body">
@@ -60,7 +64,10 @@
 	</div>
 	<p class="abx-app__note">Demonstration · sample data. 13 checks run every day, with a morning report by email.</p>
 </div>
-<div class="abx-app" data-demo="collections" hidden aria-label="Demonstration of a payment reminder draft with sample data">
+{%- endmacro -%}
+
+{%- macro collections_demo() -%}
+<div class="abx-app" data-demo="collections" aria-label="Demonstration of a payment reminder draft with sample data">
 	<div class="abx-app__bar"><i></i><i></i><i></i><span class="abx-app__title">Collections Agent · Overdue invoices</span>
 	<span class="abx-app__ctrl"><button type="button" class="abx-app__btn" data-demo-toggle hidden>{{ icon("refresh-cw", 13) }}<span>Replay</span></button></span></div>
 	<div class="abx-app__body abx-co">
@@ -80,31 +87,98 @@
 </div>
 {%- endmacro -%}
 
-{%- macro connect_demo() -%}
-<div class="abx-app" data-demo="connect" aria-label="Demonstration of document review in Abenext Connect with sample data">
-	{{ bar("Connect · Document review") }}
+{#- Rows checked one by one. rows: icon, title, small, reference, note, status, class (ok, sug, or rev = needs a person) -#}
+{%- macro rows_demo(key, label, title, tool, done, unit, heads, rows, note) -%}
+<div class="abx-app" data-demo="{{ key }}" role="group" aria-label="{{ label }} with sample data">
+	{{ bar(title) }}
 	<div class="abx-app__body">
-		<div class="abx-app__tool"><span>Example Traders</span><span class="abx-meter"><i data-meter style="width:80%"></i></span><span><b data-count>4</b>/5 checked</span></div>
-		<div class="abx-bk__head"><span>Document</span><span>Details checked</span><span>Status</span></div>
-		{%- for src, ic, doc, ref, note, status, cls in [
-			["Email", "inbox", "Vendor bill", "BILL-1042", "Vendor and account filled", "Approved", "ok"],
-			["WhatsApp", "message-circle", "Sales invoice", "SI-0318", "Lines add up to the total", "Approved", "ok"],
-			["ShareFile", "layers", "Bank statement", "42 rows", "Closing balance agrees", "Approved", "ok"],
-			["Portal", "users", "Card statement", "18 rows", "Ready for a second person", "Pending approval", "sug"],
-			["Email", "inbox", "Vendor bill", "", "Date is missing", "Needs review", "rev"]] %}
+		<div class="abx-app__tool"><span>{{ tool }}</span><span class="abx-meter"><i data-meter style="width:{{ (done / (rows | length) * 100) | round | int }}%"></i></span><span><b data-count>{{ done }}</b>/{{ rows | length }} {{ unit }}</span></div>
+		<div class="abx-bk__head">{% for h in heads %}<span>{{ h }}</span>{% endfor %}</div>
+		{%- for ic, name, small, ref, text, status, cls in rows %}
 		<div class="abx-bk__row" data-row>
-			<div class="abx-bk__line abx-bk__line--doc"><i>{{ icon(ic, 15) }}</i><span>{{ doc }}</span><small>{{ src }}</small></div>
-			<div class="abx-bk__match{% if not ref %} is-none{% endif %}" data-match>{% if ref %}<b>{{ ref }}</b>{% endif %}<small>{{ note }}</small></div>
+			<div class="abx-bk__line abx-bk__line--doc"><i>{{ icon(ic, 15) }}</i><span>{{ name }}</span><small>{{ small }}</small></div>
+			<div class="abx-bk__match{% if not ref %} is-none{% endif %}" data-match>{% if ref %}<b>{{ ref }}</b>{% endif %}<small>{{ text }}</small></div>
 			<em class="abx-st abx-st--{{ cls }}" data-status data-final="{{ status }}">{{ status }}</em>
 		</div>
 		{%- endfor %}
 	</div>
-	<p class="abx-app__note">Demonstration · sample data. Approving a document doesn't post it to QuickBooks.</p>
+	<p class="abx-app__note">{{ note }}</p>
+</div>
+{%- endmacro -%}
+
+{%- macro typed(ic, title, small, text, step) -%}
+<div class="abx-au__explain" data-step="{{ step }}"><div class="abx-au__explain-head">{{ icon(ic, 15) }}<b>{{ title }}</b><small>{{ small }}</small></div><p data-type>{{ text }}</p></div>
+{%- endmacro -%}
+
+{#- Cards that appear in order, then a typed summary. cards: icon, title, small, status, class -#}
+{%- macro cards_demo(key, label, title, cards, box_icon, box_title, box_small, text, note) -%}
+<div class="abx-app abx-play" data-demo="{{ key }}" role="group" aria-label="{{ label }} with sample data">
+	{{ bar(title) }}
+	<div class="abx-app__body">
+		<ol class="abx-flowlist">
+			{%- for ic, name, small, status, cls in cards %}
+			<li data-step="{{ loop.index0 }}"><i>{{ icon(ic, 17) }}</i><span><b>{{ name }}</b><small>{{ small }}</small></span><em class="abx-st abx-st--{{ cls }}">{{ status }}</em></li>
+			{%- endfor %}
+		</ol>
+		{{ typed(box_icon, box_title, box_small, text, cards | length) }}
+	</div>
+	<p class="abx-app__note">{{ note }}</p>
+</div>
+{%- endmacro -%}
+
+{%- macro messages_demo() -%}
+<div class="abx-app abx-play" data-demo="connect-messages" role="group" aria-label="Demonstration of the message inbox in Abenext Connect with sample data">
+	{{ bar("Connect · Messages") }}
+	<div class="abx-app__body abx-en">
+		<div class="abx-en__call" data-step="0"><span class="abx-en__who">{{ icon("message-circle", 18) }}</span><div><b>WhatsApp conversation</b><small>Example Traders</small></div></div>
+		<p class="abx-en__msg" data-step="1"><b>Client</b>Here's our electricity bill for November.</p>
+		<p class="abx-en__msg abx-en__file" data-step="2">{{ icon("file-text", 18) }}<span><b>electricity-bill.pdf</b>Attachment received</span></p>
+		<p class="abx-en__note" data-step="3">{{ icon("shield-check", 14) }}<span>Provider signature checked</span></p>
+		<p class="abx-en__msg is-caller" data-step="4"><b>Your team's reply</b>Thank you, we have it. We'll let you know if anything is missing.</p>
+		<div class="abx-au__explain" data-step="5"><div class="abx-au__explain-head">{{ icon("send", 15) }}<b>Reply outbox</b><em class="abx-st abx-st--ok">Delivered</em></div><p data-type>Consent is on record, and your team checked the reply before it was sent.</p></div>
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. We switch on live messages with you, after checks on your server.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro knowledge_demo() -%}
+<div class="abx-app abx-play" data-demo="engage-knowledge" role="group" aria-label="Demonstration of the Engage Knowledge Base with sample data">
+	{{ bar("Engage · Knowledge chat") }}
+	<div class="abx-app__body abx-en">
+		<p class="abx-en__msg is-caller" data-step="0"><b>Question</b>Do you deliver on Saturdays?</p>
+		<p class="abx-en__note" data-step="1">{{ icon("search", 14) }}<span>Searching sources marked Ready</span></p>
+		<ol class="abx-flowlist">
+			<li data-step="2"><i>{{ icon("file-text", 17) }}</i><span><b>Business policies</b><small>Document text</small></span><em class="abx-st abx-st--mute">No match</em></li>
+			<li data-step="3"><i>{{ icon("package", 17) }}</i><span><b>Products and services</b><small>Document text</small></span><em class="abx-st abx-st--mute">No match</em></li>
+			<li data-step="4" class="is-hit"><i>{{ icon("circle-check", 17) }}</i><span><b>Delivery days</b><small>FAQ</small></span><em class="abx-st abx-st--ok">FAQ match</em></li>
+		</ol>
+		{{ typed("message-circle", "Answer", "Source: Delivery days", "Yes. We deliver Monday to Saturday, between 9 am and 6 pm.", 5) }}
+	</div>
+	<p class="abx-app__note">Demonstration · sample data. The chat shows your own approved text. It never makes up an answer.</p>
+</div>
+{%- endmacro -%}
+
+{%- macro themes_demo() -%}
+<div class="abx-app abx-play" data-demo="studio-themes" role="group" aria-label="Preview of themes in Abenext Studio with sample content">
+	{{ bar("Studio · Theme") }}
+	<div class="abx-app__body">
+		<div class="abx-th">
+			<div class="abx-th__set" data-step="0"><small>Colours</small><div class="abx-th__sw"><i style="background:#0F5C4A"></i><i style="background:#F2B544"></i><i style="background:#12241F"></i><i style="background:#F4F8F6"></i></div></div>
+			<div class="abx-th__set" data-step="1"><small>Fonts</small><b>Aa</b><span>Heading and body</span></div>
+			<div class="abx-th__view" data-step="2"><b>Example Stores</b><p>Fresh stock, every week.</p><u>Contact us</u></div>
+		</div>
+		<ol class="abx-flowlist">
+			<li data-step="3"><i>{{ icon("check", 17) }}</i><span><b>Green on light</b><small>Headings</small></span><em class="abx-st abx-st--ok">Easy to read</em></li>
+			<li data-step="4"><i>{{ icon("triangle-alert", 17) }}</i><span><b>White on yellow</b><small>Button text</small></span><em class="abx-st abx-st--rev">Low contrast</em></li>
+		</ol>
+		{{ typed("pencil-ruler", "Contrast check", "Before you publish", "White text on this yellow is hard to read. Use the dark colour for the text instead.", 5) }}
+	</div>
+	<p class="abx-app__note">Preview · sample content. Abenext Studio is in development.</p>
 </div>
 {%- endmacro -%}
 
 {%- macro engage_demo() -%}
-<div class="abx-app abx-play" data-demo="engage" aria-label="Demonstration of an AI call in Abenext Engage with sample data">
+<div class="abx-app abx-play" data-demo="engage-calls" aria-label="Demonstration of an AI call in Abenext Engage with sample data">
 	{{ bar("Engage · Call with Example Foods") }}
 	<div class="abx-app__body abx-en">
 		<div class="abx-en__call" data-step="0"><span class="abx-en__who">{{ icon("headset", 18) }}</span><div><b>Outgoing AI call</b><small>Payment follow-up</small></div><span class="abx-en__wave" aria-hidden="true">{% for h in [30, 60, 90, 50, 100, 70, 40, 80, 55, 95, 45, 65, 35] %}<i style="height:{{ h }}%;--d:{{ loop.index0 * 90 }}ms"></i>{% endfor %}</span></div>
@@ -122,7 +196,7 @@
 {%- endmacro -%}
 
 {%- macro crm_demo() -%}
-<div class="abx-app abx-play" data-demo="crm" aria-label="Preview of the Abenext CRM pipeline with sample data">
+<div class="abx-app abx-play" data-demo="crm-pipeline" aria-label="Preview of the Abenext CRM pipeline with sample data">
 	{{ bar("CRM · Sales pipeline") }}
 	<div class="abx-app__body">
 		<div class="abx-crm">
@@ -146,7 +220,7 @@
 {%- endmacro -%}
 
 {%- macro studio_demo() -%}
-<div class="abx-app abx-play" data-demo="studio" aria-label="Preview of building a page in Abenext Studio with sample content">
+<div class="abx-app abx-play" data-demo="studio-pages" aria-label="Preview of building a page in Abenext Studio with sample content">
 	{{ bar("Studio · Home page") }}
 	<div class="abx-app__body abx-sb">
 		<ol class="abx-sb__list">
@@ -170,6 +244,62 @@
 </div>
 {%- endmacro -%}
 
-{%- macro product_demo(slug) -%}
-{%- if slug == "abenext-ai" %}{{ ai_demos() }}{% elif slug == "connect" %}{{ connect_demo() }}{% elif slug == "engage" %}{{ engage_demo() }}{% elif slug == "crm" %}{{ crm_demo() }}{% elif slug == "studio" %}{{ studio_demo() }}{% endif -%}
+{%- macro module_demo(key) -%}
+{%- set demo_note = "Demonstration · sample data. " -%}
+{%- set crm_note = "Preview · sample data. Abenext CRM is in development." -%}
+{%- if key == "bank" %}{{ bank_demo() }}
+{%- elif key == "audit" %}{{ audit_demo() }}
+{%- elif key == "collections" %}{{ collections_demo() }}
+{%- elif key == "connect-documents" %}{{ rows_demo(key, "Demonstration of document review in Abenext Connect", "Connect · Document review", "Example Traders", 4, "checked", ["Document", "Details checked", "Status"], [
+	["inbox", "Vendor bill", "Email", "BILL-1042", "Vendor and account filled", "Approved", "ok"],
+	["message-circle", "Sales invoice", "WhatsApp", "SI-0318", "Lines add up to the total", "Approved", "ok"],
+	["layers", "Bank statement", "ShareFile", "42 rows", "Closing balance agrees", "Approved", "ok"],
+	["users", "Card statement", "Portal", "18 rows", "With the reviewer", "Pending approval", "sug"],
+	["inbox", "Vendor bill", "Email", "", "Date is missing", "Needs review", "rev"]], demo_note ~ "Approving a document doesn't post it to QuickBooks.") }}
+{%- elif key == "connect-quickbooks" %}{{ rows_demo(key, "Demonstration of comparing records with QuickBooks in Abenext Connect", "Connect · QuickBooks records", "Names compared", 4, "settled", ["Your record", "In QuickBooks", "Result"], [
+	["users", "Example Traders", "Customer", "Example Traders", "Same name", "Linked", "ok"],
+	["truck", "Example Supplies", "Vendor", "Example Supplies", "Same name", "Linked", "ok"],
+	["landmark", "Bank charges", "Account", "Bank charges", "Same name", "Linked", "ok"],
+	["package", "Packing box", "Item", "Packing box, large", "Changed in QuickBooks", "Name adopted", "sug"],
+	["users", "Example Foods", "Customer", "Example Foods Ltd", "Changed on both sides", "Conflict", "rev"]], demo_note ~ "Nothing is deleted on either side.") }}
+{%- elif key == "connect-messages" %}{{ messages_demo() }}
+{%- elif key == "connect-portal" %}{{ cards_demo(key, "Demonstration of the Abenext Connect client portal", "Client portal · Example Traders", [
+	["send", "Bank statement for November", "Due 5 December", "Requested", "sug"],
+	["download", "statement-november.pdf", "Uploaded by the client", "Submitted", "sug"],
+	["shield-check", "Virus screening", "Before your team opens it", "Passed", "ok"],
+	["circle-check", "Request answered", "In the client's folder", "Received", "ok"]], "users", "Shared with the client", "Folder: Reports", "The approved October report is ready. The client can view it or download it from the portal.", demo_note ~ "We switch on client uploads with you, after checks on your server.") }}
+{%- elif key == "engage-calls" %}{{ engage_demo() }}
+{%- elif key == "engage-reviews" %}{{ rows_demo(key, "Demonstration of call reviews in Abenext Engage", "Engage · Call reviews", "This week", 4, "settled", ["Call", "Review notes", "Outcome"], [
+	["headset", "Example Foods", "Outgoing", "Payment", "Will pay on Thursday", "Commitment", "ok"],
+	["headset", "Example Metals", "Incoming", "Delivery", "Date confirmed", "Reached", "ok"],
+	["headset", "Example Mills", "Outgoing", "Payment", "No reply to the call", "No answer", "sug"],
+	["headset", "Example Textiles", "Outgoing", "Price list", "Not needed this month", "Declined", "sug"],
+	["headset", "Example Stores", "Incoming", "Quote", "Wants a new quote", "Follow-up", "rev"]], demo_note ~ "Your team writes or checks each review.") }}
+{%- elif key == "engage-followups" %}{{ rows_demo(key, "Demonstration of follow-ups in Abenext Engage", "Engage · Follow-ups", "This week", 4, "closed", ["Follow-up", "Due", "Status"], [
+	["file-text", "Send new quote", "Example Stores", "Mon 10:00", "Asia/Karachi", "Completed", "ok"],
+	["truck", "Confirm delivery", "Example Metals", "Tue 12:30", "Asia/Karachi", "Completed", "ok"],
+	["calendar", "Agree a meeting", "Example Traders", "Wed 15:00", "Asia/Karachi", "Completed", "ok"],
+	["tag", "Share price list", "Example Textiles", "Thu 11:00", "Asia/Karachi", "Cancelled", "sug"],
+	["headset", "Payment callback", "Example Foods", "Fri 10:00", "Asia/Karachi", "Pending", "rev"]], demo_note ~ "Your team closes each follow-up when it's done.") }}
+{%- elif key == "engage-knowledge" %}{{ knowledge_demo() }}
+{%- elif key == "crm-contacts" %}{{ cards_demo(key, "Preview of organizations and contacts in Abenext CRM", "CRM · Example Traders", [
+	["building-2", "Example Traders", "Organization", "Active", "ok"],
+	["users", "Purchase manager", "Contact at Example Traders", "Main contact", "sug"],
+	["users", "Accounts officer", "Contact at Example Traders", "Contact", "sug"],
+	["calendar", "Meeting on Monday", "Activity", "Done", "ok"]], "file-text", "Latest note", "Example Traders", "They want a quote for two more warehouses. Call the purchase manager on Tuesday.", crm_note) }}
+{%- elif key == "crm-leads" %}{{ rows_demo(key, "Preview of leads in Abenext CRM", "CRM · Leads", "New this week", 4, "handled", ["Lead", "Next step", "Status"], [
+	["globe", "Example Stores", "Website", "Opportunity", "Needs confirmed", "Converted", "ok"],
+	["mail", "Example Metals", "Email", "Opportunity", "Quote requested", "Converted", "ok"],
+	["users", "Example Mills", "Referral", "Meeting", "Monday morning", "Contacted", "sug"],
+	["headset", "Example Foods", "Phone call", "Call back", "Wednesday", "Contacted", "sug"],
+	["globe", "Example Textiles", "Website", "", "Nobody assigned yet", "New", "rev"]], crm_note) }}
+{%- elif key == "crm-pipeline" %}{{ crm_demo() }}
+{%- elif key == "studio-pages" %}{{ studio_demo() }}
+{%- elif key == "studio-themes" %}{{ themes_demo() }}
+{%- elif key == "studio-publish" %}{{ cards_demo(key, "Preview of publishing in Abenext Studio", "Studio · Versions", [
+	["file-text", "Version 3", "New services page", "Earlier", "mute"],
+	["file-text", "Version 4", "Opening hours updated", "Earlier", "mute"],
+	["search", "Version 5, preview", "New home page banner", "Checked", "sug"],
+	["rocket", "Version 5", "Published to your website", "Live", "ok"]], "refresh-cw", "Rollback", "One step", "The banner isn't right? Go back to version 4 and your website shows it again.", "Preview · sample content. Abenext Studio is in development.") }}
+{%- endif -%}
 {%- endmacro -%}
