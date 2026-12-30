@@ -1779,34 +1779,6 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 @media (max-width: 760px) { .abx-two__panel ul { grid-auto-rows: auto; } }
 @media (prefers-reduced-motion: reduce) { .abx-two__panel { animation: none; } .abx-two__panel li a:hover, .abx-two__panel li a:hover i, .abx-two__panel li a:focus-visible, .abx-two__panel li a:focus-visible i { transform: none; } }
 
-/* Product cards */
-.abx-pcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
-.abx-pcard { position: relative; overflow: hidden; grid-column: span 2; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #F6D5E0; border-radius: 20px; background: radial-gradient(300px 220px at 100% 0%, rgba(242, 17, 92, .10), transparent 70%), var(--surface); box-shadow: 0 10px 28px rgba(0, 11, 32, .05); }
-.abx-pcard:nth-child(4), .abx-pcard:nth-child(5) { grid-column: span 3; }
-/* Same hover language as the Services tiles: lift, a pink line sweeps in, the icon fills */
-.abx-pcard::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--pink-deep), var(--brand-pink), var(--pink-soft)); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-entrance); }
-.abx-pcard:hover::before, .abx-pcard:focus-within::before { transform: scaleX(1); }
-.abx-pcard, .abx-motion-ready .abx-pcard[data-reveal="visible"] { transition: opacity var(--duration-reveal) var(--ease-entrance), transform 400ms var(--ease-entrance), box-shadow var(--duration-ui), border-color var(--duration-ui); }
-.abx-pcard:hover, .abx-motion-ready .abx-pcard[data-reveal="visible"]:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(194, 13, 73, .15); border-color: var(--pink-soft); }
-.abx-pcard header { display: flex; align-items: center; gap: 14px; }
-.abx-pcard__icon { flex: none; width: 56px; height: 56px; border-radius: 17px; display: grid; place-items: center; background: linear-gradient(145deg, var(--pink-tint), #fff); border: 1px solid #F8CFDD; color: var(--pink-deep); transition: transform 500ms var(--ease-entrance), background var(--duration-ui), color var(--duration-ui), border-color var(--duration-ui), box-shadow var(--duration-ui); }
-.abx-pcard:hover .abx-pcard__icon, .abx-pcard:focus-within .abx-pcard__icon { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); border-color: transparent; color: #fff; transform: rotate(-8deg) scale(1.06); box-shadow: 0 12px 26px rgba(242, 17, 92, .35); }
-.abx-pcard h3 { margin: 0; font: 700 20px/26px var(--font-heading); }
-.abx-pcard h3 a { color: inherit; text-decoration: none; }
-.abx-pcard h3 a::after { content: ""; position: absolute; inset: 0; }
-.abx-pcard em { display: flex; align-items: center; gap: 6px; margin-top: 2px; font: 500 13px/18px var(--font-body); }
-.abx-pcard em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.abx-pcard em.is-live { color: var(--success); }
-.abx-pcard em.is-dev { color: var(--warning); }
-.abx-pcard p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 23px; }
-.abx-pcard__caps { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid #F9E1E9; display: grid; gap: 9px; font-size: 14px; line-height: 20px; }
-.abx-pcard__caps li { display: flex; gap: 10px; align-items: flex-start; }
-.abx-pcard__caps .abx-icon { box-sizing: border-box; width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: var(--pink-tint); color: var(--pink-deep); stroke-width: 3; flex: none; }
-.abx-pcard footer { margin-top: auto; padding-top: 4px; position: relative; z-index: 1; }
-.abx-pcard footer .abx-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--pink-tint); color: var(--pink-deep); font-size: 14px; text-decoration: none; transition: background var(--duration-ui), color var(--duration-ui); }
-.abx-pcard:hover footer .abx-link, .abx-pcard footer .abx-link:focus-visible { background: var(--pink-deep); color: #fff; }
-#products { background: radial-gradient(700px 420px at 100% 0%, rgba(242, 17, 92, .08), transparent 65%), radial-gradient(620px 420px at 0% 100%, rgba(242, 17, 92, .06), transparent 65%), var(--background-alt); }
-
 /* Icon cards */
 .abx-icards { display: grid; gap: 16px; }
 .abx-icards--1 { grid-template-columns: 1fr; } .abx-icards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1867,9 +1839,6 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 .abx-related .abx-icon { width: 18px; height: 18px; color: var(--pink-deep); flex: none; }
 
 @media (max-width: 1080px) {
-	.abx-pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.abx-pcard, .abx-pcard:nth-child(4), .abx-pcard:nth-child(5) { grid-column: auto; }
-	.abx-pcard:first-child { grid-column: 1 / -1; }
 	.abx-icards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.abx-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1878,13 +1847,12 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 }
 @media (max-width: 760px) {
 	.abx-two, .abx-problems, .abx-screens, .abx-icards--2, .abx-icards--3 { grid-template-columns: 1fr; }
-	.abx-pcards, .abx-icards--4, .abx-flow { grid-template-columns: 1fr; }
+	.abx-icards--4, .abx-flow { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.abx-ws__progress.is-running, .abx-menu.is-open .abx-mprod { animation: none; }
 	.abx-ws__marker, .abx-ws .abx-side button { transition: none; }
-	.abx-pcard:hover, .abx-motion-ready .abx-pcard[data-reveal="visible"]:hover, .abx-pcard:hover .abx-pcard__icon, .abx-pcard:focus-within .abx-pcard__icon, .abx-icard:hover, .abx-mprod:hover { transform: none; }
-	.abx-pcard::before { transition: none; }
+	.abx-icard:hover, .abx-mprod:hover { transform: none; }
 }
 @media (max-width: 560px) {
 	.abx-ws.abx-stage { aspect-ratio: auto; }
@@ -2108,3 +2076,4 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 	.abx-proc.is-playing .is-now .abx-proc__line u { animation-name: abx-fill-y; }
 	.abx-proc.is-playing .is-now .abx-proc__line s { animation-name: abx-proc-y; }
 }
+.abx-mcta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
