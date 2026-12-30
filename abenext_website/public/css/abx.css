@@ -1656,7 +1656,7 @@ p { margin: 0; }
 .abx-ws__pause[hidden] { display: none; }
 .abx-ws__pause:hover { background: var(--cloud); color: var(--text-primary); }
 .abx-ws__pause svg { width: 14px; height: 14px; }
-.abx-ws__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--pink-soft), var(--brand-pink)); transform: scaleX(0); transform-origin: left; }
+.abx-ws__progress { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--pink-soft), var(--brand-pink)); transform: scaleX(0); transform-origin: left; }
 .abx-ws__progress.is-running { animation: abx-fill 2.6s linear forwards; }
 .abx-ws.is-held .abx-ws__progress, .abx-paused .abx-ws__progress { animation-play-state: paused; }
 .abx-ws .abx-side { position: relative; padding: 14px 10px; gap: 6px; border-right: 0; background: radial-gradient(260px 200px at 0% 100%, rgba(242, 17, 92, .28), transparent 70%), linear-gradient(180deg, var(--navy-elevated), var(--brand-navy)); }
