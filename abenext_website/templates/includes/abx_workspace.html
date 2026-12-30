@@ -1,66 +1,100 @@
-{#- Home page hero: an illustrative ERPNext workspace. Six module tabs, sample data only.
-    The HTML holds the final state; abx.js adds the tabs' autoplay, count-up and drawing on top. -#}
+{#- Home page hero: Abenext's own products as tabs, each with an illustrative screen. Sample data only.
+    Names, icons, links and release status come from site_data.products(). The HTML holds the final state;
+    abx.js adds autoplay, count-up and drawing. Elements with data-a animate in, data-d is the delay in ms. -#}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
-{%- set modules = [
-	{"key": "accounting", "label": "Accounting", "icon": "landmark", "title": "Accounts overview", "chart": "bars", "caption": "Income by month", "data": [38, 52, 44, 66, 58, 78, 70, 92],
-	 "kpis": [["Receivables", "PKR 4.2M"], ["Payables", "PKR 2.7M"], ["Cash", "PKR 1.9M"]],
-	 "rows": [["Sales Invoice", "Example Traders", "Paid", "ok"], ["Sales Invoice", "Example Foods", "Overdue", "rev"]]},
-	{"key": "selling", "label": "Selling", "icon": "cart", "title": "Sales overview", "chart": "line", "caption": "Orders by week", "line": "M0 88 C 30 84, 45 66, 75 68 S 120 80, 150 56 S 195 34, 225 42 S 270 30, 300 12",
-	 "kpis": [["Open orders", "36"], ["To deliver", "14"], ["This month", "PKR 6.8M"]],
-	 "rows": [["Sales Order", "Example Traders", "To Deliver", "rev"], ["Delivery Note", "Example Stores", "Completed", "ok"]]},
-	{"key": "buying", "label": "Buying", "icon": "receipt-text", "title": "Purchase overview", "chart": "levels", "caption": "Received against order", "levels": [["Packing material", 100], ["Raw material", 72], ["Spare parts", 45]],
-	 "kpis": [["Open orders", "18"], ["To receive", "7"], ["To bill", "PKR 1.3M"]],
-	 "rows": [["Purchase Order", "Example Supplies", "To Receive", "rev"], ["Purchase Receipt", "Example Metals", "Completed", "ok"]]},
-	{"key": "stock", "label": "Stock", "icon": "package", "title": "Stock overview", "chart": "bars", "caption": "Stock in and out by week", "data": [64, 48, 72, 60, 58, 66, 86, 54],
-	 "kpis": [["Items", "1,248"], ["Warehouses", "5"], ["Stock value", "PKR 9.4M"]],
-	 "rows": [["Stock Entry", "Material Transfer", "Submitted", "ok"], ["Material Request", "Main Store", "Pending", "rev"]]},
-	{"key": "manufacturing", "label": "Manufacturing", "icon": "factory", "title": "Production overview", "chart": "levels", "caption": "Work order progress", "levels": [["Cutting", 100], ["Assembly", 68], ["Packing", 34]],
-	 "kpis": [["Work orders", "12"], ["In process", "5"], ["Completed", "7"]],
-	 "rows": [["Work Order", "Finished item A", "In Process", "rev"], ["Work Order", "Finished item B", "Completed", "ok"]]},
-	{"key": "hr", "label": "HR", "icon": "users", "title": "People overview", "chart": "line", "caption": "Attendance this month", "line": "M0 40 C 30 36, 45 24, 75 28 S 120 50, 150 34 S 195 18, 225 24 S 270 26, 300 14",
-	 "kpis": [["Employees", "84"], ["Present today", "79"], ["On leave", "5"]],
-	 "rows": [["Leave Application", "Two days", "Approved", "ok"], ["Expense Claim", "Travel", "Pending", "rev"]]},
-] -%}
-{%- macro workspace() -%}
+{%- set screens = {
+	"abenext-ai": {
+		"kpis": [["Lines read", "48"], ["Matched", "46"], ["To review", "2"]],
+		"rows": [["Audit Watchdog", "Nightly checks", "Done", "ok"], ["Collections Agent", "Reminder drafted", "Review", "rev"]]},
+	"connect": {
+		"kpis": [["Documents", "24"], ["Approved", "18"], ["To review", "6"]],
+		"rows": [["Vendor bill", "Example Supplies", "Approved", "ok"], ["Bank statement", "Example Traders", "To review", "rev"]]},
+	"engage": {
+		"kpis": [["Calls", "32"], ["Reached", "24"], ["Follow-ups", "9"]],
+		"rows": [["Call review", "Example Foods", "Reviewed", "ok"], ["Follow-up", "Payment on Thursday", "Scheduled", "rev"]]},
+	"crm": {
+		"kpis": [["Organizations", "42"], ["Leads", "18"], ["Opportunities", "9"]],
+		"rows": [["Lead", "Example Stores", "Converted", "ok"], ["Activity", "Call back tomorrow", "Planned", "rev"]]},
+	"studio": {
+		"kpis": [["Pages", "8"], ["Collections", "3"], ["Versions", "5"]],
+		"rows": [["Home page", "Version 5", "Published", "ok"], ["Services page", "Version 2", "Draft", "rev"]]},
+} -%}
+
+{%- macro visual(slug) -%}
+{%- if slug == "abenext-ai" -%}
+<div class="abx-ws__head"><small>Bank statement</small><small>ERPNext entry</small></div>
+<ul class="abx-ws__match">
+	{%- for a, b, ok in [["Transfer 45,000", "Payment Entry", 1], ["Cheque 18,500", "Payment Entry", 1], ["Charges 350", "Journal Entry", 0]] %}
+	<li{% if not ok %} class="is-review"{% endif %}><span data-a="left" data-d="{{ loop.index0 * 160 }}">{{ a }}</span><i><u data-a="grow" data-d="{{ 420 + loop.index0 * 260 }}"></u><b data-a="pop" data-d="{{ 760 + loop.index0 * 260 }}">{{ icon("check" if ok else "search", 11) }}</b></i><span data-a="right" data-d="{{ 80 + loop.index0 * 160 }}">{{ b }}</span></li>
+	{%- endfor %}
+</ul>
+{%- elif slug == "connect" -%}
+<div class="abx-ws__flow">
+	<ul>{% for n, ic in [["QuickBooks", "book-open"], ["WhatsApp", "message-circle"], ["Email", "inbox"]] %}<li data-a="left" data-d="{{ loop.index0 * 120 }}">{{ icon(ic, 14) }}<span>{{ n }}</span></li>{% endfor %}</ul>
+	<svg viewBox="0 0 60 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" data-a="draw" data-d="380" d="M0 16 C 34 16, 26 50, 60 50"/><path pathLength="1" data-a="draw" data-d="480" d="M0 50 H60"/><path pathLength="1" data-a="draw" data-d="580" d="M0 84 C 34 84, 26 50, 60 50"/></svg>
+	<strong data-a="pop" data-d="780">{{ icon("layers", 22) }}</strong>
+	<svg viewBox="0 0 60 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" data-a="draw" data-d="980" d="M0 50 C 34 50, 26 16, 60 16"/><path pathLength="1" data-a="draw" data-d="1080" d="M0 50 H60"/><path pathLength="1" data-a="draw" data-d="1180" d="M0 50 C 34 50, 26 84, 60 84"/></svg>
+	<ul>{% for n, ic in [["Review", "search"], ["Approval", "circle-check"], ["Portal", "users"]] %}<li data-a="right" data-d="{{ 1280 + loop.index0 * 120 }}">{{ icon(ic, 14) }}<span>{{ n }}</span></li>{% endfor %}</ul>
+</div>
+{%- elif slug == "engage" -%}
+<div class="abx-ws__call">
+	<div class="abx-ws__wave" aria-hidden="true">{% for h in [22, 40, 64, 34, 78, 52, 90, 60, 36, 70, 96, 58, 30, 66, 84, 46, 72, 38, 56, 26, 48, 74, 42, 20] %}<i data-a="wave" data-d="{{ loop.index0 * 45 }}" style="height:{{ h }}%"></i>{% endfor %}</div>
+	<p data-a="left" data-d="500"><b>AI agent</b> When can we expect the payment?</p>
+	<p class="is-caller" data-a="right" data-d="1100"><b>Customer</b> On Thursday.</p>
+</div>
+{%- elif slug == "crm" -%}
+<div class="abx-ws__board">
+	{%- for stage, cards in [["New", ["Example Stores", "Example Mills"]], ["Qualified", ["Example Traders", "Example Foods"]], ["Proposal", ["Example Metals"]]] %}
+	{%- set o = loop.index0 %}
+	<div><small>{{ stage }}</small>{% for c in cards %}<span data-a="up" data-d="{{ o * 200 + loop.index0 * 130 }}">{{ c }}<i></i></span>{% endfor %}</div>
+	{%- endfor %}
+</div>
+{%- elif slug == "studio" -%}
+<div class="abx-ws__site" aria-hidden="true">
+	<div class="abx-ws__page">
+		<div class="is-nav" data-a="up" data-d="0"><b></b><i></i><i></i><i></i></div>
+		<div class="is-hero" data-a="up" data-d="240"><span><b></b><i></i><u></u></span><em></em></div>
+		<div class="is-cards" data-a="up" data-d="480"><i></i><i></i><i></i></div>
+	</div>
+	<ul><li data-a="right" data-d="720">Template</li><li data-a="right" data-d="860">Theme</li><li data-a="right" data-d="1000">Menus</li><li data-a="right" data-d="1140">Publish</li></ul>
+</div>
+{%- endif -%}
+{%- endmacro -%}
+
+{%- set captions = {"abenext-ai": "", "connect": "One reviewed workspace", "engage": "Call in progress", "crm": "Sales pipeline", "studio": "Website builder"} -%}
+
+{%- macro workspace(products) -%}
 <div class="abx-stage abx-ws" data-ws>
 	<span class="abx-ws__plate" data-depth="8" aria-hidden="true"></span>
-	<div class="abx-win abx-win--main" role="group" aria-label="Sample ERPNext workspace">
+	<div class="abx-win abx-win--main" role="group" aria-label="Abenext products, sample screens">
 		<div class="abx-win__bar">
-			<i></i><i></i><i></i><span aria-hidden="true">erp / <b data-ws-crumb>accounting</b></span>
+			<i></i><i></i><i></i><span aria-hidden="true">abenext / <b data-ws-crumb>{{ products[0].name | replace("Abenext ", "") | lower }}</b></span>
 			<em class="abx-ws__sample">Sample data</em>
 			<button type="button" class="abx-ws__pause" data-pause aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="sr-only">Pause animation</span></button>
 			<u class="abx-ws__progress" data-ws-progress aria-hidden="true"></u>
 		</div>
-		<div class="abx-side" role="tablist" aria-label="ERPNext modules" aria-orientation="vertical">
+		<div class="abx-side" role="tablist" aria-label="Abenext products" aria-orientation="vertical">
 			<s class="abx-ws__marker" aria-hidden="true"></s>
-			{%- for m in modules %}
-			<button type="button" role="tab" id="ws-tab-{{ m.key }}" aria-controls="ws-{{ m.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ icon(m.icon, 15) }}<span>{{ m.label }}</span></button>
+			{%- for p in products %}
+			<button type="button" role="tab" id="ws-tab-{{ p.slug }}" aria-controls="ws-{{ p.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-crumb="{{ p.name | replace('Abenext ', '') | lower }}"{% if not loop.first %} tabindex="-1"{% endif %}><i>{{ icon(p.icon, 16) }}</i><span><b>{{ p.name }}</b><small class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</small></span></button>
 			{%- endfor %}
 		</div>
-		{%- for m in modules %}
-		<div class="abx-main" role="tabpanel" id="ws-{{ m.key }}" aria-labelledby="ws-tab-{{ m.key }}"{% if not loop.first %} hidden{% endif %}>
-			<p class="abx-ws__title">{{ m.title }}</p>
+		{%- for p in products %}
+		{%- set s = screens[p.slug] %}
+		<div class="abx-main" role="tabpanel" id="ws-{{ p.slug }}" aria-labelledby="ws-tab-{{ p.slug }}"{% if not loop.first %} hidden{% endif %}>
+			<div class="abx-ws__top"><p class="abx-ws__title">{{ p.name }}</p><a href="{{ p.url }}" aria-label="Explore {{ p.name }}"><span>Explore</span>{{ icon("arrow-right", 14) }}</a></div>
 			<div class="abx-kpis">
-				{%- for k in m.kpis %}
-				<div class="abx-kpi"><small>{{ k[0] }}</small><b data-num>{{ k[1] }}</b></div>
+				{%- for k in s.kpis %}
+				<div class="abx-kpi" data-a="up" data-d="{{ loop.index0 * 70 }}"><small>{{ k[0] }}</small><b data-num>{{ k[1] }}</b></div>
 				{%- endfor %}
 			</div>
 			<div class="abx-ws__chart">
-				<small>{{ m.caption }}</small>
-				{%- if m.chart == "bars" %}
-				<div class="abx-chart" aria-hidden="true">{% for h in m.data %}<i style="height:{{ h }}%"></i>{% endfor %}</div>
-				{%- elif m.chart == "line" %}
-				<svg class="abx-ws__line" viewBox="0 0 300 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-					<path class="abx-ws__area" d="{{ m.line }} V100 H0 Z"/>
-					<path class="abx-ws__stroke" d="{{ m.line }}" vector-effect="non-scaling-stroke"/>
-				</svg>
-				{%- else %}
-				<ul class="abx-ws__levels">{% for l in m.levels %}<li><span>{{ l[0] }}</span><b>{{ l[1] }}%</b><i aria-hidden="true"><u style="width:{{ l[1] }}%"></u></i></li>{% endfor %}</ul>
-				{%- endif %}
+				{%- if captions[p.slug] %}<small>{{ captions[p.slug] }}</small>{% endif %}
+				{{ visual(p.slug) }}
 			</div>
 			<div class="abx-ws__rows">
-				{%- for r in m.rows %}
-				<div class="abx-row"><span><b>{{ r[0] }}</b> {{ r[1] }}</span><em class="{{ r[3] }}">{{ r[2] }}</em></div>
+				{%- for r in s.rows %}
+				<div class="abx-row" data-a="right" data-d="{{ 900 + loop.index0 * 160 }}"><span><b>{{ r[0] }}</b> {{ r[1] }}</span><em class="{{ r[3] }}">{{ r[2] }}</em></div>
 				{%- endfor %}
 			</div>
 		</div>

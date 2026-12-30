@@ -683,7 +683,7 @@
 		if (pauseBtn) pauseBtn.hidden = false;
 	}
 
-	/* Hero workspace: module tabs. Autoplay follows the progress line, so pausing the line pauses the tour. */
+	/* Hero workspace: product tabs. Autoplay follows the progress line, so pausing the line pauses the tour. */
 	(function () {
 		var ws = $("[data-ws]"); if (!ws) return;
 		var tabs = $$("[role=tab]", ws), panels = $$("[role=tabpanel]", ws), side = $("[role=tablist]", ws);
@@ -715,17 +715,19 @@
 				raf = requestAnimationFrame(step);
 			})();
 		}
+		/* data-a names the entrance, data-d its delay; the HTML and CSS hold the final state */
+		var moves = {
+			up: [[{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], 480],
+			left: [[{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }], 480],
+			right: [[{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }], 480],
+			pop: [[{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], 360],
+			grow: [[{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 420],
+			draw: [[{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 600],
+			wave: [[{ transform: "scaleY(.15)" }, { transform: "scaleY(1)" }, { transform: "scaleY(.4)" }, { transform: "scaleY(.9)" }, { transform: "scaleY(.3)" }, { transform: "scaleY(1)" }], 3200]
+		};
 		function play(panel, first) {
 			var d = first ? 450 : 60;
-			if (!first) run(panel, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], 420);
-			$$(".abx-kpi", panel).forEach(function (el, i) { run(el, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 450, d + i * 70); });
-			$$(".abx-chart i", panel).forEach(function (el, i) { run(el, [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], 650, d + 150 + i * 60); });
-			$$(".abx-ws__levels u", panel).forEach(function (el, i) { run(el, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 800, d + 150 + i * 110); });
-			$$(".abx-ws__line", panel).forEach(function (el) { run(el, [{ clipPath: "inset(-10% 100% -10% 0)" }, { clipPath: "inset(-10% -2% -10% 0)" }], 1300, d + 150); });
-			$$(".abx-row", panel).forEach(function (el, i) {
-				run(el, [{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }], 480, d + 650 + i * 140);
-				run($("em", el), [{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], 320, d + 1000 + i * 140);
-			});
+			$$("[data-a]", panel).forEach(function (el) { var m = moves[el.dataset.a]; if (m) run(el, m[0], m[1], d + (+el.dataset.d || 0)); });
 			count($$("[data-num]", panel));
 		}
 		function restart() { if (!canAnimate) return; bar.classList.remove("is-running"); void bar.offsetWidth; bar.classList.add("is-running"); }
@@ -734,12 +736,12 @@
 			$$("[data-num]", panels[cur]).forEach(function (el) { if (el.dataset.final) el.textContent = el.dataset.final; });
 			cur = n;
 			tabs.forEach(function (t, i) { t.setAttribute("aria-selected", i === n ? "true" : "false"); t.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; });
-			crumb.textContent = tabs[n].textContent.trim().toLowerCase();
+			crumb.textContent = tabs[n].dataset.crumb;
 			place();
 			if (canAnimate && panels[n].animate) play(panels[n], first);
 			restart();
 		}
-		/* Choosing a module stops the tour; the play button starts it again */
+		/* Choosing a product stops the tour; the play button starts it again */
 		function choose(n) { if (canAnimate && !paused && pauseBtn) pauseBtn.click(); select(n); }
 		tabs.forEach(function (t, i) {
 			t.addEventListener("click", function () { choose(i); });
