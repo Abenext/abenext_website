@@ -30,35 +30,6 @@
 			</div>
 			{{ workspace(abx_products) }}
 		</div>
-		<div class="abx-caps-wrap" data-reveal>
-			<ul class="abx-caps" aria-label="ERPNext services">
-				<li style="--k:0"><a href="/services/erpnext-implementation">
-					<span class="abx-cap__icon">{{ icon("layers", 30) }}</span>
-					<span class="abx-cap__text"><strong>ERPNext implementation</strong><small>From plan to go-live</small></span>
-					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
-				</a></li>
-				<li style="--k:1"><a href="/services/erpnext-customization">
-					<span class="abx-cap__icon">{{ icon("settings-2", 30) }}</span>
-					<span class="abx-cap__text"><strong>Customization</strong><small>Fitted to how you work</small></span>
-					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
-				</a></li>
-				<li style="--k:2"><a href="/services/frappe-development">
-					<span class="abx-cap__icon">{{ icon("code", 30) }}</span>
-					<span class="abx-cap__text"><strong>Frappe development</strong><small>Custom apps, maintained</small></span>
-					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
-				</a></li>
-				<li style="--k:3"><a href="/services/fbr-e-invoicing">
-					<span class="abx-cap__icon">{{ icon("receipt-text", 30) }}</span>
-					<span class="abx-cap__text"><strong>FBR digital invoicing</strong><small>Invoices posted to FBR</small></span>
-					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
-				</a></li>
-				<li style="--k:4"><a href="/services/cloud-hosting">
-					<span class="abx-cap__icon">{{ icon("cloud", 30) }}</span>
-					<span class="abx-cap__text"><strong>Cloud hosting</strong><small>Managed, backed up</small></span>
-					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
-				</a></li>
-			</ul>
-		</div>
 	</div>
 	<svg class="abx-divider" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
 		<defs>
@@ -246,10 +217,16 @@
 <section class="abx-section" id="services" aria-labelledby="services-title">
 	<div class="abx-container">
 		{{ section_head("Services", "ERPNext services, from first workshop to daily support.", "The people who plan your system also build, host and support it.", "services-title", ("/services", "All ERPNext services")) }}
-		<div class="abx-sgroups">
-			{%- for label, items in abx_nav.service_groups %}
-			<div><h3 class="abx-sgroups__h">{{ label }}</h3>{{ icon_cards(items, 2) }}</div>
-			{%- endfor %}
+		<div class="abx-caps-wrap" data-reveal>
+			<ul class="abx-caps">
+				{%- for label, items in abx_nav.service_groups %}{% for s in items %}
+				<li><a href="{{ s.url }}">
+					<span class="abx-cap__icon">{{ icon(s.icon, 30) }}</span>
+					<span class="abx-cap__text"><strong>{{ s.name }}</strong><small>{{ s.text }}</small></span>
+					<span class="abx-cap__go">{{ icon("arrow-right", 16) }}</span>
+				</a></li>
+				{%- endfor %}{% endfor %}
+			</ul>
 		</div>
 	</div>
 </section>

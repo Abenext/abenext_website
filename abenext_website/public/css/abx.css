@@ -139,12 +139,6 @@ p { margin: 0; }
 .abx-hero .abx-lead { margin-bottom: 36px; }
 .abx-hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 .abx-hero__path { inset: -6% -4% auto auto; width: 58%; height: 82%; }
-.abx-caps { position: relative; z-index: 1; }
-.abx-caps { list-style: none; margin: 48px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.abx-caps a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text-primary); font: 500 13px/18px var(--font-body); padding: 6px; border-radius: var(--radius-md); }
-.abx-caps .abx-icon { width: 24px; height: 24px; color: var(--pink-deep); transition: transform var(--duration-fast) var(--ease-standard); }
-.abx-caps a:hover .abx-icon { transform: translateY(-2px); }
-.abx-caps a:hover span { color: var(--pink-deep); }
 
 /* Hero workspace (illustrative product UI) */
 .abx-stage { position: relative; aspect-ratio: 16 / 12.2; min-height: 0; }
@@ -182,12 +176,10 @@ p { margin: 0; }
 
 @media (max-width: 960px) {
 	.abx-hero__grid { grid-template-columns: 1fr; }
-	.abx-caps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
 	.abx-stage { aspect-ratio: 16 / 13; max-width: 640px; }
 	.abx-hero__path { display: none; }
 }
 @media (max-width: 560px) {
-	.abx-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.abx-win--main { inset: 0 0 16% 0; grid-template-columns: 1fr; }
 	.abx-side { display: none; }
 	.abx-win--chip { display: none; }
@@ -468,12 +460,14 @@ p { margin: 0; }
 
 /* Service highlights: centred floating panel with a glowing border */
 @property --abx-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-.abx-caps-wrap { position: relative; z-index: 2; max-width: 1120px; margin: clamp(40px, 5vw, 64px) auto 0; padding: 1.5px; border-radius: 28px;
+.abx-caps-wrap { position: relative; z-index: 2; padding: 1.5px; border-radius: 28px;
 	background: conic-gradient(from var(--abx-angle), rgba(242, 17, 92, .15), rgba(242, 17, 92, .9), rgba(255, 117, 159, .5), rgba(226, 232, 240, .9), rgba(242, 17, 92, .15));
 	box-shadow: 0 24px 60px rgba(0, 11, 32, .10), 0 6px 18px rgba(194, 13, 73, .08); animation: abx-spin 8s linear infinite; }
 @keyframes abx-spin { to { --abx-angle: 360deg; } }
-.abx-caps { margin: 0; padding: 10px; border: 0; border-radius: 27px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.abx-caps { list-style: none; margin: 0; padding: 10px; border: 0; border-radius: 27px; background: radial-gradient(520px 320px at 100% 0%, rgba(242, 17, 92, .07), transparent 70%), #fff; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .abx-caps li { position: relative; }
+.abx-caps li:nth-child(2) { --k: 1; } .abx-caps li:nth-child(3) { --k: 2; } .abx-caps li:nth-child(4) { --k: 3; } .abx-caps li:nth-child(5) { --k: 4; } .abx-caps li:nth-child(6) { --k: 5; } .abx-caps li:nth-child(7) { --k: 6; } .abx-caps li:nth-child(8) { --k: 7; }
+.abx-caps li:nth-child(4n + 1)::before { display: none; }
 .abx-caps li + li::before { content: ""; position: absolute; left: -3px; top: 22%; bottom: 22%; width: 1px; background: var(--cloud); }
 .abx-caps a { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 26px 14px 24px; border-radius: 20px; color: var(--text-primary); text-decoration: none; transition: background var(--duration-ui), transform 400ms var(--ease-entrance), box-shadow var(--duration-ui); }
 .abx-caps a:hover, .abx-caps a:focus-visible { background: linear-gradient(180deg, #fff, var(--pink-tint)); transform: translateY(-6px); box-shadow: 0 16px 36px rgba(194, 13, 73, .14); }
@@ -492,19 +486,13 @@ p { margin: 0; }
 @keyframes abx-rise { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
 .abx-paused .abx-caps-wrap, .abx-paused .abx-cap__icon::after { animation-play-state: paused !important; }
 @media (max-width: 960px) {
-	.abx-caps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.abx-caps li:nth-child(4)::before { display: none; }
-	.abx-cap__go { display: none; }
-}
-@media (max-width: 560px) {
-	.abx-caps { grid-template-columns: 1fr 1fr; }
-	.abx-caps li::before { display: none; }
-	.abx-caps li:last-child { grid-column: 1 / -1; }
-	.abx-caps a { padding: 20px 10px; }
-	.abx-cap__icon { width: 58px; height: 58px; }
+	.abx-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.abx-caps li:nth-child(2n + 1)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.abx-caps-wrap, .abx-cap__icon::after, .abx-caps li { animation: none !important; }
+	.abx-caps-wrap, .abx-cap__icon::after, .abx-caps li, .abx-caps a:hover .abx-icon { animation: none !important; }
+	.abx-caps a, .abx-caps a:hover, .abx-caps a:hover .abx-cap__icon, .abx-caps a:focus-visible .abx-cap__icon { transform: none; transition: none; }
+	.abx-caps a::before { transition: none; }
 }
 
 /* Hero bottom: curved Next Path divider instead of a strip */
@@ -518,6 +506,23 @@ p { margin: 0; }
 .abx-caps a { padding: 26px 14px 26px; }
 .abx-cap__go { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; }
 .abx-caps .abx-cap__go .abx-icon { width: 14px; height: 14px; }
+/* Hover: the tile lifts, a pink line sweeps in, the icon fills and its glyph pops */
+.abx-caps a { overflow: hidden; }
+.abx-caps a::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--pink-deep), var(--brand-pink), var(--pink-soft)); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-entrance); }
+.abx-caps a:hover::before, .abx-caps a:focus-visible::before { transform: scaleX(1); }
+.abx-caps a:hover .abx-cap__icon .abx-icon { animation: abx-glyph 520ms var(--ease-entrance); }
+@keyframes abx-glyph { 0% { transform: scale(.6); opacity: .3; } 100% { transform: none; opacity: 1; } }
+.abx-caps:hover li:not(:hover) .abx-cap__icon { opacity: .6; }
+.abx-cap__icon { transition: transform 500ms var(--ease-entrance), opacity var(--duration-ui), background var(--duration-ui), color var(--duration-ui), border-color var(--duration-ui), box-shadow var(--duration-ui); }
+@media (max-width: 560px) {
+	.abx-caps { grid-template-columns: minmax(0, 1fr); padding: 6px; gap: 2px; }
+	.abx-caps li::before { display: none; }
+	.abx-caps a { flex-direction: row; text-align: left; padding: 14px 12px; }
+	.abx-cap__icon { flex: none; width: 52px; height: 52px; border-radius: 16px; }
+	.abx-caps .abx-cap__icon .abx-icon { width: 24px; height: 24px; }
+	.abx-cap__go { display: none; }
+}
+@media (hover: none) { .abx-cap__go { display: none; } }
 
 /* Industries: light photo cards */
 .abx-ind-section { background: radial-gradient(700px 400px at 0% 0%, rgba(242, 17, 92, .08), transparent 60%), linear-gradient(180deg, #FFF8FA, #fff 40%); overflow: hidden; }
@@ -1797,8 +1802,6 @@ p { margin: 0; }
 .abx-icard strong { font: 700 17px/24px var(--font-heading); margin-top: 6px; }
 .abx-icard span:not(.abx-chip-icon) { color: var(--text-secondary); font-size: 15px; line-height: 22px; }
 .abx-icard small { color: var(--text-secondary); }
-.abx-sgroups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.abx-sgroups__h { font: 600 13px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 14px; }
 
 /* Problems, steps, flow, FAQ, related */
 .abx-problems { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1860,7 +1863,7 @@ p { margin: 0; }
 	.abx-ws__plate { inset: 5% -2% -1% 6%; }
 }
 @media (max-width: 760px) {
-	.abx-two, .abx-sgroups, .abx-problems, .abx-screens, .abx-icards--2, .abx-icards--3 { grid-template-columns: 1fr; }
+	.abx-two, .abx-problems, .abx-screens, .abx-icards--2, .abx-icards--3 { grid-template-columns: 1fr; }
 	.abx-pcards, .abx-icards--4, .abx-flow { grid-template-columns: 1fr; }
 	.abx-two__panel ul { grid-template-columns: 1fr; }
 }
