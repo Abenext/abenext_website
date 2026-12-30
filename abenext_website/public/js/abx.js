@@ -49,12 +49,15 @@
 	function drawPaths() {
 		$$(".abx-path path").forEach(function (p) {
 			if (!canAnimate || !p.getTotalLength) return;
-			var len = p.getTotalLength();
+			/* Strokes don't scale with the SVG, so on wide screens the dash must cover the drawn length */
+			var m = p.getScreenCTM(), len = p.getTotalLength() * (m ? Math.max(1, m.a, m.d) : 1);
 			p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
 			var obs = new IntersectionObserver(function (en) {
 				if (!en[0].isIntersecting) return; obs.disconnect();
-				p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+				var draw = p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
 					{ duration: 1400, easing: "cubic-bezier(0.16,1,0.3,1)", fill: "forwards", delay: +(p.dataset.delay || 0) });
+				/* Drawn: drop the dash so the line stays whole when the window is resized */
+				draw.onfinish = function () { p.style.strokeDasharray = p.style.strokeDashoffset = ""; draw.cancel(); };
 			}, { threshold: 0.05 });
 			obs.observe(p);
 		});
