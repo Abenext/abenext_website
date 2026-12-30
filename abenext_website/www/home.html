@@ -50,19 +50,27 @@
 	<div class="abx-container">
 		<h2 id="two-title" class="sr-only">Two ways we help</h2>
 		<div class="abx-two">
-			<div class="abx-two__panel" data-reveal>
+			<div class="abx-two__panel abx-two__panel--products" data-reveal>
 				<p class="abx-eyebrow">Products</p>
 				<h3>Five applications for Frappe and ERPNext</h3>
 				<p>Licensed per site, with free trials and an open-source edition of Abenext AI.</p>
-				<ul>{% for p in abx_products %}<li><a href="{{ p.url }}">{{ icon(p.icon, 18) }}<span>{{ p.name }}</span>{{ status_tag(p.available) }}</a></li>{% endfor %}</ul>
-				<a class="abx-link" href="/products"><span>Compare all five products</span>{{ icon("arrow-right", 18) }}</a>
+				<ul>
+					{%- for p in abx_products %}
+					<li><a href="{{ p.url }}"><i>{{ icon(p.icon, 20) }}</i><span><b>{{ p.name }}</b>{% if loop.first %}<small>{{ p.tagline }}</small>{% endif %}<em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></span>{{ icon("arrow-right", 16) }}</a></li>
+					{%- endfor %}
+				</ul>
+				<a class="abx-two__more" href="/products"><span>Compare all five products</span>{{ icon("arrow-right", 18) }}</a>
 			</div>
-			<div class="abx-two__panel" data-reveal>
+			<div class="abx-two__panel abx-two__panel--services" data-reveal>
 				<p class="abx-eyebrow">Services</p>
 				<h3>ERPNext implementation to support</h3>
 				<p>One team plans, builds, connects, hosts and supports your system.</p>
-				<ul>{% for s in abx_services %}<li><a href="/services/{{ s.slug }}">{{ icon(s.icon, 18) }}<span>{{ s.name }}</span></a></li>{% endfor %}</ul>
-				<a class="abx-link" href="/services"><span>All ERPNext services</span>{{ icon("arrow-right", 18) }}</a>
+				<ul>
+					{%- for s in abx_services %}
+					<li><a href="/services/{{ s.slug }}"><i>{{ icon(s.icon, 18) }}</i><span><b>{{ s.name }}</b></span>{{ icon("arrow-right", 16) }}</a></li>
+					{%- endfor %}
+				</ul>
+				<a class="abx-two__more" href="/services"><span>All ERPNext services</span>{{ icon("arrow-right", 18) }}</a>
 			</div>
 		</div>
 	</div>
