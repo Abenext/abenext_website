@@ -238,21 +238,6 @@ p { margin: 0; }
 @media (max-width: 560px) { .abx-industries { grid-template-columns: 1fr; } }
 
 /* Approach timeline */
-.abx-timeline { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin: 0; padding: 40px 0 0; }
-.abx-timeline__track { position: absolute; top: 11px; left: 12px; right: 12px; height: 2px; background: var(--cloud); border-radius: 2px; overflow: hidden; }
-.abx-timeline__fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--pink-deep), var(--brand-pink)); transform: scaleX(var(--progress, 1)); transform-origin: left; }
-.abx-step { position: relative; }
-.abx-step::before { content: ""; position: absolute; top: -37px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--white); border: 2px solid var(--cloud); transition: border-color var(--duration-ui), background var(--duration-ui), box-shadow var(--duration-ui); }
-.abx-step.is-on::before { border-color: var(--pink-deep); background: var(--pink-deep); box-shadow: 0 0 0 5px var(--pink-tint); }
-.abx-step b { display: block; font: 500 12px/1 var(--font-mono); color: var(--pink-deep); margin-bottom: 10px; }
-.abx-step h3 { font-size: 20px; line-height: 28px; margin-bottom: 8px; }
-.abx-step p { color: var(--text-secondary); font-size: 15px; line-height: 24px; }
-@media (max-width: 900px) {
-	.abx-timeline { grid-template-columns: 1fr; padding: 0 0 0 40px; gap: 32px; }
-	.abx-timeline__track { top: 4px; bottom: 4px; left: 9px; right: auto; width: 2px; height: auto; }
-	.abx-timeline__fill { transform: scaleY(var(--progress, 1)); transform-origin: top; }
-	.abx-step::before { top: 4px; left: -40px; }
-}
 
 /* Why Abenext */
 .abx-why { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -387,7 +372,6 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 @keyframes abx-marquee { to { transform: translateX(-50%); } }
 
 /* Solutions: dotted frost backdrop, dark feature card */
-#solutions { background: radial-gradient(rgba(0, 11, 32, .09) 1px, transparent 1px) 0 0 / 22px 22px, var(--frost); }
 .abx-card--feature { background: radial-gradient(520px 320px at 100% 0%, rgba(242, 17, 92, .35), transparent 65%), linear-gradient(160deg, var(--navy-elevated), var(--brand-navy)); border-color: var(--dark-border); color: var(--white); }
 .abx-card--feature h3 { color: var(--white); }
 .abx-card--feature p, .abx-card--feature .abx-ticks li { color: #D5DDE8; }
@@ -418,13 +402,6 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 
 /* Approach: pink mist band with step cards */
 #approach { background: linear-gradient(180deg, var(--white), var(--pink-tint) 60%, var(--white)); }
-.abx-step { background: var(--white); border: 1px solid #F6D3DF; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); transition: transform var(--duration-ui) var(--ease-standard), box-shadow var(--duration-ui); }
-.abx-step:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(194, 13, 73, .12); }
-.abx-step::before { top: -41px; left: 18px; }
-.abx-step b { font: 800 30px/1 var(--font-heading); color: transparent; -webkit-text-stroke: 1.2px var(--pink-deep); margin-bottom: 14px; }
-.abx-step.is-on b { color: var(--pink-deep); -webkit-text-stroke: 0; transition: color 500ms var(--ease-standard); }
-.abx-timeline__track { top: 9px; }
-@media (max-width: 900px) { .abx-step::before { top: 22px; left: -40px; } }
 
 /* Why Abenext: frost with image panel */
 .abx-why__media { position: relative; margin-top: 32px; border-radius: var(--radius-2xl); overflow: hidden; aspect-ratio: 4 / 3; background: var(--fallback); box-shadow: var(--shadow-lg); }
@@ -2083,3 +2060,51 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 	.abx-sb__list { display: flex; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .abx-play [data-step] { transition: none; } }
+
+/* How we work: five connected steps that play in turn */
+.abx-proc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.abx-proc__btn { align-self: flex-end; height: 32px; padding: 0 14px; }
+.abx-proc__btn[hidden] { display: none; }
+.abx-proc__step { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.abx-proc__node { position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; margin: 0 0 20px 18px; border-radius: 50%; border: 2px solid #F3C3D2; background: var(--white); color: var(--pink-deep); transition: transform 500ms var(--ease-entrance), background 300ms, color 300ms, border-color 300ms, box-shadow 300ms; }
+.abx-proc__node > i { position: absolute; right: -4px; bottom: -2px; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--white); border-radius: 50%; background: var(--success); color: var(--white); transform: scale(0); transition: transform 360ms var(--ease-entrance); }
+.abx-proc__node > i .abx-icon { width: 12px; height: 12px; stroke-width: 3; }
+.abx-proc__line { position: absolute; top: 28px; left: 84px; right: -28px; height: 4px; border-radius: 4px; background: #F9DCE5; }
+.abx-proc__line u { position: absolute; inset: 0; border-radius: 4px; background: linear-gradient(90deg, var(--pink-deep), var(--brand-pink)); transform: scaleX(0); transform-origin: left; }
+.abx-proc__line s { position: absolute; inset: 0; opacity: 0; }
+.abx-proc__line s::after { content: ""; position: absolute; left: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand-pink); box-shadow: 0 0 0 5px rgba(242, 17, 92, .18); }
+.abx-proc__step:last-child .abx-proc__line { visibility: hidden; }
+.abx-proc__card { position: relative; flex: 1; padding: 18px; border: 1px solid #F6D5E0; border-radius: 18px; background: var(--white); box-shadow: 0 8px 22px rgba(0, 11, 32, .04); transition: transform 500ms var(--ease-entrance), border-color 300ms, box-shadow 300ms, opacity 300ms; }
+.abx-proc__card small { font: 600 12px/16px var(--font-body); color: var(--pink-deep); }
+.abx-proc__card h3 { margin: 2px 0 6px; font: 700 20px/26px var(--font-heading); }
+.abx-proc__card p { margin: 0; font-size: 14.5px; line-height: 22px; color: var(--text-secondary); }
+.abx-proc__card ul { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid #F9E1E9; display: grid; gap: 7px; }
+.abx-proc__card li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 19px; color: var(--text-primary); }
+.abx-proc__card li .abx-icon { flex: none; box-sizing: border-box; width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--success-bg); color: var(--success); stroke-width: 3; transition: background 300ms, color 300ms, transform 300ms var(--ease-entrance); }
+.abx-proc__step.is-done .abx-proc__node { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); border-color: transparent; color: var(--white); }
+.abx-proc__step.is-done .abx-proc__node > i { transform: none; }
+.abx-proc__step.is-done .abx-proc__line u { transform: none; }
+/* Only while playing: steps still to come are quiet, the current one stands out */
+.abx-proc.is-playing .abx-proc__step:not(.is-done):not(.is-now) .abx-proc__card li .abx-icon { background: var(--frost); color: var(--silver); }
+.abx-proc.is-playing .is-now .abx-proc__node { transform: scale(1.14); background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); border-color: transparent; color: var(--white); box-shadow: 0 0 0 8px rgba(242, 17, 92, .12), 0 14px 28px rgba(242, 17, 92, .32); }
+.abx-proc.is-playing .is-now .abx-proc__card { transform: translateY(-6px); border-color: var(--brand-pink); box-shadow: 0 20px 44px rgba(194, 13, 73, .16); }
+.abx-proc.is-playing .is-now .abx-proc__card li .abx-icon { animation: abx-tick 2.2s var(--ease-entrance) backwards; }
+.abx-proc.is-playing .is-now .abx-proc__card li:first-child .abx-icon { animation-duration: 1.2s; }
+.abx-proc.is-playing .is-now .abx-proc__line u { animation: abx-fill 2.4s linear forwards; }
+.abx-proc.is-playing .is-now .abx-proc__line s { opacity: 1; animation: abx-proc-x 2.4s linear forwards; }
+.abx-proc.is-off .is-now *, .abx-proc.is-playing:not(.is-running) .is-now * { animation-play-state: paused !important; }
+@keyframes abx-tick { 0%, 70% { background: var(--frost); color: var(--silver); transform: scale(.7); } 100% { transform: none; } }
+@keyframes abx-proc-x { to { transform: translateX(100%); } }
+@keyframes abx-proc-y { to { transform: translateY(100%); } }
+@keyframes abx-fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (max-width: 1080px) {
+	.abx-proc { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+	.abx-proc__step { flex-direction: row; gap: 18px; }
+	.abx-proc__node { flex: none; width: 52px; height: 52px; margin: 4px 0 0; }
+	.abx-proc__line { top: 62px; bottom: -16px; left: 24px; right: auto; width: 4px; height: auto; }
+	.abx-proc__line u { transform: scaleY(0); transform-origin: top; }
+	.abx-proc__line s::after { left: -5px; top: -7px; }
+	.abx-proc.is-playing .is-now .abx-proc__card { transform: none; }
+	.abx-proc.is-playing .is-now .abx-proc__line u { animation-name: abx-fill-y; }
+	.abx-proc.is-playing .is-now .abx-proc__line s { animation-name: abx-proc-y; }
+}

@@ -14,7 +14,7 @@ def get_context(context):
 	context.abx_imgs = existing_images()
 	context.abx_projects = with_media(context.abx_imgs)
 	context.abx_kinds = KINDS
-	from abenext_website.site_content import PRODUCT_MODULES, SOLUTIONS
+	from abenext_website.site_content import PRODUCT_MODULES
 	from abenext_website.site_data import SERVICES, products
 
 	context.abx_products = products()
@@ -22,7 +22,6 @@ def get_context(context):
 	context.abx_live = {p["product"]: p["available"] for p in context.abx_products}
 	context.abx_products_lead = availability_sentence(context.abx_products)
 	context.abx_services = SERVICES
-	context.abx_solutions = [{"url": f"/solutions/{s['slug']}", "icon": s["icon"], "name": s["name"], "text": s["tagline"]} for s in SOLUTIONS]
 	context.trial_days = 0
 	if "abenext_server" in frappe.get_installed_apps():
 		from abenext_server.customer_portal import portal
