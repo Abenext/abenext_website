@@ -2267,3 +2267,21 @@ a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg,
 	.abx-motion-ready [data-reveal="visible"] .abx-iflow li, .abx-motion-ready [data-reveal="visible"] .abx-iflow li + li::before { animation: none; }
 	.abx-irow:hover .abx-irow__photo img, .abx-irow:hover .abx-irow__icon, .abx-rtile:hover .abx-rtile__icon { transform: none; }
 }
+
+/* Small laptops: the full menu still fits beside the logo and buttons */
+@media (min-width: 1081px) and (max-width: 1339px) {
+	.abx-header__inner { gap: 12px; }
+	.abx-logo img { width: 146px; }
+	.abx-nav__list { gap: 0; }
+	.abx-nav__link { padding: 0 9px; font-size: 14.5px; gap: 4px; white-space: nowrap; }
+	.abx-nav__link::after { left: 9px; right: 9px; }
+	.abx-header__cta { padding-inline: 14px; white-space: nowrap; }
+}
+@media (min-width: 1081px) and (max-width: 1159px) {
+	.abx-header__inner { gap: 6px; }
+	.abx-logo img { width: 130px; }
+	.abx-nav__link { padding: 0 7px; font-size: 14px; }
+	.abx-nav__link::after { left: 7px; right: 7px; }
+	.abx-header__cta { padding-inline: 12px; font-size: 14px; }
+	.abx-menu--mega { width: 900px; }
+}
