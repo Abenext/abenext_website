@@ -2,10 +2,11 @@
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 {%- from "abenext_website/templates/includes/abx_project.html" import project_detail -%}
 {%- from "abenext_website/templates/includes/abx_sections.html" import section_head, product_cards, icon_cards, status_tag -%}
+{%- from "abenext_website/templates/includes/abx_workspace.html" import workspace -%}
 
 {% block abx_content %}
-<!-- Hero: the whole ecosystem -->
-<section class="abx-hero abx-hero--eco" aria-labelledby="hero-title">
+<!-- Hero: a living ERP workspace -->
+<section class="abx-hero" aria-labelledby="hero-title">
 	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
 	<span class="abx-glow abx-glow--b" aria-hidden="true"></span>
 	<svg class="abx-path abx-hero__path" viewBox="0 0 600 700" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
@@ -27,28 +28,7 @@
 					<a class="abx-btn abx-btn--secondary" href="/services"><span>ERPNext services</span></a>
 				</div>
 			</div>
-			<div class="abx-stage abx-eco" aria-hidden="true">
-				<div class="abx-win abx-win--main" data-depth="4" aria-hidden="true">
-					<div class="abx-win__bar"><i></i><i></i><i></i><span>erp / accounts</span></div>
-					<div class="abx-side">
-						<span>Home</span><span class="is-on">Accounting</span><span>Selling</span><span>Buying</span><span>Stock</span><span>Manufacturing</span><span>HR</span>
-					</div>
-					<div class="abx-main">
-						<h5>Accounts overview</h5>
-						<div class="abx-kpis">
-							<div class="abx-kpi"><small>Receivables</small><b data-count="4.2">PKR 4.2M</b></div>
-							<div class="abx-kpi"><small>Payables</small><b data-count="2.7">PKR 2.7M</b></div>
-							<div class="abx-kpi"><small>Cash</small><b data-count="1.9">PKR 1.9M</b></div>
-						</div>
-						<div class="abx-chart"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i></div>
-					</div>
-				</div>
-				<ul class="abx-eco__ring">
-					{%- for p in abx_products %}
-					<li class="abx-eco__chip abx-eco__chip--{{ loop.index }}{% if p.available %} is-live{% endif %}"><span class="abx-chip-icon">{{ icon(p.icon, 18) }}</span><span><b>{{ p.name }}</b><em>{{ p.status_label }}</em></span></li>
-					{%- endfor %}
-				</ul>
-			</div>
+			{{ workspace() }}
 		</div>
 		<div class="abx-caps-wrap" data-reveal>
 			<ul class="abx-caps" aria-label="ERPNext services">

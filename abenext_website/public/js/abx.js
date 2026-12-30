@@ -67,9 +67,6 @@
 		var E = "cubic-bezier(0.16,1,0.3,1)";
 		var win = $(".abx-win--main", stage), ai = $(".abx-win--ai", stage), chip = $(".abx-win--chip", stage);
 		if (win) win.animate([{ opacity: 0, transform: "translateY(24px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: E, fill: "backwards" });
-		$$(".abx-chart i", stage).forEach(function (b, i) {
-			b.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 650, delay: 450 + i * 60, easing: E, fill: "backwards" });
-		});
 		if (ai) ai.animate([{ opacity: 0, transform: "translateX(32px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay: 900, easing: E, fill: "backwards" });
 		if (chip) chip.animate([{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: 1800, easing: E, fill: "backwards" });
 
@@ -685,6 +682,89 @@
 		setTimeout(function () { showScene(0); sceneTimer = setInterval(nextScene, 5500); }, 1100);
 		if (pauseBtn) pauseBtn.hidden = false;
 	}
+
+	/* Hero workspace: module tabs. Autoplay follows the progress line, so pausing the line pauses the tour. */
+	(function () {
+		var ws = $("[data-ws]"); if (!ws) return;
+		var tabs = $$("[role=tab]", ws), panels = $$("[role=tabpanel]", ws), side = $("[role=tablist]", ws);
+		var marker = $(".abx-ws__marker", ws), bar = $("[data-ws-progress]", ws), crumb = $("[data-ws-crumb]", ws);
+		var cur = 0, runs = [], raf = 0, ease = "cubic-bezier(0.16,1,0.3,1)";
+		function place() {
+			var t = tabs[cur];
+			marker.style.width = t.offsetWidth + "px"; marker.style.height = t.offsetHeight + "px";
+			marker.style.transform = "translate(" + t.offsetLeft + "px," + t.offsetTop + "px)";
+			if (side.scrollWidth > side.clientWidth) side.scrollLeft = t.offsetLeft - (side.clientWidth - t.offsetWidth) / 2;
+		}
+		function run(el, frames, duration, delay) { runs.push(el.animate(frames, { duration: duration, delay: delay || 0, easing: ease, fill: "backwards" })); }
+		/* Numbers count up to the text already in the page */
+		function count(els) {
+			var t0 = null;
+			els.forEach(function (el) { if (!el.dataset.final) el.dataset.final = el.textContent; });
+			(function step(ts) {
+				if (ts) {
+					t0 = t0 || ts;
+					var k = Math.min(1, (ts - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+					els.forEach(function (el) {
+						el.textContent = k === 1 ? el.dataset.final : el.dataset.final.replace(/[\d,.]+/, function (n) {
+							var dec = (n.split(".")[1] || "").length;
+							return (parseFloat(n.replace(/,/g, "")) * e).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+						});
+					});
+					if (k === 1) return;
+				}
+				raf = requestAnimationFrame(step);
+			})();
+		}
+		function play(panel, first) {
+			var d = first ? 450 : 60;
+			if (!first) run(panel, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], 420);
+			$$(".abx-kpi", panel).forEach(function (el, i) { run(el, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 450, d + i * 70); });
+			$$(".abx-chart i", panel).forEach(function (el, i) { run(el, [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], 650, d + 150 + i * 60); });
+			$$(".abx-ws__levels u", panel).forEach(function (el, i) { run(el, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 800, d + 150 + i * 110); });
+			$$(".abx-ws__line", panel).forEach(function (el) { run(el, [{ clipPath: "inset(-10% 100% -10% 0)" }, { clipPath: "inset(-10% -2% -10% 0)" }], 1300, d + 150); });
+			$$(".abx-row", panel).forEach(function (el, i) {
+				run(el, [{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }], 480, d + 650 + i * 140);
+				run($("em", el), [{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], 320, d + 1000 + i * 140);
+			});
+			count($$("[data-num]", panel));
+		}
+		function restart() { if (!canAnimate) return; bar.classList.remove("is-running"); void bar.offsetWidth; bar.classList.add("is-running"); }
+		function select(n, first) {
+			runs.forEach(function (a) { a.cancel(); }); runs = []; cancelAnimationFrame(raf);
+			$$("[data-num]", panels[cur]).forEach(function (el) { if (el.dataset.final) el.textContent = el.dataset.final; });
+			cur = n;
+			tabs.forEach(function (t, i) { t.setAttribute("aria-selected", i === n ? "true" : "false"); t.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; });
+			crumb.textContent = tabs[n].textContent.trim().toLowerCase();
+			place();
+			if (canAnimate && panels[n].animate) play(panels[n], first);
+			restart();
+		}
+		/* Choosing a module stops the tour; the play button starts it again */
+		function choose(n) { if (canAnimate && !paused && pauseBtn) pauseBtn.click(); select(n); }
+		tabs.forEach(function (t, i) {
+			t.addEventListener("click", function () { choose(i); });
+			t.addEventListener("keydown", function (e) {
+				var last = tabs.length - 1, n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: last }[e.key];
+				if (n === undefined) return;
+				e.preventDefault(); n = n > last ? 0 : n < 0 ? last : n; choose(n); tabs[n].focus();
+			});
+		});
+		ws.classList.add("is-ready");
+		window.addEventListener("resize", place);
+		if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(place);
+		if (!canAnimate) { place(); return; }
+		if (pauseBtn) pauseBtn.hidden = false;
+		bar.addEventListener("animationend", function () { select((cur + 1) % tabs.length); });
+		/* Hold while the pointer or keyboard is inside, or the workspace is off screen */
+		var win = $(".abx-win--main", ws), over = false, focus = false, seen = true;
+		function hold() { ws.classList.toggle("is-held", over || focus || !seen); }
+		win.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; hold(); } });
+		win.addEventListener("pointerleave", function () { over = false; hold(); });
+		win.addEventListener("focusin", function (e) { focus = e.target !== pauseBtn && e.target.matches(":focus-visible"); hold(); });
+		win.addEventListener("focusout", function () { focus = false; hold(); });
+		new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; hold(); }, { threshold: 0.2 }).observe(win);
+		select(0, true);
+	})();
 
 	/* Pause or play all looping motion (WCAG 2.2.2) */
 	if (pauseBtn) {
