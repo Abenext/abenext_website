@@ -263,7 +263,7 @@ PROJECTS = [
 			{"icon": "check", "kind": "auto", "title": "FBR number saved", "text": "FBR invoice number stored on the invoice."},
 		],
 		"delivered": [
-			"Integration that works inside ERPNext",
+			"Integration that works inside ERPNext", "Invoices sent from the sales invoice itself", "FBR invoice number saved on each invoice",
 		],
 		"result": "Live with clients in Pakistan.",
 	},

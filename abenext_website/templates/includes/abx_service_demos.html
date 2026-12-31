@@ -1,0 +1,64 @@
+{#- Small demos for service pages, with sample data only. They play once when scrolled into view and can be replayed.
+    Without JavaScript or with reduced motion they show their finished state. -#}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- macro foot(note) -%}
+<div class="abx-svd__foot"><span>{{ note }}</span><button type="button" class="abx-svd__again" data-run-again hidden>{{ icon("refresh-cw", 16) }}<span>Play again</span></button></div>
+{%- endmacro -%}
+
+{%- macro fbr_demo() -%}
+<div class="abx-svd abx-svd--fbr" data-run>
+	<div class="abx-svd__stage">
+		<div class="abx-svd__card">
+			<div class="abx-svd__bar">{{ icon("file-text", 18) }}<strong>Sales Invoice</strong><em>In ERPNext</em></div>
+			<dl>
+				<div><dt>Customer</dt><dd>Example Traders</dd></div>
+				<div><dt>Item</dt><dd>Cotton fabric</dd></div>
+				<div><dt>Taxes</dt><dd>From your tax template</dd></div>
+				<div class="abx-svd__num"><dt>FBR invoice number</dt><dd><span>{{ icon("circle-check", 18) }}SAMPLE-0001</span></dd></div>
+			</dl>
+		</div>
+		<div class="abx-svd__wire" aria-hidden="true">
+			<span class="abx-svd__lane"><small>Invoice</small><i>{{ icon("send", 16) }}</i></span>
+			<span class="abx-svd__lane abx-svd__lane--back"><small>Number</small><i>{{ icon("receipt-text", 16) }}</i></span>
+		</div>
+		<div class="abx-svd__card abx-svd__card--navy">
+			<div class="abx-svd__bar">{{ icon("landmark", 18) }}<strong>FBR</strong><em>Reporting system</em></div>
+			<ul>
+				<li style="--d:1.5s">{{ icon("check", 16) }}<span>Invoice received</span></li>
+				<li style="--d:2s">{{ icon("check", 16) }}<span>Details checked</span></li>
+				<li style="--d:2.5s">{{ icon("check", 16) }}<span>Invoice number issued</span></li>
+			</ul>
+		</div>
+	</div>
+	{{ foot("Preview · sample data") }}
+</div>
+{%- endmacro -%}
+
+{%- macro hosting_demo() -%}
+<div class="abx-svd abx-svd--host" data-run>
+	<div class="abx-svd__stage">
+		<div class="abx-svd__card">
+			<div class="abx-svd__bar">{{ icon("users", 18) }}<strong>Your team</strong><em>Any browser</em></div>
+			<div class="abx-svd__url">{{ icon("lock", 16) }}<span>erp.yourcompany.com</span></div>
+			<ul class="abx-svd__team">
+				<li>{{ icon("landmark", 18) }}Accounts</li><li>{{ icon("cart", 18) }}Sales</li><li>{{ icon("package", 18) }}Store</li><li>{{ icon("factory", 18) }}Production</li>
+			</ul>
+		</div>
+		<div class="abx-svd__wire" aria-hidden="true">
+			<span class="abx-svd__lane"><small>Secure</small><i>{{ icon("lock", 16) }}</i></span>
+			<span class="abx-svd__lane abx-svd__lane--back"><small>Live</small><i>{{ icon("activity", 16) }}</i></span>
+		</div>
+		<div class="abx-svd__card abx-svd__card--navy">
+			<div class="abx-svd__bar">{{ icon("server", 18) }}<strong>Your server</strong><em>Managed by us</em></div>
+			<svg class="abx-svd__pulse" viewBox="0 0 320 44" fill="none" aria-hidden="true"><path pathLength="1" d="M0 26H60l10-14 14 26 12-34 12 28 8-6H190l10-14 14 26 12-34 12 28 8-6H320" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			<ul>
+				<li style="--d:1.2s">{{ icon("check", 16) }}<span>SSL certificate</span><b>Valid</b></li>
+				<li style="--d:1.6s">{{ icon("check", 16) }}<span>Backup</span><b>Completed</b></li>
+				<li style="--d:2s">{{ icon("check", 16) }}<span>Disk space</span><b>Watched</b></li>
+				<li style="--d:2.4s">{{ icon("check", 16) }}<span>Updates</span><b>Planned with you</b></li>
+			</ul>
+		</div>
+	</div>
+	{{ foot("Preview · sample data") }}
+</div>
+{%- endmacro -%}
