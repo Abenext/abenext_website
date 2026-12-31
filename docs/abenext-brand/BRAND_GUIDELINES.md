@@ -131,6 +131,8 @@ Use free Google Fonts: **Manrope** for headings (600–800), **Inter** for body,
 | Button | 600 | 14–16 / 20–24 | 14–16 / 20–24 |
 | Technical | 400 | 13 / 20 | 12 / 18 |
 
+**Website sizes (owner, 31 Dec 2026):** the site uses smaller text than the table above. Body 15px, lead 15–16px, buttons and navigation 14px, H1 up to 42px, H2 up to 28px, H3 up to 20px, page headers up to 29.5px. Text that was already 13px or smaller stays as it is, and form fields keep 16px on phones. Match these sizes in new work.
+
 Use clamp() where appropriate. Display tracking -0.035em, main headings -0.025em, smaller headings -0.015em, body normal. Avoid unnecessary all-caps or bold paragraphs. For future Arabic/Urdu localization, accommodate RTL and suitable script fonts (e.g. IBM Plex Sans Arabic / Noto Sans Arabic) if needed.
 
 ## 8. Signature motif: The Next Path
