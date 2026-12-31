@@ -1,10 +1,10 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_page.html" import page_head, contact_band -%}
-{%- from "abenext_website/templates/includes/abx_sections.html" import icon_cards -%}
+{%- from "abenext_website/templates/includes/abx_solutions.html" import solution_picker -%}
 {% block abx_content %}
-{{ page_head([("/solutions", "Solutions")], "Products and services, combined around a business problem.", "Each solution pairs an Abenext product with the ERPNext work around it, so the whole process runs in one system.") }}
+{{ page_head([("/solutions", "Solutions")], "Products and services, combined around a business problem.", "Choose a solution to see how it runs and the services and products in it.") }}
 <section class="abx-section abx-section--tight">
-	<div class="abx-container">{{ icon_cards(solutions, 2) }}</div>
+	<div class="abx-container">{{ solution_picker(solutions, current) }}</div>
 </section>
 {{ contact_band() }}
 {% endblock %}

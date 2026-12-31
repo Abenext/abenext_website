@@ -300,6 +300,18 @@ def services_grouped():
 	return groups
 
 
+def solutions():
+	"""Every solution with its services, products and industries in full, for the page that shows them all in place."""
+	by_slug = {p["slug"]: p for p in products()}
+	return [
+		{**s, "url": f"/solutions/{s['slug']}", "page_title": f"{s['name']} for ERPNext | Abenext",
+			"services": [v for v in map(service, s["services"]) if v],
+			"products": [by_slug[p] for p in s["products"] if p in by_slug],
+			"industries": links("industry", s["industries"])}
+		for s in SOLUTIONS
+	]  # fmt: skip
+
+
 def solution(slug):
 	return next((s for s in SOLUTIONS if s["slug"] == slug), None)
 

@@ -1,0 +1,56 @@
+{#- Every solution on one page: pick one and all of it shows below, services included.
+    /solutions opens on the first; /solutions/<slug> opens on its own. The choices are real links, so it works without JavaScript. -#}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import checks -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import status_tag -%}
+
+{%- macro solution_picker(items, current) -%}
+<div class="abx-solp" data-solutions>
+	<nav class="abx-solp__pick" aria-label="Choose a solution">
+		{%- for s in items %}
+		<a href="{{ s.url }}" data-solution="{{ s.slug }}"{% if s.slug == current %} aria-current="true"{% endif %}><span class="abx-chip-icon" aria-hidden="true">{{ icon(s.icon, 22) }}</span><strong>{{ s.name }}</strong></a>
+		{%- endfor %}
+	</nav>
+	{%- for s in items %}
+	<section class="abx-solp__panel" id="solution-{{ s.slug }}" aria-labelledby="solution-{{ s.slug }}-t" tabindex="-1" data-name="{{ s.name }}" data-tagline="{{ s.tagline }}" data-title="{{ s.page_title }}"{% if s.slug != current %} hidden{% endif %}>
+		<div class="abx-solp__top">
+			<div>
+				<h2 id="solution-{{ s.slug }}-t">{{ s.name }}</h2>
+				<p>{{ s.intro }}</p>
+				<a class="abx-btn abx-btn--primary" href="/contact{% if s.services %}?interest={{ s.services[0].interest }}{% endif %}"><span>Talk to us about this</span>{{ icon("arrow-right", 18) }}</a>
+			</div>
+			<div>
+				<h3>What runs in ERPNext</h3>
+				<ol class="abx-solp__steps">{% for t in s.steps %}<li style="--k:{{ loop.index0 }}">{{ t }}</li>{% endfor %}</ol>
+			</div>
+		</div>
+		{% if s.services %}
+		<h3 class="abx-solp__h">Services behind it</h3>
+		<div class="abx-solp__cards">
+			{%- for v in s.services %}
+			<article class="abx-solp__card abx-solp__card--service">
+				<div class="abx-solp__head"><span class="abx-chip-icon" aria-hidden="true">{{ icon(v.icon, 22) }}</span><div><h4>{{ v.display_name }}</h4><p>{{ v.tagline }}</p></div></div>
+				{{ checks(v.points) }}
+				{% if v.steps %}<details><summary>How the work runs{{ icon("chevron-down", 18) }}</summary><ol>{% for t, d in v.steps %}<li><strong>{{ t }}</strong> {{ d }}</li>{% endfor %}</ol></details>{% endif %}
+				<a class="abx-link" href="/services/{{ v.slug }}"><span>Projects and questions</span>{{ icon("arrow-right", 16) }}</a>
+			</article>
+			{%- endfor %}
+		</div>
+		{% endif %}
+		{% if s.products or s.industries %}
+		<div class="abx-solp__more">
+			{% for p in s.products %}
+			<article class="abx-solp__card abx-solp__card--product">
+				<div class="abx-solp__head"><span class="abx-chip-icon" aria-hidden="true">{{ icon(p.icon, 22) }}</span><div><h3>{{ p.name }} {{ status_tag(p.available) }}</h3><p>{{ p.tagline }}</p></div></div>
+				<a class="abx-link" href="{{ p.url }}"><span>See {{ p.name }}</span>{{ icon("arrow-right", 16) }}</a>
+			</article>
+			{% endfor %}
+			{% if s.industries %}
+			<div class="abx-solp__ind"><h3>Industries using it</h3><div class="abx-chips">{% for i in s.industries %}<a class="abx-chiplink" href="{{ i.url }}">{{ icon(i.icon, 16) }}{{ i.name }}</a>{% endfor %}</div></div>
+			{% endif %}
+		</div>
+		{% endif %}
+	</section>
+	{%- endfor %}
+</div>
+{%- endmacro -%}
