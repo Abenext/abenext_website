@@ -11,6 +11,7 @@ import frappe
 
 from abenext_website import legal
 from abenext_website.site_content import PRODUCT_PAGES, SERVICE_PAGES, SOLUTIONS
+from abenext_website.service_details import SERVICE_DETAILS
 
 AI_VERSION = "1.4.4"
 
@@ -289,8 +290,12 @@ def service(slug):
 	s = next((s for s in SERVICES if s["slug"] == slug), None)
 	if not s:
 		return None
-	page = SERVICE_PAGES.get(slug, {})
-	return {**s, **{k: v for k, v in page.items() if k not in s}, "display_name": page.get("display_name") or s["name"]}
+	page, more = SERVICE_PAGES.get(slug, {}), SERVICE_DETAILS.get(slug, {})
+	return {
+		**more, **s, **{k: v for k, v in page.items() if k not in s},
+		"display_name": page.get("display_name") or s["name"],
+		"faq": (page.get("faq") or []) + (more.get("faq") or []),
+	}  # fmt: skip
 
 
 def services_grouped():

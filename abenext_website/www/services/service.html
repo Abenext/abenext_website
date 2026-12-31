@@ -6,19 +6,48 @@
 {% block abx_content %}
 {{ page_head([("/services", "Services"), ("/services/" + s.slug, s.name)], s.display_name or s.name, s.intro) }}
 <section class="abx-section abx-section--tight">
-	<div class="abx-container abx-split">
+	<div class="abx-container abx-sv-top">
 		<div>
-			<h2>What's included</h2>
+			<h2>Overview</h2>
+			{% for t in s.overview or [s.intro] %}<p class="abx-sv-text">{{ t }}</p>{% endfor %}
 			{{ checks(s.points) }}
 			<div class="abx-hero__ctas">
 				<a class="abx-btn abx-btn--primary" href="/contact?interest={{ s.interest }}"><span>Talk to us about this service</span>{{ icon("arrow-right", 18) }}</a>
 			</div>
 		</div>
+		<aside class="abx-sv-signs" aria-labelledby="signs-title" data-reveal>
+			<h2 id="signs-title">You may need this if</h2>
+			<ul>{% for t in s.signs or [] %}<li>{{ icon("arrow-right", 16) }}<span>{{ t }}</span></li>{% endfor %}</ul>
+			{% if s.audience %}<p><strong>Who it's for</strong> {{ s.audience }}</p>{% endif %}
+		</aside>
+	</div>
+</section>
+
+{% if s.covers %}
+<section class="abx-section abx-section--alt" aria-labelledby="covers-title">
+	<div class="abx-container">
+		{{ section_head(None, "What the work covers", None, "covers-title") }}
+		<ul class="abx-sv-covers">
+			{%- for ic, title, text in s.covers %}
+			<li data-reveal><span class="abx-chip-icon" aria-hidden="true">{{ icon(ic, 22) }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
+			{%- endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
+
+<section class="abx-section" aria-labelledby="runs-title">
+	<div class="abx-container abx-sv-run">
 		<div>
-			{% if s.audience %}<div class="abx-note"><p class="abx-eyebrow">Who it's for</p><p>{{ s.audience }}</p></div>{% endif %}
-			<h2>How the work runs</h2>
+			<h2 id="runs-title">How the work runs</h2>
 			{{ steps(s.steps) }}
 		</div>
+		{% if s.needs and s.gets %}
+		<div class="abx-sv-pair">
+			<div data-reveal><h3>What we need from you</h3>{{ checks(s.needs) }}</div>
+			<div class="abx-sv-pair__get" data-reveal><h3>What you have at the end</h3>{{ checks(s.gets) }}</div>
+		</div>
+		{% endif %}
 	</div>
 </section>
 
@@ -26,7 +55,18 @@
 <section class="abx-section abx-section--alt" aria-labelledby="proj-title">
 	<div class="abx-container">
 		{{ section_head("Delivered", "Projects where we did this work", None, "proj-title", ("/work", "All projects")) }}
-		<div class="abx-lgrid">{% for p in projects %}{{ link_card("/work/" + p.slug, p.icon, p.title, p.industry) }}{% endfor %}</div>
+		<div class="abx-sv-projects">
+			{%- for p in projects[:3] %}
+			<article data-reveal>
+				<p class="abx-sv-projects__ind">{{ icon(p.icon, 16) }}{{ p.industry }}</p>
+				<h3><a href="/work/{{ p.slug }}">{{ p.title }}</a></h3>
+				<p>{{ p.challenge }}</p>
+				{{ checks(p.delivered) }}
+				<span class="abx-link" aria-hidden="true"><span>Read the case study</span>{{ icon("arrow-right", 18) }}</span>
+			</article>
+			{%- endfor %}
+		</div>
+		{% if projects|length > 3 %}<div class="abx-lgrid abx-sv-more">{% for p in projects[3:] %}{{ link_card("/work/" + p.slug, p.icon, p.title, p.industry) }}{% endfor %}</div>{% endif %}
 	</div>
 </section>
 {% endif %}

@@ -1,11 +1,38 @@
 {% extends "abenext_website/templates/abx_base.html" %}
-{%- from "abenext_website/templates/includes/abx_page.html" import page_head, link_card, contact_band -%}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, checks, contact_band -%}
 {% block abx_content %}
 {{ page_head([("/services", "Services")], "One technology partner. Connected solutions.", "From the first workshop to years of support, one team owns your ERPNext system end to end.") }}
 <section class="abx-section abx-section--tight">
-	<div class="abx-container"><div class="abx-lgrid">
-		{%- for s in services %}{{ link_card("/services/" + s.slug, s.icon, s.name, s.tagline) }}{% endfor %}
-	</div></div>
+	<div class="abx-container">
+		{%- for title, text, items in groups %}
+		<div class="abx-svc-group">
+			<h2>{{ title }}</h2>
+			<p class="abx-svc-group__text">{{ text }}</p>
+			<div class="abx-svc-grid">
+				{%- for s in items %}
+				<article class="abx-svc" data-reveal>
+					<div class="abx-svc__head"><span class="abx-chip-icon" aria-hidden="true">{{ icon(s.icon, 24) }}</span><h3><a href="/services/{{ s.slug }}">{{ s.display_name }}</a></h3></div>
+					<p>{{ s.intro }}</p>
+					{{ checks(s.points) }}
+					<p class="abx-svc__for"><strong>Who it's for</strong> {{ s.audience }}</p>
+					<span class="abx-link" aria-hidden="true"><span>What's included and how it runs</span>{{ icon("arrow-right", 18) }}</span>
+				</article>
+				{%- endfor %}
+			</div>
+		</div>
+		{%- endfor %}
+	</div>
 </section>
-{{ contact_band() }}
+<section class="abx-section abx-section--alt" aria-labelledby="which-title">
+	<div class="abx-container">
+		<div class="abx-section-head"><div><h2 id="which-title">Which service do you need?</h2><p class="abx-lead">Find the line that sounds like your business.</p></div></div>
+		<ul class="abx-which">
+			{%- for _, _, items in groups %}{% for s in items %}{% if s.signs %}
+			<li><a href="/services/{{ s.slug }}"><span class="abx-which__sign">{{ s.signs[0] }}</span><span class="abx-which__name">{{ s.display_name }}</span>{{ icon("arrow-right", 18) }}</a></li>
+			{%- endif %}{% endfor %}{% endfor %}
+		</ul>
+	</div>
+</section>
+{{ contact_band("Not sure where to start?", "Tell us what isn't working today and we'll suggest the first step.") }}
 {% endblock %}

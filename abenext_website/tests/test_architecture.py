@@ -14,6 +14,15 @@ class TestArchitecture(FrappeTestCase):
 		for s in SOLUTIONS:
 			self.assertIsNotNone(site_data.solution(s["slug"]))
 
+	def test_every_service_has_its_full_page_content(self):
+		from abenext_website.service_details import SERVICE_DETAILS
+
+		self.assertEqual({s["slug"] for s in site_data.SERVICES}, set(SERVICE_DETAILS))
+		for slug in SERVICE_DETAILS:
+			s = site_data.service(slug)
+			for key in ("overview", "signs", "covers", "needs", "gets", "faq", "steps", "points"):
+				self.assertTrue(s.get(key), f"{slug}: {key}")
+
 	def test_related_slugs_all_resolve(self):
 		"""A typo in a related slug would silently drop a link; every slug must exist."""
 		kinds = {"services": "service", "solutions": "solution", "industries": "industry", "products": "product", "related": "service"}
