@@ -56,21 +56,17 @@
 	<div class="abx-container">
 		{{ section_head("Delivered", "Projects where we did this work", None, "proj-title", ("/work", "All projects")) }}
 		<div data-cases>
-			<div class="abx-sv-projects">
+			{%- if projects|length > 1 %}
+			<nav class="abx-solp__pick abx-case-pick" aria-label="Choose a project">
 				{%- for p in projects %}
-				<article data-reveal>
-					<p class="abx-sv-projects__ind">{{ icon(p.icon, 16) }}{{ p.industry }}</p>
-					<h3><a href="/work/{{ p.slug }}" data-case="{{ p.slug }}">{{ p.title }}</a></h3>
-					<p>{{ p.challenge }}</p>
-					<span class="abx-link" aria-hidden="true"><span>Read the case study</span>{{ icon("chevron-down", 18) }}</span>
-				</article>
+				<a href="/work/{{ p.slug }}" data-case="{{ p.slug }}"{% if loop.first %} aria-current="true"{% endif %}><span class="abx-chip-icon" aria-hidden="true">{{ icon(p.icon, 20) }}</span><span><strong>{{ p.tab or p.industry }}</strong><small>{{ p.industry }}</small></span></a>
 				{%- endfor %}
-			</div>
+			</nav>
+			{%- endif %}
 			{%- for p in projects %}
-			<section class="abx-case" id="case-{{ p.slug }}" aria-labelledby="case-{{ p.slug }}-t" tabindex="-1" hidden>
+			<section class="abx-case" id="case-{{ p.slug }}" aria-labelledby="case-{{ p.slug }}-t" tabindex="-1"{% if not loop.first %} hidden{% endif %}>
 				<div class="abx-case__head">
 					<div><p class="abx-sv-projects__ind">{{ icon(p.icon, 16) }}{{ p.industry }}</p><h3 id="case-{{ p.slug }}-t">{{ p.title }}</h3></div>
-					<button class="abx-case__close" type="button" data-case-close>{{ icon("x", 18) }}<span>Close</span></button>
 				</div>
 				<div class="abx-case__top">
 					<div><h4>The problem</h4><p>{{ p.challenge }}</p></div>
