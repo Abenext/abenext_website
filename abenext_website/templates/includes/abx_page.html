@@ -9,14 +9,16 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abenext.com/"}{% for url, label in items %},{"@type":"ListItem","position":{{ loop.index + 1 }},"name":{{ label|tojson }},"item":{{ ("https://abenext.com" + url)|tojson }}}{% endfor %}]}</script>
 {%- endmacro -%}
 
-{%- macro page_head(items, eyebrow, title, lead=None, extra=None) -%}
+{#- One compact header: breadcrumbs, then the title with the intro beside it. The breadcrumbs name the section. -#}
+{%- macro page_head(items, title, lead=None, extra=None) -%}
 <section class="abx-phead">
 	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
 	<div class="abx-container">
 		{{ crumbs(items) }}
-		{% if eyebrow %}<p class="abx-eyebrow">{{ eyebrow }}</p>{% endif %}
-		<h1>{{ title }}</h1>
-		{% if lead %}<p class="abx-lead abx-phead__lead">{{ lead }}</p>{% endif %}
+		<div class="abx-phead__row">
+			<h1>{{ title }}</h1>
+			{% if lead %}<p class="abx-lead abx-phead__lead">{{ lead }}</p>{% endif %}
+		</div>
 		{% if extra %}{{ extra }}{% endif %}
 	</div>
 </section>

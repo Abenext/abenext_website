@@ -5,10 +5,10 @@
 <section class="abx-phead abx-phead--article">
 	<div class="abx-container">
 		{{ crumbs([("/help", "Help Center"), (c.url, c.title), ("/" + doc.route, doc.title)]) }}
-		<p class="abx-eyebrow">{{ c.title }}{% if doc.abx_section %} · <a href="{{ c.url }}#{{ section_key }}">{{ doc.abx_section }}</a>{% endif %}</p>
 		<h1>{{ doc.title }}</h1>
 		{% if doc.abx_summary %}<p class="abx-lead abx-phead__lead">{{ doc.abx_summary }}</p>{% endif %}
 		<p class="abx-hmeta">
+			{% if doc.abx_section %}<span>{{ icon("list", 16) }}<a href="{{ c.url }}#{{ section_key }}">{{ doc.abx_section }}</a></span>{% endif %}
 			{% if doc.abx_app_version %}<span>{{ icon("layers", 16) }}Applies to version {{ doc.abx_app_version }}</span>{% endif %}
 			{% if verified %}<span>{{ icon("circle-check", 16) }}Last verified {{ verified }}</span>{% endif %}
 		</p>

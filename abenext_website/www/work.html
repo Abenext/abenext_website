@@ -5,9 +5,10 @@
 <section class="abx-section abx-work-hero" aria-labelledby="work-title">
 	<div class="abx-container">
 		<nav class="abx-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
-		<p class="abx-eyebrow" data-reveal>Our work</p>
-		<h1 id="work-title" data-reveal>ERPNext projects, step by step.</h1>
-		<p class="abx-lead" data-reveal>How we turned each client's process into a working system. Clients are described by industry unless they've agreed to be named.</p>
+		<div class="abx-phead__row">
+			<h1 id="work-title">ERPNext projects, step by step.</h1>
+			<p class="abx-lead abx-phead__lead">How we turned each client's process into a working system. Clients are described by industry unless they've agreed to be named.</p>
+		</div>
 		<div class="abx-work-grid">
 			{%- for p in abx_projects %}
 			<a class="abx-wcard" href="/work/{{ p.slug }}" data-reveal data-spot>
