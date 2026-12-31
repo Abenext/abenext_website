@@ -1130,6 +1130,40 @@
 		dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
 	})();
 
+	/* Solutions: choosing one shows all of it on the same page. The address, title and breadcrumb follow, and Back works. */
+	(function () {
+		var box = $("[data-solutions]"); if (!box) return;
+		var links = $$("[data-solution]", box), panels = $$(".abx-solp__panel", box);
+		var h1 = $(".abx-phead h1"), lead = $(".abx-phead .abx-phead__lead"), crumbs = $(".abx-crumbs");
+		var first = { title: doc.title, h1: h1.textContent, lead: lead.textContent, crumbs: crumbs.innerHTML, slug: ($("[aria-current]", box).dataset.solution) };
+		var start = location.pathname;
+		function show(slug, head) {
+			var panel = doc.getElementById("solution-" + slug); if (!panel) return null;
+			links.forEach(function (a) { if (a.dataset.solution === slug) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+			panels.forEach(function (p) { p.hidden = p !== panel; });
+			if (!head) { doc.title = first.title; h1.textContent = first.h1; lead.textContent = first.lead; crumbs.innerHTML = first.crumbs; return panel; }
+			doc.title = panel.dataset.title; h1.textContent = panel.dataset.name; lead.textContent = panel.dataset.tagline;
+			crumbs.innerHTML = '<a href="/">Home</a><span aria-hidden="true">/</span><a href="/solutions">Solutions</a><span aria-hidden="true">/</span><span aria-current="page"></span>';
+			crumbs.lastChild.textContent = panel.dataset.name;
+			return panel;
+		}
+		box.addEventListener("click", function (e) {
+			var a = e.target.closest("[data-solution]");
+			if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			e.preventDefault();
+			var panel = show(a.dataset.solution, true);
+			if (location.pathname !== a.pathname) history.pushState({ solution: a.dataset.solution }, "", a.href);
+			if (e.detail === 0) panel.focus({ preventScroll: true }); /* opened from the keyboard */
+			var top = panel.getBoundingClientRect().top, hh = header ? header.offsetHeight : 80;
+			if (top < hh || top > window.innerHeight * .6) window.scrollTo({ top: window.scrollY + top - hh - 16, behavior: reduce.matches ? "auto" : "smooth" });
+			if (!reduce.matches && panel.animate) panel.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(0.16,1,0.3,1)" });
+		});
+		window.addEventListener("popstate", function () {
+			var slug = location.pathname.split("/solutions/")[1];
+			if (location.pathname === start) show(first.slug, false); else if (slug) show(slug, true);
+		});
+	})();
+
 	/* Signed in? Pages are cached for everyone, so the header learns it from Frappe's user_id cookie. */
 	(function () {
 		var m = doc.cookie.match(/(?:^|;\s*)user_id=([^;]*)/);
