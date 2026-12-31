@@ -1164,6 +1164,27 @@
 		});
 	})();
 
+	/* Service pages: a project's case study opens under the cards. Without JavaScript the card links to its own page. */
+	$$("[data-cases]").forEach(function (box) {
+		var links = $$("[data-case]", box), open = null;
+		function panel(a) { return doc.getElementById("case-" + a.dataset.case); }
+		function shut(focus) { if (!open) return; panel(open).hidden = true; open.setAttribute("aria-expanded", "false"); var a = open; open = null; if (focus) { a.focus({ preventScroll: true }); a.closest("article").scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" }); } }
+		links.forEach(function (a) { a.setAttribute("aria-expanded", "false"); a.setAttribute("aria-controls", "case-" + a.dataset.case); });
+		box.addEventListener("click", function (e) {
+			if (e.target.closest("[data-case-close]")) { shut(true); return; }
+			var a = e.target.closest("[data-case]");
+			if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			e.preventDefault();
+			if (open === a) { shut(false); return; }
+			shut(false); open = a;
+			var p = panel(a), hh = header ? header.offsetHeight : 80;
+			p.hidden = false; a.setAttribute("aria-expanded", "true"); p.focus({ preventScroll: true });
+			window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - hh - 16, behavior: reduce.matches ? "auto" : "smooth" });
+			if (!reduce.matches && p.animate) p.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.16,1,0.3,1)" });
+		});
+		box.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) shut(true); });
+	});
+
 	/* Signed in? Pages are cached for everyone, so the header learns it from Frappe's user_id cookie. */
 	(function () {
 		var m = doc.cookie.match(/(?:^|;\s*)user_id=([^;]*)/);

@@ -255,7 +255,7 @@ PROJECTS = [
 		"tab": "FBR e-invoicing",
 		"icon": "receipt-text",
 		"industry": "Tax compliance",
-		"title": "FBR e-invoicing for businesses in Karachi",
+		"title": "FBR e-invoicing for businesses in Pakistan",
 		"challenge": "Sales invoices must be reported to FBR, without retyping them in another system.",
 		"steps": [
 			{"icon": "receipt-text", "kind": "std", "title": "Sales Invoice", "text": "Invoice created in ERPNext as usual."},
@@ -265,7 +265,7 @@ PROJECTS = [
 		"delivered": [
 			"Integration that works inside ERPNext",
 		],
-		"result": "Live with clients in Karachi.",
+		"result": "Live with clients in Pakistan.",
 	},
 ]
 

@@ -186,7 +186,7 @@ SERVICES = [
 		"points": [
 			"Sales invoices sent to FBR from ERPNext",
 			"FBR invoice number saved back on each invoice",
-			"Live with clients in Karachi",
+			"Live with clients in Pakistan",
 		],
 		"interest": "fbr-e-invoicing",
 	},
