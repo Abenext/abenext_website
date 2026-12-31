@@ -1,14 +1,35 @@
 {% extends "abenext_website/templates/abx_base.html" %}
-{%- from "abenext_website/templates/includes/abx_page.html" import page_head, link_card, contact_band -%}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, contact_band -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import status_tag -%}
 {% block abx_content %}
 {{ page_head([("/products", "Products")], "Applications for Frappe and ERPNext.", "Each application installs on your site and is licensed per site. Abenext AI is open source; the others are subscriptions.") }}
 <section class="abx-section abx-section--tight">
+	<div class="abx-container abx-pcards">
+		{%- for p in products %}
+		<article class="abx-pcard{{ ' abx-pcard--wide' if loop.first }}" data-reveal>
+			<div class="abx-pcard__main">
+				<div class="abx-pcard__head"><span class="abx-rtile__icon" aria-hidden="true">{{ icon(p.icon, 26) }}</span><div><h2><a href="{{ p.url }}">{{ p.name }}</a></h2>{{ status_tag(p.available) }}{% if p.open_source %} <span class="abx-tag abx-tag--live">Open source</span>{% endif %}</div></div>
+				<p>{{ p.positioning or p.summary }}</p>
+				<span class="abx-link" aria-hidden="true"><span>{{ "See it at work" if p.available else "See what's planned" }}</span>{{ icon("arrow-right", 18) }}</span>
+			</div>
+			<ul class="abx-pcard__mods" aria-label="Parts of {{ p.name }}">
+				{%- for m in modules.get(p.slug, []) %}
+				<li><span class="abx-pcard__ic" aria-hidden="true">{{ icon(m.icon, 20) }}</span><span><strong>{{ m.name }}</strong><small>{{ m.points[0] }}</small></span></li>
+				{%- endfor %}
+			</ul>
+		</article>
+		{%- endfor %}
+	</div>
+</section>
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="which-title">
 	<div class="abx-container">
-		<div class="abx-lgrid">
-			{%- for p in products %}
-			{{ link_card(p.url, p.icon, p.name, p.summary, p.status_label, p.available) }}
-			{%- endfor %}
-		</div>
+		<div class="abx-sv-head"><h2 id="which-title">Which application do you need?</h2><p>Find the line that sounds like your business.</p></div>
+		<ul class="abx-which">
+			{%- for p in products %}{% if p.problems %}
+			<li><a href="{{ p.url }}"><span class="abx-which__sign">{{ p.problems[0][0] }}</span><span class="abx-which__name">{{ p.name }}</span>{{ icon("arrow-right", 18) }}</a></li>
+			{%- endif %}{% endfor %}
+		</ul>
 	</div>
 </section>
 {{ contact_band("Not sure which application fits?", "Tell us how your business works and we'll suggest a starting point.") }}

@@ -945,7 +945,7 @@
 	$$("[data-demo]").forEach(function (app) { demos[app.dataset.demo] = makeDemo(app); });
 	if (canAnimate) {
 		/* Products tour: play the open module's demo, then move to the next one. The bar on the open module keeps the time. */
-		var aiSec = $("#abenext-ai"), tour = $("[data-tour]"), tourBtn = $("[data-tour-toggle]");
+		var tour = $("[data-tour]"), aiSec = tour && tour.closest("section"), tourBtn = $("[data-tour-toggle]");
 		function playOpen() {
 			var open = $("[role=tabpanel]:not([hidden]) [data-demo]", aiSec);
 			$$("[data-demo]", aiSec).forEach(function (app) { demos[app.dataset.demo].finish(); });
@@ -1195,6 +1195,14 @@
 			again.addEventListener("click", function () { el.classList.remove("is-run"); void el.offsetWidth; el.classList.add("is-run"); });
 		});
 	})();
+
+	/* Solutions: a module demo plays once when its panel comes into view. Its own Replay button starts it again. */
+	if (canAnimate && "IntersectionObserver" in window) {
+		var once = new IntersectionObserver(function (es) {
+			es.forEach(function (e) { var app = $("[data-demo]", e.target); if (e.isIntersecting && app && demos[app.dataset.demo]) { demos[app.dataset.demo].play(); once.unobserve(e.target); } });
+		}, { threshold: .35 });
+		$$("[data-demo-once]").forEach(function (el) { once.observe(el); });
+	}
 
 	/* Signed in? Pages are cached for everyone, so the header learns it from Frappe's user_id cookie. */
 	(function () {

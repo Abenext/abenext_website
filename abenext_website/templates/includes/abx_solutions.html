@@ -4,6 +4,9 @@
 {%- from "abenext_website/templates/includes/abx_page.html" import checks -%}
 {%- from "abenext_website/templates/includes/abx_sections.html" import status_tag -%}
 
+{%- from "abenext_website/templates/includes/abx_demos.html" import module_demo -%}
+{%- from "abenext_website/templates/includes/abx_service_demos.html" import fbr_demo -%}
+
 {%- macro solution_picker(items, current) -%}
 <div class="abx-solp" data-solutions>
 	<nav class="abx-solp__pick" aria-label="Choose a solution">
@@ -13,17 +16,18 @@
 	</nav>
 	{%- for s in items %}
 	<section class="abx-solp__panel" id="solution-{{ s.slug }}" aria-labelledby="solution-{{ s.slug }}-t" tabindex="-1" data-name="{{ s.name }}" data-tagline="{{ s.tagline }}" data-title="{{ s.page_title }}"{% if s.slug != current %} hidden{% endif %}>
-		<div class="abx-solp__top">
-			<div>
+		<div class="abx-solp__top{{ ' abx-solp__top--stack' if s.demo == 'fbr' }}">
+			<div class="abx-solp__story">
+				<span class="abx-swap__icon" aria-hidden="true">{{ icon(s.icon, 26) }}</span>
 				<h2 id="solution-{{ s.slug }}-t">{{ s.name }}</h2>
 				<p>{{ s.intro }}</p>
 				<a class="abx-btn abx-btn--primary" href="/contact{% if s.services %}?interest={{ s.services[0].interest }}{% endif %}"><span>Talk to us about this</span>{{ icon("arrow-right", 18) }}</a>
 			</div>
-			<div>
-				<h3>What runs in ERPNext</h3>
-				<ol class="abx-solp__steps">{% for t in s.steps %}<li style="--k:{{ loop.index0 }}">{{ t }}</li>{% endfor %}</ol>
-			</div>
+			{% if s.demo == "fbr" %}<div class="abx-solp__demo">{{ fbr_demo() }}</div>{% elif s.demo %}<div class="abx-solp__demo" data-demo-once>{{ module_demo(s.demo) }}</div>{% endif %}
 		</div>
+		<div class="abx-solp__body">
+		<h3>What runs in ERPNext</h3>
+		<ol class="abx-way abx-way--short" data-run style="--n:{{ s.steps|length }}">{% for t in s.steps %}<li style="--k:{{ loop.index0 }}"><span class="abx-way__n" aria-hidden="true">{{ loop.index }}</span><strong>{{ t }}</strong></li>{% endfor %}</ol>
 		{% if s.services %}
 		<h3 class="abx-solp__h">Services behind it</h3>
 		<div class="abx-solp__cards">
@@ -50,6 +54,7 @@
 			{% endif %}
 		</div>
 		{% endif %}
+		</div>
 	</section>
 	{%- endfor %}
 </div>
