@@ -141,7 +141,7 @@ PRODUCT_PAGES = {
 	},
 	"studio": {
 		"positioning": "Build, publish and roll back your company website from inside your Frappe site.",
-		"problem": "Company websites drift away from the business system behind them. Studio is being built so your website, content and enquiries live in the same system as your operations.",
+		"problem": "Company websites drift away from the business system behind them. Studio keeps your website, content and enquiries in the same system as your operations.",
 		"problems": [
 			("Website changes need a developer", "Pages, menus and content edited in one place."),
 			("Enquiries copied by hand into the system", "Enquiry forms create leads directly."),
@@ -286,7 +286,7 @@ SOLUTIONS = [
 	{
 		"slug": "company-website", "name": "Company website on Frappe", "icon": "globe",
 		"tagline": "A website whose enquiries go straight into your system.",
-		"intro": "We build your company website on Frappe so enquiries become leads in ERPNext. Abenext Studio will let your team edit it themselves when it's released.",
+		"intro": "We build your company website on Frappe so enquiries become leads in ERPNext. With Abenext Studio, your team can edit it themselves.",
 		"products": ["studio"], "services": ["frappe-development", "cloud-hosting"], "industries": [],
 		"steps": ["Pages and content planned", "Built and hosted on Frappe", "Enquiry form creates leads", "Your team edits content"],
 	},
