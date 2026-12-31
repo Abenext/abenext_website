@@ -1,7 +1,8 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 {%- from "abenext_website/templates/includes/abx_page.html" import page_head, checks, contact_band -%}
-{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, steps, faq, related, project_flow -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, faq, related, project_flow -%}
+{%- from "abenext_website/templates/includes/abx_service_demos.html" import fbr_demo, hosting_demo -%}
 {% block abx_head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":{{ (s.display_name or s.name)|tojson }},"description":{{ s.intro|tojson }},"provider":{"@type":"Organization","name":"Abenext","url":"https://abenext.com"},"url":{{ ("https://abenext.com/services/" + s.slug)|tojson }}}</script>{% endblock %}
 {% block abx_content %}
 {{ page_head([("/services", "Services"), ("/services/" + s.slug, s.name)], s.display_name or s.name, s.intro) }}
@@ -23,36 +24,59 @@
 	</div>
 </section>
 
-{% if s.covers %}
-<section class="abx-section abx-section--alt" aria-labelledby="covers-title">
+{% if s.slug in ("fbr-e-invoicing", "cloud-hosting") %}
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="demo-title">
 	<div class="abx-container">
-		{{ section_head(None, "What the work covers", None, "covers-title") }}
-		<ul class="abx-sv-covers">
-			{%- for ic, title, text in s.covers %}
-			<li data-reveal><span class="abx-chip-icon" aria-hidden="true">{{ icon(ic, 22) }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
-			{%- endfor %}
-		</ul>
+		{% if s.slug == "fbr-e-invoicing" %}
+		<div class="abx-sv-head"><h2 id="demo-title">From ERPNext to FBR and back</h2><p>Your team submits the invoice as usual. The rest happens by itself.</p></div>
+		{{ fbr_demo() }}
+		{% else %}
+		<div class="abx-sv-head"><h2 id="demo-title">Your team works, we look after the server</h2><p>One web address for everyone, on a server we keep healthy.</p></div>
+		{{ hosting_demo() }}
+		{% endif %}
 	</div>
 </section>
 {% endif %}
 
-<section class="abx-section" aria-labelledby="runs-title">
-	<div class="abx-container abx-sv-run">
-		<div>
-			<h2 id="runs-title">How the work runs</h2>
-			{{ steps(s.steps) }}
+{% if s.covers %}
+<section class="abx-section abx-section--tight" aria-labelledby="covers-title">
+	<div class="abx-container">
+		<div class="abx-cov" data-reveal>
+			<h2 id="covers-title">What the work covers</h2>
+			<ul>
+				{%- for ic, title, text in s.covers %}
+				<li style="--k:{{ loop.index0 }}">
+					<span class="abx-cov__ghost" aria-hidden="true">{{ icon(ic, 120) }}</span>
+					<span class="abx-cov__icon" aria-hidden="true">{{ icon(ic, 24) }}</span>
+					<h3>{{ title }}</h3><p>{{ text }}</p>
+				</li>
+				{%- endfor %}
+			</ul>
 		</div>
+	</div>
+</section>
+{% endif %}
+
+<section class="abx-section abx-section--tight abx-sv-how" aria-labelledby="runs-title">
+	<div class="abx-container">
+		<div class="abx-sv-head"><h2 id="runs-title">How the work runs</h2></div>
+		<ol class="abx-way" data-run style="--n:{{ s.steps|length }}">
+			{%- for title, text in s.steps %}
+			<li style="--k:{{ loop.index0 }}"><span class="abx-way__n" aria-hidden="true">{{ loop.index }}</span><div><strong>{{ title }}</strong><p>{{ text }}</p></div></li>
+			{%- endfor %}
+		</ol>
 		{% if s.needs and s.gets %}
-		<div class="abx-sv-pair">
-			<div data-reveal><h3>What we need from you</h3>{{ checks(s.needs) }}</div>
-			<div class="abx-sv-pair__get" data-reveal><h3>What you have at the end</h3>{{ checks(s.gets) }}</div>
+		<div class="abx-swap" data-reveal>
+			<div><span class="abx-swap__icon" aria-hidden="true">{{ icon("users", 24) }}</span><h3>What we need from you</h3>{{ checks(s.needs) }}</div>
+			<span class="abx-swap__arrow" aria-hidden="true">{{ icon("arrow-right", 24) }}</span>
+			<div class="abx-swap__get"><span class="abx-swap__icon" aria-hidden="true">{{ icon("circle-check", 24) }}</span><h3>What you have at the end</h3>{{ checks(s.gets) }}</div>
 		</div>
 		{% endif %}
 	</div>
 </section>
 
 {% if projects %}
-<section class="abx-section abx-section--alt" aria-labelledby="proj-title">
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="proj-title">
 	<div class="abx-container">
 		{{ section_head("Delivered", "Projects where we did this work", None, "proj-title", ("/work", "All projects")) }}
 		<div data-cases>
@@ -65,17 +89,24 @@
 			{%- endif %}
 			{%- for p in projects %}
 			<section class="abx-case" id="case-{{ p.slug }}" aria-labelledby="case-{{ p.slug }}-t" tabindex="-1"{% if not loop.first %} hidden{% endif %}>
-				<div class="abx-case__head">
-					<div><p class="abx-sv-projects__ind">{{ icon(p.icon, 16) }}{{ p.industry }}</p><h3 id="case-{{ p.slug }}-t">{{ p.title }}</h3></div>
-				</div>
 				<div class="abx-case__top">
-					<div><h4>The problem</h4><p>{{ p.challenge }}</p></div>
-					<div><h4>What we delivered</h4>{{ checks(p.delivered) }}</div>
+					<div class="abx-case__story">
+						<p class="abx-sv-projects__ind">{{ icon(p.icon, 16) }}{{ p.industry }}</p>
+						<h3 id="case-{{ p.slug }}-t">{{ p.title }}</h3>
+						<h4>The problem</h4>
+						<p>{{ p.challenge }}</p>
+						{% if p.result %}<p class="abx-case__result">{{ icon("circle-check", 20) }}<span><strong>Result</strong> {{ p.result }}</span></p>{% endif %}
+					</div>
+					<div class="abx-case__made">
+						<h4>What we delivered</h4>
+						<ul>{% for d in p.delivered %}<li><span aria-hidden="true">{{ icon("check", 18) }}</span>{{ d }}</li>{% endfor %}</ul>
+					</div>
 				</div>
+				<div class="abx-case__flow">
 				<h4>How it works now</h4>
 				{{ project_flow(p, True) }}
-				{% if p.result %}<p class="abx-case__result">{{ icon("circle-check", 20) }}<span><strong>Result</strong> {{ p.result }}</span></p>{% endif %}
 				{% if p.link %}<a class="abx-link" href="{{ p.link }}" rel="noopener"><span>Visit the website</span>{{ icon("external-link", 16) }}</a>{% endif %}
+				</div>
 			</section>
 			{%- endfor %}
 		</div>
@@ -84,7 +115,7 @@
 {% endif %}
 
 {% if s.faq %}
-<section class="abx-section" aria-labelledby="faq-title">
+<section class="abx-section abx-section--tight" aria-labelledby="faq-title">
 	<div class="abx-container abx-narrow">
 		<h2 id="faq-title">{{ s.display_name or s.name }}: common questions</h2>
 		{{ faq(s.faq) }}
@@ -92,7 +123,7 @@
 </section>
 {% endif %}
 
-<section class="abx-section abx-section--alt">
+<section class="abx-section abx-section--alt abx-section--tight">
 	<div class="abx-container abx-related-grid">
 		{{ related("Related services", rel_services) }}
 		{{ related("Abenext products used", rel_products) }}

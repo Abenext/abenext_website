@@ -1182,6 +1182,20 @@
 		});
 	});
 
+	/* Service demos and steps: play once when they come into view; demos can be replayed. */
+	(function () {
+		var els = $$("[data-run]"); if (!els.length || reduce.matches || !("IntersectionObserver" in window)) return;
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("is-wait"); e.target.classList.add("is-run"); io.unobserve(e.target); } });
+		}, { threshold: .35 });
+		els.forEach(function (el) {
+			el.classList.add("is-wait"); io.observe(el);
+			var again = $("[data-run-again]", el); if (!again) return;
+			again.hidden = false;
+			again.addEventListener("click", function () { el.classList.remove("is-run"); void el.offsetWidth; el.classList.add("is-run"); });
+		});
+	})();
+
 	/* Signed in? Pages are cached for everyone, so the header learns it from Frappe's user_id cookie. */
 	(function () {
 		var m = doc.cookie.match(/(?:^|;\s*)user_id=([^;]*)/);
