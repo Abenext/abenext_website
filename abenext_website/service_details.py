@@ -145,7 +145,7 @@ SERVICE_DETAILS = {
 	"fbr-e-invoicing": {
 		"overview": [
 			"Businesses that must report sales invoices to FBR often end up entering each invoice twice: once in their own system and once for FBR.",
-			"We add the reporting to ERPNext itself. Your team creates a sales invoice as usual, it's sent to FBR from there, and the FBR invoice number is saved back on the same invoice. The integration is live with clients in Karachi.",
+			"We add the reporting to ERPNext itself. Your team creates a sales invoice as usual, it's sent to FBR from there, and the FBR invoice number is saved back on the same invoice. The integration is live with clients in Pakistan.",
 		],
 		"signs": [
 			"Your invoices must be reported to FBR",
