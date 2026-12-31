@@ -1667,9 +1667,6 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 .abx-mprod strong { font: 700 15px/20px var(--font-heading); }
 .abx-mprod .abx-tag { margin-left: 0; }
 .abx-mprod small { font-size: 13px; line-height: 19px; color: var(--text-secondary); }
-.abx-menu__foot--links { justify-content: flex-start; flex-wrap: wrap; gap: 4px 20px; }
-.abx-menu__foot--links a { color: var(--text-primary); font-weight: 500; text-decoration: none; }
-.abx-menu__foot--links a:hover { color: var(--pink-deep); }
 .abx-menu__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .abx-menu__grid--1 { grid-template-columns: 1fr; }
 .abx-menu.is-open .abx-mprod { animation: abx-menu-in 300ms var(--ease-entrance) both; }
@@ -2284,4 +2281,21 @@ a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg,
 	.abx-nav__link::after { left: 7px; right: 7px; }
 	.abx-header__cta { padding-inline: 12px; font-size: 14px; }
 	.abx-menu--mega { width: 900px; }
+}
+
+/* ===== One "on" look for icons in links and buttons =====
+   Pointing at it, tabbing to it or pressing it fills the icon tile pink, turns the icon white and tilts it.
+   The page you're on keeps its icon filled. :not(#_) only raises the priority over the older per-block rules. */
+:is(a, button) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) { transition: transform 300ms var(--ease-entrance), background var(--duration-ui), color var(--duration-ui), box-shadow var(--duration-ui); }
+:is(a, button):is(:hover, :focus-visible, :active):not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i), a[aria-current="page"]:not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); border-color: transparent; box-shadow: 0 10px 22px rgba(242, 17, 92, .32); color: #fff; }
+:is(a, button):is(:hover, :focus-visible):not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) { transform: rotate(-8deg) scale(1.08); }
+:is(a, button):active:not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) { transform: scale(.94); }
+:is(a, button):is(:hover, :focus-visible):not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) .abx-icon { animation: abx-glyph 520ms var(--ease-entrance); }
+/* Small icons without a tile: the icon itself pops */
+.abx-chiplink .abx-icon, .abx-rcats .abx-icon, .abx-related .abx-icon { transition: transform 300ms var(--ease-entrance), color var(--duration-ui); }
+:is(.abx-chiplink, .abx-rcats a, .abx-related a):is(:hover, :focus-visible, :active) .abx-icon { color: var(--brand-pink); transform: rotate(-8deg) scale(1.2); }
+@media (prefers-reduced-motion: reduce) {
+	:is(a, button):is(:hover, :focus-visible, :active):not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) { transform: none; }
+	:is(a, button):is(:hover, :focus-visible):not(#_) :is(.abx-chip-icon, .abx-mprod__icon, .abx-rtile__icon, .abx-cap__icon, i) .abx-icon { animation: none; }
+	:is(.abx-chiplink, .abx-rcats a, .abx-related a):is(:hover, :focus-visible, :active) .abx-icon { transform: none; }
 }
