@@ -141,7 +141,7 @@ PRODUCT_PAGES = {
 	},
 	"studio": {
 		"positioning": "Build, publish and roll back your company website from inside your Frappe site.",
-		"problem": "Company websites drift away from the business system behind them. Studio is being built so your website, content and enquiries live in the same system as your operations.",
+		"problem": "Company websites drift away from the business system behind them. Studio keeps your website, content and enquiries in the same system as your operations.",
 		"problems": [
 			("Website changes need a developer", "Pages, menus and content edited in one place."),
 			("Enquiries copied by hand into the system", "Enquiry forms create leads directly."),
