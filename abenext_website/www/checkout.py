@@ -51,6 +51,14 @@ def get_context(context):
 	from abenext_server.customer_portal import ai_adapter
 
 	is_ai = ai_adapter.is_ai_product(plan.product)
+	# Abenext Studio for several websites: the licence belongs to a Studio account, not to one site (R104 in Studio).
+	is_studio = plan.product == "abenext_studio"
+	if is_studio:
+		limit = frappe.utils.cint(doc.get("site_limit"))
+		storage = frappe.utils.cint(doc.get("storage_mb"))
+		usage = [("Unlimited websites" if not limit else ("1 website" if limit == 1 else f"{limit} websites"))]
+		if storage:
+			usage.append(f"{storage / 1024:g} GB storage per website")
 	if is_ai:
 		facts = ai_adapter.plan_facts(doc)
 		usage = ([f"{facts['ai_lines']:,} AI lines a month"] if facts["ai_lines"] else []) + facts["ai_tools"]
@@ -73,6 +81,7 @@ def get_context(context):
 		{
 			"plan": plan,
 			"is_ai": is_ai,
+			"is_studio": is_studio,
 			"product": product,
 			"period": period,
 			"prices": prices,

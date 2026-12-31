@@ -21,7 +21,7 @@
 	{% else %}
 		<ol class="abx-steps-bar" aria-label="Checkout steps" id="abx-co-steps">
 			<li data-step-dot="1"><span>1</span><em>Account</em></li>
-			<li data-step-dot="2"><span>2</span><em>Company and site</em></li>
+			<li data-step-dot="2"><span>2</span><em>{{ "Company" if is_studio else "Company and site" }}</em></li>
 			<li data-step-dot="3"><span>3</span><em>Confirm</em></li>
 		</ol>
 
@@ -47,7 +47,7 @@
 				<!-- Step 2 -->
 				<section class="abx-co-step" data-co-step="2"{% if step != 2 %} hidden{% endif %}>
 					<p class="abx-co-step__eyebrow">Step 2 of 3</p>
-					<h1 class="abx-checkout__h1"{% if step == 2 %} id="co-title"{% endif %}>Company and site</h1>
+					<h1 class="abx-checkout__h1"{% if step == 2 %} id="co-title"{% endif %}>{{ "Your company" if is_studio else "Company and site" }}</h1>
 					{% if unpaid %}
 					<div class="abx-status abx-status--err"><span>{{ icon("circle-alert", 20) }}</span><span class="abx-status__text">Invoice {{ unpaid }} is still open. Please <a href="/portal/invoice?name={{ unpaid|urlencode }}">pay it</a> before starting another subscription. A free trial is still possible.</span></div>
 					{% endif %}
@@ -65,6 +65,12 @@
 						<div class="abx-field"><label for="c-tax">Tax ID <span>(optional)</span></label><input id="c-tax" name="tax_id" type="text" maxlength="40"></div>
 						<div class="abx-field"><label for="c-bill">Billing contact email <span>(optional)</span></label><input id="c-bill" name="billing_email" type="email" maxlength="140"></div>
 						{% endif %}
+						{% if is_studio %}
+						<div class="abx-field abx-field--full abx-co-site">
+							<input type="checkbox" name="site_later" data-site-later checked hidden aria-hidden="true" tabindex="-1">
+							<p>No site needed. After payment is confirmed, your account shows the activation code: enter it once in the Studio console, then create your clients' websites there.</p>
+						</div>
+						{% else %}
 						<div class="abx-field abx-field--full abx-co-site">
 							<label for="c-site">Your ERPNext site</label>
 							<input id="c-site" name="site_domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="erp.example.com" maxlength="253" value="{{ (site)|e }}" data-site-input{% if is_ai %} required{% endif %}>
@@ -75,6 +81,7 @@
 							<label class="abx-co-check"><input type="checkbox" name="site_later" data-site-later> My site isn't ready yet. I'll add it before activating.</label>
 							{% endif %}
 						</div>
+						{% endif %}
 						{% if not customer %}{{ accept(terms.registration) }}{% endif %}
 						<div class="abx-form__foot">
 							<p>{% if not customer %}We use these details for your invoices.{% endif %}</p>
@@ -119,7 +126,8 @@
 				</div>
 				{% endif %}
 				<dl>
-					<div><dt>Site</dt><dd data-summary-site>{{ (site or "Not set yet")|e }}</dd></div>
+					{% if is_studio %}<div><dt>Where</dt><dd>Your Studio console</dd></div>
+					{% else %}<div><dt>Site</dt><dd data-summary-site>{{ (site or "Not set yet")|e }}</dd></div>{% endif %}
 					{% for u in usage %}<div><dt>{{ "Included" if loop.first else "" }}</dt><dd>{{ u }}</dd></div>{% endfor %}
 					{% for cur, per in prices.items() %}{% if not currency or cur == currency %}
 					{% for k in ["month", "year"] %}{% if per.get(k) %}
@@ -127,7 +135,7 @@
 					{% endif %}{% endfor %}
 					{% endif %}{% endfor %}
 				</dl>
-				<p class="abx-co-summary__note">{% if not currency %}Your currency is confirmed from your billing country. {% endif %}Any taxes appear on your invoice. One licence for one site; {% if is_ai %}if it lapses, only AI features pause and the open-source app keeps working.{% else %}after the grace period the app becomes read-only until renewal, and your data stays viewable and exportable.{% endif %}</p>
+				<p class="abx-co-summary__note">{% if not currency %}Your currency is confirmed from your billing country. {% endif %}Any taxes appear on your invoice. {% if is_studio %}One licence for your Studio account and the websites your plan allows; if it lapses, published websites stay online and editing stops until renewal.{% else %}One licence for one site; {% if is_ai %}if it lapses, only AI features pause and the open-source app keeps working.{% else %}after the grace period the app becomes read-only until renewal, and your data stays viewable and exportable.{% endif %}{% endif %}</p>
 			</aside>
 		</div>
 	{% endif %}
