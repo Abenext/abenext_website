@@ -74,3 +74,15 @@
 	{%- endfor %}
 </ol>
 {%- endmacro -%}
+
+{#- A navy panel of links: items are (icon, title, text, url). -#}
+{%- macro link_panel(title, items) -%}
+<div class="abx-cov abx-cov--links" data-reveal>
+	<h2>{{ title }}</h2>
+	<ul>
+		{%- for ic, name, text, url in items %}
+		<li style="--k:{{ loop.index0 }}"><span class="abx-cov__icon" aria-hidden="true">{{ icon(ic, 24) }}</span><h3><a href="{{ url }}">{{ name }}</a></h3><p>{{ text }}</p></li>
+		{%- endfor %}
+	</ul>
+</div>
+{%- endmacro -%}

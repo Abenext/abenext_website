@@ -1,0 +1,14 @@
+{#- Release notes as a timeline; each opens in place. The newest is open. notes need content (help.latest_release_notes(content=True)). -#}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- macro timeline(notes, open_first=True) -%}
+<ol class="abx-tl">
+	{%- for n in notes %}
+	<li>
+		<details{% if loop.first and open_first %} open{% endif %}>
+			<summary><span class="abx-tl__dot" aria-hidden="true"></span><span><strong>{{ n.title }}</strong>{% if loop.first %} <em>Latest</em>{% endif %}{% if n.abx_summary %}<small>{{ n.abx_summary }}</small>{% endif %}</span>{{ icon("chevron-down", 20) }}</summary>
+			<div class="abx-prose abx-tl__body">{{ n.content or "" }}<p><a href="{{ n.url }}">Link to this version</a></p></div>
+		</details>
+	</li>
+	{%- endfor %}
+</ol>
+{%- endmacro -%}

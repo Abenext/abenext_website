@@ -1,6 +1,7 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
-{%- from "abenext_website/templates/includes/abx_page.html" import crumbs, link_card -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import crumbs -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import link_panel -%}
 {% block abx_content %}
 <section class="abx-phead abx-phead--help">
 	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
@@ -34,34 +35,39 @@
 {% endif %}
 <section class="abx-section abx-section--tight">
 	<div class="abx-container">
-		<h2>Browse by product</h2>
-		<div class="abx-lgrid">
-			{% for c in products %}{{ link_card(c.url, c.icon, c.title, c.text, tag=None if c.available else "Coming soon", tag_live=False, meta=(c.articles ~ " article" ~ ("" if c.articles == 1 else "s")) if c.articles else "Articles coming soon") }}{% endfor %}
+		<div class="abx-sv-head"><h2>Browse by product</h2></div>
+		<div class="abx-hprods">
+			{%- for c in products %}
+			<article class="abx-hprod" data-reveal>
+				<div class="abx-hprod__head"><span class="abx-rtile__icon" aria-hidden="true">{{ icon(c.icon, 24) }}</span><div><h3><a href="{{ c.url }}">{{ c.title }}</a></h3><p class="abx-hprod__n">{% if c.articles %}{{ c.articles }} article{{ "" if c.articles == 1 else "s" }}{% else %}Articles coming soon{% endif %}{% if not c.available %} <span class="abx-tag abx-tag--soon">Coming soon</span>{% endif %}</p></div></div>
+				<p>{{ c.text }}</p>
+				{% if c.first %}<ul class="abx-rlist">{% for a in c.first %}<li><a href="{{ a.url }}"><span>{{ a.title }}</span>{{ icon("arrow-right", 16) }}</a></li>{% endfor %}</ul>{% endif %}
+				{% if c.articles > 3 %}<a class="abx-link" href="{{ c.url }}"><span>All {{ c.title }} articles</span>{{ icon("arrow-right", 18) }}</a>{% endif %}
+			</article>
+			{%- endfor %}
 		</div>
 	</div>
 </section>
 {% if general %}
-<section class="abx-section abx-section--alt">
-	<div class="abx-container abx-split">
-		<div>
-			<h2>{{ general.title }}</h2>
-			<p class="abx-muted">{{ general.text }}</p>
-			<a class="abx-link" href="{{ general.url }}"><span>All {{ general.title|lower }} articles</span>{{ icon("arrow-right", 18) }}</a>
+<section class="abx-section abx-section--alt abx-section--tight">
+	<div class="abx-container">
+		<div class="abx-hgen" data-reveal>
+			<div class="abx-hgen__intro">
+				<span class="abx-swap__icon" aria-hidden="true">{{ icon(general.icon, 24) }}</span>
+				<h2>{{ general.title }}</h2>
+				<p>{{ general.text }}</p>
+				<a class="abx-btn abx-btn--secondary" href="{{ general.url }}"><span>All {{ general.title|lower }} articles</span>{{ icon("arrow-right", 18) }}</a>
+			</div>
+			<ul class="abx-hgen__list">
+				{% for a in general_articles %}<li><a href="{{ a.url }}">{{ icon("file-text", 18) }}<span>{{ a.title }}</span></a></li>{% else %}<li>Articles coming soon.</li>{% endfor %}
+			</ul>
 		</div>
-		<ul class="abx-hlist">
-			{% for a in general_articles %}<li><a href="{{ a.url }}">{{ icon("file-text", 18) }}<span>{{ a.title }}</span></a></li>{% else %}<li class="abx-muted">Articles coming soon.</li>{% endfor %}
-		</ul>
 	</div>
 </section>
 {% endif %}
-<section class="abx-section">
+<section class="abx-section abx-section--tight">
 	<div class="abx-container">
-		<div class="abx-lgrid">
-			{{ link_card("/releases", "file-text", "Release notes", "What changed in each version.") }}
-			{{ link_card("/downloads", "download", "Downloads", "Install the applications.") }}
-			{{ link_card("/status", "activity", "System status", "Current status of Abenext services.") }}
-			{{ link_card("/support", "life-buoy", "Still need help?", "How to contact support, and what to include.") }}
-		</div>
+		{{ link_panel("Didn't find it?", [("life-buoy", "Contact support", "How to reach us, and what to include.", "/support"), ("activity", "System status", "Current status of Abenext services.", "/status"), ("file-text", "Release notes", "What changed in each version.", "/releases"), ("download", "Downloads", "Install the applications.", "/downloads")]) }}
 	</div>
 </section>
 {% endblock %}

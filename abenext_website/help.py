@@ -375,11 +375,12 @@ def counts_by_product():
 	return {c.product: c.articles for c in categories() if c.product}
 
 
-def latest_release_notes(category_name, limit=10):
+def latest_release_notes(category_name, limit=10, content=False):
+	"""Newest first; content=True adds each note's text, for pages that open notes in place."""
 	rows = frappe.get_all(
 		"Help Article",
 		filters={"published": 1, "category": category_name, "abx_section": SECTION_LABEL["release-notes"]},
-		fields=ARTICLE_FIELDS,
+		fields=ARTICLE_FIELDS + (["content"] if content else []),
 		order_by="abx_order desc, creation desc",
 		limit=limit,
 	)
