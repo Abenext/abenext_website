@@ -79,9 +79,12 @@
 					<span class="abx-pill abx-pill--{{ 'ok' if lic.state == 'active' else ('warn' if lic.state == 'grace' else 'off') }}">{{ (lic.state_label)|e }}</span>
 				</header>
 				<dl class="abx-licence__facts">
-					<div><dt>Site</dt><dd>{{ (lic.site_domain or "Not set")|e }}{% if lic.activated %} <span class="abx-licence__ok">· activated</span>{% endif %}</dd></div>
-					{% if lic.sites_used is defined %}
+					{% if lic.studio_account %}
+					<div><dt>Studio account</dt><dd>{% if lic.activated %}<span class="abx-licence__ok">Activated</span>{% else %}Not activated yet{% endif %}</dd></div>
 					<div><dt>Websites</dt><dd>{{ lic.sites_used }} of {{ lic.site_limit if lic.site_limit else "unlimited" }}</dd></div>
+					{% if lic.storage_mb %}<div><dt>Storage per website</dt><dd>{{ "%g"|format(lic.storage_mb / 1024) }} GB</dd></div>{% endif %}
+					{% else %}
+					<div><dt>Site</dt><dd>{{ (lic.site_domain or "Not set")|e }}{% if lic.activated %} <span class="abx-licence__ok">· activated</span>{% endif %}</dd></div>
 					{% endif %}
 					{% if lic.trial %}
 					<div><dt>Trial until</dt><dd>{{ frappe.utils.formatdate(lic.paid_through, "d MMM yyyy") }}</dd></div>
@@ -124,7 +127,19 @@
 					<a class="abx-btn abx-btn--primary abx-btn--sm" href="{{ lic.studio_console|e }}" rel="noopener"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
 				{% endif %}
-				{% if lic.can_get_code %}
+				{% if lic.studio_account and lic.can_get_code and not lic.activated %}
+				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
+					<p class="abx-licence__note">Open your Studio account with this code: in the Studio console, choose <strong>Open your account</strong>, then enter it once.</p>
+					<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
+					<button class="abx-btn abx-btn--secondary abx-btn--sm" type="submit"><span>Get activation code</span>{{ icon("key-round", 18) }}</button>
+					{{ status("code-" ~ loop.index) }}
+					<div class="abx-code" hidden>
+						<p class="abx-code__label">Activation code for your <strong>Studio account</strong><span data-code-site hidden></span></p>
+						<div class="abx-code__row"><code data-code></code><button class="abx-btn abx-btn--secondary abx-btn--sm" type="button" data-copy><span>Copy</span>{{ icon("copy", 18) }}</button></div>
+						<p class="abx-code__hint">Enter it in the Studio console within 24 hours. It works once and is shown only now.</p>
+					</div>
+				</form>
+				{% elif lic.can_get_code and not lic.studio_account %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
 					<div class="abx-field">
 						<label for="site-{{ loop.index }}">Activate on site</label>

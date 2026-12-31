@@ -37,7 +37,7 @@
 			{%- set amount = pl.prices[cur].get(per) -%}
 			{%- set monthly = pl.prices[cur].get("month") -%}
 			<p data-cur="{{ cur }}" data-per="{{ per }}"{% if not (cur == currency and per == "month") %} hidden{% endif %}>
-				{% if amount %}<strong>{{ money(amount, cur) }}</strong><span>{{ "per month" if per == "month" else "per year" }} · one site</span>
+				{% if amount %}<strong>{{ money(amount, cur) }}</strong><span>{{ "per month" if per == "month" else "per year" }}{{ "" if p.product == "abenext_studio" else " · one site" }}</span>
 				{%- if per == "year" and monthly and monthly * 12 > amount %}<em class="abx-price-card__save">{{ money(monthly * 12 - amount, cur) }} less than 12 monthly payments</em>{% endif %}
 				{% else %}<strong class="abx-price-card__na">Not offered</strong><span>{{ "Monthly" if per == "month" else "Yearly" }} billing isn't available in {{ cur }}</span>{% endif %}
 			</p>
