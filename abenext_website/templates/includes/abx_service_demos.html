@@ -62,3 +62,29 @@
 	{{ foot("Preview · sample data") }}
 </div>
 {%- endmacro -%}
+
+{%- macro data_demo() -%}
+<div class="abx-svd abx-svd--data" data-run>
+	<div class="abx-svd__stage">
+		<div class="abx-svd__card">
+			<div class="abx-svd__bar">{{ icon("server", 18) }}<strong>Your ERPNext site</strong><em>Stays here</em></div>
+			<ul class="abx-svd__team">
+				<li>{{ icon("file-text", 18) }}Bank statement files</li><li>{{ icon("database", 18) }}ERPNext database</li><li>{{ icon("mail", 18) }}Email account</li><li>{{ icon("key-round", 18) }}Signing secret</li>
+			</ul>
+		</div>
+		<div class="abx-svd__wire" aria-hidden="true">
+			<span class="abx-svd__lane"><small>Signed request</small><i>{{ icon("lock", 16) }}</i></span>
+			<span class="abx-svd__lane abx-svd__lane--back"><small>Suggestion</small><i>{{ icon("sparkles", 16) }}</i></span>
+		</div>
+		<div class="abx-svd__card abx-svd__card--navy">
+			<div class="abx-svd__bar">{{ icon("sparkles", 18) }}<strong>Abenext's servers</strong><em>Only when you use AI</em></div>
+			<ul>
+				<li style="--d:1.5s">{{ icon("check", 16) }}<span>Bank matching: unmatched lines and possible ledger entries</span></li>
+				<li style="--d:2s">{{ icon("check", 16) }}<span>Reminders: customer name, invoice count and total</span></li>
+				<li style="--d:2.5s">{{ icon("check", 16) }}<span>Watchdog: the finding being explained</span></li>
+			</ul>
+		</div>
+	</div>
+	{{ foot("Then a person on your team approves, or doesn't.") }}
+</div>
+{%- endmacro -%}

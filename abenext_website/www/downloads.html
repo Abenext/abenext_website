@@ -1,25 +1,44 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
-{%- from "abenext_website/templates/includes/abx_page.html" import page_head, checks -%}
+{%- from "abenext_website/templates/includes/abx_page.html" import page_head, checks, contact_band -%}
 {% block abx_content %}
 {{ page_head([("/downloads", "Downloads")], "Install Abenext applications.", "Abenext AI is open source and installs from GitHub. Our licensed applications are installed on request.") }}
 <section class="abx-section abx-section--tight">
-	<div class="abx-container abx-container--narrow">
-		{%- for p in products %}
-		<article class="abx-dl" id="{{ p.slug }}">
-			<header><span class="abx-chip-icon">{{ icon(p.icon, 22) }}</span><h2>{{ p.name }}</h2><span class="abx-tag {{ 'abx-tag--live' if p.available else 'abx-tag--soon' }}">{{ "Available" if p.available else "Coming soon" }}</span></header>
-			{%- if p.open_source %}
-			<p>Open source (MIT). Version {{ abx_ai_version }} and later. Run these in your bench folder:</p>
-			<pre class="abx-code-block" tabindex="0"><code>{{ p.install|e }}</code></pre>
-			{{ checks(p.requirements) }}
-			<p class="abx-dl__links"><a class="abx-link" href="{{ p.repo }}" rel="noopener"><span>Source on GitHub</span>{{ icon("github", 18) }}</a>{% if p.slug in has_help %}<a class="abx-link" href="/help/{{ p.slug }}"><span>Installation guide</span>{{ icon("arrow-right", 18) }}</a>{% endif %}{% if p.slug in has_notes %}<a class="abx-link" href="/releases/{{ p.slug }}"><span>Release notes</span>{{ icon("arrow-right", 18) }}</a>{% endif %}</p>
-			{%- elif p.available %}
-			<p>{{ p.name }} isn't a public download. To install it on your site, <a href="/contact?interest=other">contact us</a>; you'll need an active licence, which you can get from <a href="/pricing#{{ p.product }}">pricing</a>.</p>
-			{%- else %}
-			<p>{{ p.name }} isn't released yet. <a href="/products/{{ p.slug }}">See what's planned</a>.</p>
-			{%- endif %}
+	<div class="abx-container">
+		{%- for p in products if p.open_source %}
+		<article class="abx-dlw" id="{{ p.slug }}" data-reveal>
+			<div class="abx-dlw__intro">
+				<div class="abx-pcard__head"><span class="abx-rtile__icon" aria-hidden="true">{{ icon(p.icon, 26) }}</span><div><h2>{{ p.name }}</h2><span class="abx-tag abx-tag--live">Open source (MIT)</span></div></div>
+				<p>{{ p.tagline }} Version {{ abx_ai_version }} and later.</p>
+				<h3>Before you install</h3>
+				{{ checks(p.requirements) }}
+			</div>
+			<div class="abx-dlw__run">
+				<h3>Run these in your bench folder</h3>
+				<ol class="abx-cmds">
+					{%- for line in p.install.splitlines() %}
+					<li><span class="abx-cmds__n" aria-hidden="true">{{ loop.index }}</span><code tabindex="0">{{ line|e }}</code><button type="button" class="abx-cmds__copy" data-copy>{{ icon("copy", 16) }}<span>Copy</span></button></li>
+					{%- endfor %}
+				</ol>
+				<div class="abx-dlw__links"><a class="abx-btn abx-btn--primary" href="{{ p.repo }}" rel="noopener"><span>Source on GitHub</span>{{ icon("github", 18) }}</a>{% if p.slug in has_help %}<a class="abx-btn abx-btn--secondary" href="/help/{{ p.slug }}"><span>Installation guide</span></a>{% endif %}{% if p.slug in has_notes %}<a class="abx-link" href="/releases/{{ p.slug }}"><span>Release notes</span>{{ icon("arrow-right", 18) }}</a>{% endif %}</div>
+			</div>
 		</article>
 		{%- endfor %}
+		<div class="abx-sv-head abx-dl-more"><h2>Licensed applications</h2><p>We install these on your site with you. They aren't public downloads.</p></div>
+		<div class="abx-dlg">
+			{%- for p in products if not p.open_source %}
+			<article class="abx-dlc" id="{{ p.slug }}" data-reveal>
+				<div class="abx-pcard__head"><span class="abx-rtile__icon" aria-hidden="true">{{ icon(p.icon, 24) }}</span><div><h3>{{ p.name }}</h3><span class="abx-tag {{ 'abx-tag--live' if p.available else 'abx-tag--soon' }}">{{ "Available" if p.available else "Coming soon" }}</span></div></div>
+				<p>{{ p.tagline }}</p>
+				{% if p.available %}
+				<div class="abx-dlw__links"><a class="abx-btn abx-btn--primary" href="/contact?interest=other"><span>Ask us to install it</span></a><a class="abx-link" href="/pricing#{{ p.product }}"><span>Get a licence</span>{{ icon("arrow-right", 18) }}</a></div>
+				{% else %}
+				<div class="abx-dlw__links"><a class="abx-link" href="/products/{{ p.slug }}"><span>See what's planned</span>{{ icon("arrow-right", 18) }}</a></div>
+				{% endif %}
+			</article>
+			{%- endfor %}
+		</div>
 	</div>
 </section>
+{{ contact_band("Need a hand installing?", "Tell us which application and which ERPNext version you're on.", "support") }}
 {% endblock %}

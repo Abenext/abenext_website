@@ -25,7 +25,7 @@
 	</div>
 </section>
 <section class="abx-section abx-section--tight">
-	<div class="abx-container abx-hcat">
+	<div class="abx-container abx-hcat abx-hcat--cards">
 		{% if groups %}
 		<nav class="abx-hcat__nav" aria-label="Sections">
 			<ul>{% for g in groups %}<li><a href="#{{ g.key }}">{{ g.label }}<span>{{ g.articles|length }}</span></a></li>{% endfor %}</ul>

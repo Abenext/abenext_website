@@ -15,7 +15,11 @@
 			{% for s in services %}<li><div><b>{{ s.service_name }}</b>{% if s.description %}<small>{{ s.description }}</small>{% endif %}</div>{{ pill(s.status) }}</li>{% endfor %}
 		</ul>
 		{% else %}
-		<p class="abx-muted">Service status hasn't been published yet. If something isn't working, <a href="/contact?interest=support">contact support</a>.</p>
+		<div class="abx-stcard">
+			<span class="abx-rtile__icon" aria-hidden="true">{{ icon("activity", 26) }}</span>
+			<div><h2>Service status hasn't been published yet</h2><p>If something isn't working for you, contact support and we'll look into it.</p></div>
+			<a class="abx-btn abx-btn--primary" href="/contact?interest=support"><span>Contact support</span>{{ icon("arrow-right", 18) }}</a>
+		</div>
 		{% endif %}
 		{% if open_incidents %}
 		<h2>Current incidents</h2>
@@ -24,7 +28,17 @@
 		<h2>Past incidents</h2>
 		{% if past_incidents %}
 		{% for i in past_incidents %}<article class="abx-incident"><header><b>{{ i.title }}</b>{{ pill(i.status) }}</header><small>{{ i.started_label }}{% if i.resolved_label %} to {{ i.resolved_label }}{% endif %}{% if i.services %} · {{ i.services.splitlines()|join(", ") }}{% endif %}</small>{% if i.updates %}<div class="abx-incident__body">{{ i.updates }}</div>{% endif %}</article>{% endfor %}
-		{% else %}<p class="abx-muted">No incidents have been reported.</p>{% endif %}
+		{% else %}<p class="abx-stnone">{{ icon("circle-check", 20) }}<span>No incidents have been reported.</span></p>{% endif %}
+	</div>
+</section>
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="st-title">
+	<div class="abx-container abx-container--narrow">
+		<div class="abx-sv-head"><h2 id="st-title">Something not working?</h2></div>
+		<ol class="abx-way" data-run style="--n:3">
+			<li style="--k:0"><span class="abx-way__n" aria-hidden="true">1</span><div><strong>Look here first</strong><p>A problem that affects everyone is listed on this page.</p></div></li>
+			<li style="--k:1"><span class="abx-way__n" aria-hidden="true">2</span><div><strong>Search the error</strong><p>The <a href="/help">Help Center</a> explains common messages and settings.</p></div></li>
+			<li style="--k:2"><span class="abx-way__n" aria-hidden="true">3</span><div><strong>Tell us</strong><p><a href="/support">Send a request</a> with the message and a screenshot.</p></div></li>
+		</ol>
 	</div>
 </section>
 {% endblock %}
