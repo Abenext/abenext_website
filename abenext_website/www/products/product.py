@@ -1,6 +1,6 @@
 import frappe
 
-from abenext_website.site_content import HELP_IMG
+from abenext_website.site_content import HELP_IMG, PRODUCT_MODULES
 from abenext_website.site_data import PRODUCTS, links, product
 from abenext_website.website import base_context
 
@@ -12,6 +12,7 @@ def get_context(context):
 	base_context(context, p["url"], title=product_title(p), description=(p.get("positioning") or p["summary"])[:300])
 	context.p = p
 	context.help_img = HELP_IMG
+	context.modules = PRODUCT_MODULES
 	context.rel_services = links("service", p.get("services") or [])
 	context.rel_solutions = links("solution", p.get("solutions") or [])
 	context.rel_industries = links("industry", p.get("industries") or [])

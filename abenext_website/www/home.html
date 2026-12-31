@@ -3,8 +3,8 @@
 {%- from "abenext_website/templates/includes/abx_project.html" import project_detail -%}
 {%- from "abenext_website/templates/includes/abx_sections.html" import section_head -%}
 {%- from "abenext_website/templates/includes/abx_workspace.html" import workspace -%}
-{%- from "abenext_website/templates/includes/abx_demos.html" import module_demo -%}
 
+{%- from "abenext_website/templates/includes/abx_tour.html" import product_tour -%}
 {% block abx_content %}
 <!-- Hero: Abenext products workspace -->
 <section class="abx-hero" aria-labelledby="hero-title">
@@ -81,44 +81,7 @@
 <section class="abx-section abx-ai" id="products" aria-labelledby="products-title">
 	<div class="abx-container" id="abenext-ai">
 		{{ section_head("Products", "Five applications. One licence per site.", abx_products_lead, "products-title", ("/pricing", "Plans and prices")) }}
-		<div class="abx-ai__panel abx-tour" data-tour data-reveal>
-			<div class="abx-mlist">
-				<div class="abx-mlist__top"><span>Products and modules</span><button type="button" class="abx-app__btn" data-tour-toggle aria-pressed="false" hidden><svg class="abx-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path/></svg><span>Pause</span></button></div>
-				<div class="abx-tabs" role="tablist" aria-label="Product modules" aria-orientation="vertical">
-					{%- for p in abx_products %}{% set first = loop.first %}
-					<div class="abx-mgroup" role="presentation">
-						<p class="abx-mgroup__h">{{ icon(p.icon, 16) }}<b>{{ p.name }}</b><em class="{{ 'is-live' if p.available else 'is-dev' }}">{{ p.status_label }}</em></p>
-						{%- for m in (abx_modules or {}).get(p.slug, []) %}{% set on = first and loop.first %}
-						<button class="abx-tab" role="tab" id="mod-{{ m.key }}" aria-selected="{{ 'true' if on else 'false' }}" aria-controls="panel-{{ m.key }}" aria-label="{{ p.name }}: {{ m.name }}"{% if not on %} tabindex="-1"{% endif %} type="button"><i>{{ icon(m.icon, 17) }}</i><b>{{ m.name }}</b></button>
-						{%- endfor %}
-					</div>
-					{%- endfor %}
-				</div>
-			</div>
-			<div class="abx-mpanels">
-				{%- for p in abx_products %}{% set first = loop.first %}
-				{%- for m in (abx_modules or {}).get(p.slug, []) %}
-				<div class="abx-tabpanel" role="tabpanel" id="panel-{{ m.key }}" aria-labelledby="mod-{{ m.key }}" tabindex="0"{% if not (first and loop.first) %} hidden{% endif %}>
-					<div>
-						<p class="abx-mfrom">{{ icon(p.icon, 16) }}{{ p.name }}</p>
-						<h3>{{ m.name }}</h3>
-						<p class="abx-muted">{{ m.text }}</p>
-						<ul class="abx-ticks">
-							{%- for point in m.points %}
-							<li>{{ icon("check" if p.available else "clock", 18) }}<span>{{ point }}</span></li>
-							{%- endfor %}
-						</ul>
-						<div class="abx-mcta">
-							<a class="abx-two__more" href="{{ p.url }}"><span>{% if p.available %}Explore {{ p.name }}{% else %}See what's planned{% endif %}</span>{{ icon("arrow-right", 18) }}</a>
-							{%- if p.available %}<a class="abx-link" href="/pricing#{{ p.product }}"><span>Plans{% if trial_days %} and free trial{% endif %}</span></a>{% endif %}
-						</div>
-					</div>
-					<div class="abx-tabpanel__demo">{{ module_demo(m.key) }}</div>
-				</div>
-				{%- endfor %}
-				{%- endfor %}
-			</div>
-		</div>
+		{{ product_tour(abx_products, abx_modules or {}, trial_days) }}
 
 		<div class="abx-ai__foot" data-reveal>
 			<span>Abenext AI's ERPNext tools are free and open source, with optional paid AI plans.</span>

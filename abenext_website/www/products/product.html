@@ -1,7 +1,8 @@
 {% extends "abenext_website/templates/abx_base.html" %}
 {%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
 {%- from "abenext_website/templates/includes/abx_page.html" import crumbs, checks, link_card, contact_band -%}
-{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, problems, faq, related, status_tag -%}
+{%- from "abenext_website/templates/includes/abx_sections.html" import section_head, faq, related, status_tag -%}
+{%- from "abenext_website/templates/includes/abx_tour.html" import product_tour -%}
 {% block abx_head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":{{ p.name|tojson }},"applicationCategory":"BusinessApplication","operatingSystem":"Frappe / ERPNext","description":{{ p.summary|tojson }},"publisher":{"@type":"Organization","name":"Abenext"}{% if p.open_source %},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true{% endif %}}</script>{% endblock %}
 {% block abx_content %}
 <section class="abx-phead abx-phead--product">
@@ -38,17 +39,34 @@
 	</div>
 </section>
 
-{% if p.problems %}
-<section class="abx-section">
+{% if modules.get(p.slug) %}
+<section class="abx-section abx-section--tight" aria-labelledby="work-title">
 	<div class="abx-container">
-		{{ section_head("Problems solved", "What " + p.name + " changes", p.problem) }}
-		{{ problems(p.problems) }}
+		<div class="abx-sv-head"><h2 id="work-title">See {{ p.name }} at work</h2><p>{{ "Choose a part to watch it run. The names and figures are samples." if p.available else "A preview of what's planned, with sample content." }}</p></div>
+		{{ product_tour([p], modules, trial_days) }}
+	</div>
+</section>
+{% endif %}
+
+{% if p.problems %}
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="chg-title">
+	<div class="abx-container">
+		<div class="abx-sv-head"><h2 id="chg-title">What {{ p.name }} changes</h2><p>{{ p.problem }}</p></div>
+		<ul class="abx-chg" data-run>
+			{%- for prob, out in p.problems %}
+			<li style="--k:{{ loop.index0 }}">
+				<div class="abx-chg__was"><span aria-hidden="true">{{ icon("x", 18) }}</span><p><small>Today</small>{{ prob }}</p></div>
+				<span class="abx-chg__go" aria-hidden="true">{{ icon("arrow-right", 20) }}</span>
+				<div class="abx-chg__now"><span aria-hidden="true">{{ icon("check", 18) }}</span><p><small>With {{ p.name }}</small>{{ out }}</p></div>
+			</li>
+			{%- endfor %}
+		</ul>
 	</div>
 </section>
 {% endif %}
 
 {% if p.workflow %}
-<section class="abx-section abx-section--alt" aria-labelledby="workflow-title">
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="workflow-title">
 	<div class="abx-container">
 		{{ section_head("How it works", "From bank statement to reconciled, in four steps", "Real screens from Abenext AI in ERPNext, with sample data.", "workflow-title") }}
 		<ol class="abx-flow">
@@ -71,7 +89,7 @@
 {% endif %}
 
 {% if p.planned %}
-<section class="abx-section abx-section--alt" aria-labelledby="planned-title">
+<section class="abx-section abx-section--tight" aria-labelledby="planned-title">
 	<div class="abx-container abx-split">
 		<div>
 			{%- if p.available %}
@@ -92,25 +110,28 @@
 {% endif %}
 
 {% if p.sections %}
-<section class="abx-section">
+<section class="abx-section abx-section--tight">
 	<div class="abx-container">
-		<div class="abx-center-head"><p class="abx-eyebrow">Features</p><h2>What {{ p.name }} does</h2></div>
-		<div class="abx-fgrid">
-			{%- for s in p.sections %}
-			<article class="abx-fcard" id="{{ s.title|lower|replace(' ', '-') }}">
-				<span class="abx-chip-icon">{{ icon(s.icon, 22) }}</span>
-				<h3>{{ s.title }}</h3>
-				<p>{{ s.text }}</p>
-				{{ checks(s.points) }}
-			</article>
-			{%- endfor %}
+		<div class="abx-cov abx-cov--light" data-reveal>
+			<h2>What {{ p.name }} does</h2>
+			<ul>
+				{%- for s in p.sections %}
+				<li id="{{ s.title|lower|replace(' ', '-') }}" style="--k:{{ loop.index0 }}">
+					<span class="abx-cov__ghost" aria-hidden="true">{{ icon(s.icon, 120) }}</span>
+					<span class="abx-cov__icon" aria-hidden="true">{{ icon(s.icon, 24) }}</span>
+					<h3>{{ s.title }}</h3>
+					<p>{{ s.text }}</p>
+					{{ checks(s.points) }}
+				</li>
+				{%- endfor %}
+			</ul>
 		</div>
 	</div>
 </section>
 {% endif %}
 
 {% if p.free %}
-<section class="abx-section abx-section--alt">
+<section class="abx-section abx-section--alt abx-section--tight">
 	<div class="abx-container">
 		<div class="abx-center-head"><p class="abx-eyebrow">Free and paid</p><h2>Open source, with AI when you want it</h2></div>
 		<div class="abx-tiers">
@@ -133,7 +154,7 @@
 {% endif %}
 
 {% if p.requirements %}
-<section class="abx-section">
+<section class="abx-section abx-section--tight">
 	<div class="abx-container abx-split">
 		<div>
 			<p class="abx-eyebrow">Requirements</p>
@@ -151,7 +172,7 @@
 {% endif %}
 
 {% if notes %}
-<section class="abx-section abx-section--alt">
+<section class="abx-section abx-section--alt abx-section--tight">
 	<div class="abx-container">
 		<div class="abx-lgrid abx-lgrid--2">
 						{% if notes %}{{ link_card("/releases/" + p.slug, "file-text", "Release notes", "Latest: " + notes[0].title) }}{% endif %}
@@ -161,15 +182,15 @@
 {% endif %}
 
 {% if p.integrations or p.security %}
-<section class="abx-section" aria-labelledby="int-title">
-	<div class="abx-container abx-split">
+<section class="abx-section abx-section--tight" aria-labelledby="int-title">
+	<div class="abx-container abx-swap abx-swap--plain">
 		{% if p.integrations %}<div>
-			<p class="abx-eyebrow">Works with</p>
-			<h2 id="int-title">{{ "Integrations in ERPNext" if p.available else "Planned integrations" }}</h2>
+			<span class="abx-swap__icon" aria-hidden="true">{{ icon("plug", 24) }}</span>
+			<h2 id="int-title">{{ "Works with" if p.available else "Planned integrations" }}</h2>
 			<ul class="abx-ilist">{% for text, ic in p.integrations %}<li><span class="abx-chip-icon">{{ icon(ic, 18) }}</span><span>{{ text }}</span></li>{% endfor %}</ul>
 		</div>{% endif %}
-		{% if p.security %}<div>
-			<p class="abx-eyebrow">Security and licensing</p>
+		{% if p.security %}<div class="abx-swap__get">
+			<span class="abx-swap__icon" aria-hidden="true">{{ icon("shield-check", 24) }}</span>
 			<h2>Your data stays on your site</h2>
 			{{ checks(p.security) }}
 			<a class="abx-link" href="/security"><span>How Abenext protects your data</span>{{ icon("arrow-right", 18) }}</a>
@@ -179,7 +200,7 @@
 {% endif %}
 
 {% if guides %}
-<section class="abx-section abx-section--alt" aria-labelledby="guides-title">
+<section class="abx-section abx-section--alt abx-section--tight" aria-labelledby="guides-title">
 	<div class="abx-container">
 		{{ section_head("Documentation", p.name + " guides", None, "guides-title", (help.url, "All " + help.articles|string + " " + p.name + " articles")) }}
 		<div class="abx-lgrid">{% for a in guides %}{{ link_card(a.url, "file-text", a.title, a.description) }}{% endfor %}</div>
@@ -188,7 +209,7 @@
 {% endif %}
 
 {% if p.faq %}
-<section class="abx-section" aria-labelledby="faq-title">
+<section class="abx-section abx-section--tight" aria-labelledby="faq-title">
 	<div class="abx-container abx-narrow">
 		<h2 id="faq-title">{{ p.name }} questions</h2>
 		{{ faq(p.faq) }}
@@ -196,7 +217,7 @@
 </section>
 {% endif %}
 
-<section class="abx-section abx-section--alt">
+<section class="abx-section abx-section--alt abx-section--tight">
 	<div class="abx-container abx-related-grid">
 		{{ related("Services for " + p.name, rel_services) }}
 		{{ related("Solutions using " + p.name, rel_solutions) }}

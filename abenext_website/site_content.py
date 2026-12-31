@@ -263,28 +263,28 @@ SERVICE_PAGES = {
 
 SOLUTIONS = [
 	{
-		"slug": "finance-automation", "name": "Finance automation", "icon": "landmark",
+		"slug": "finance-automation", "name": "Finance automation", "icon": "landmark", "demo": "bank",
 		"tagline": "Bank reconciliation and nightly controls in ERPNext.",
 		"intro": "Abenext AI reconciles bank statements and checks your books every night; our implementation team sets up the accounts, banks and approvals behind it.",
 		"products": ["abenext-ai"], "services": ["erpnext-implementation", "support"], "industries": ["manufacturing", "pharma"],
 		"steps": ["Bank accounts and formats set up", "Statements reconciled every month", "Watchdog findings reviewed daily", "Morning report to managers"],
 	},
 	{
-		"slug": "receivables-collections", "name": "Receivables and collections", "icon": "wallet",
+		"slug": "receivables-collections", "name": "Receivables and collections", "icon": "wallet", "demo": "collections",
 		"tagline": "From overdue invoice to payment, with reminders that go out on time.",
 		"intro": "The Collections Agent sends staged reminders with invoices attached; we fit customer terms, credit limits and statements to how you sell.",
 		"products": ["abenext-ai"], "services": ["erpnext-customization"], "industries": ["food", "pharma"],
 		"steps": ["Payment terms and credit limits set", "Reminder stages agreed", "Test mode, then live", "Promised dates and disputes recorded on the customer"],
 	},
 	{
-		"slug": "tax-compliance", "name": "FBR tax compliance", "icon": "receipt-text",
+		"slug": "tax-compliance", "name": "FBR tax compliance", "icon": "receipt-text", "demo": "fbr",
 		"tagline": "Sales invoices reported to FBR from ERPNext.",
 		"intro": "FBR digital invoicing built into ERPNext, with your invoices, taxes and print formats set up to match.",
 		"products": [], "services": ["fbr-e-invoicing", "erpnext-implementation"], "industries": [],
 		"steps": ["Tax templates and invoice fields set", "FBR integration registered", "Tested in FBR's test mode", "Every invoice reported, with its FBR number"],
 	},
 	{
-		"slug": "company-website", "name": "Company website on Frappe", "icon": "globe",
+		"slug": "company-website", "name": "Company website on Frappe", "icon": "globe", "demo": "studio-pages",
 		"tagline": "A website whose enquiries go straight into your system.",
 		"intro": "We build your company website on Frappe so enquiries become leads in ERPNext. With Abenext Studio, your team can edit it themselves.",
 		"products": ["studio"], "services": ["frappe-development", "cloud-hosting"], "industries": [],
