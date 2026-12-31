@@ -4,7 +4,7 @@
 {%- from "abenext_website/templates/includes/abx_sections.html" import section_head, steps, faq, related -%}
 {% block abx_head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":{{ (s.display_name or s.name)|tojson }},"description":{{ s.intro|tojson }},"provider":{"@type":"Organization","name":"Abenext","url":"https://abenext.com"},"url":{{ ("https://abenext.com/services/" + s.slug)|tojson }}}</script>{% endblock %}
 {% block abx_content %}
-{{ page_head([("/services", "Services"), ("/services/" + s.slug, s.name)], "ERPNext services", s.display_name or s.name, s.intro) }}
+{{ page_head([("/services", "Services"), ("/services/" + s.slug, s.name)], s.display_name or s.name, s.intro) }}
 <section class="abx-section abx-section--tight">
 	<div class="abx-container abx-split">
 		<div>

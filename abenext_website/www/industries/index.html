@@ -4,7 +4,7 @@
 {%- from "abenext_website/templates/includes/abx_sections.html" import project_flow -%}
 {% block abx_content %}
 {% set jump %}<nav class="abx-chips abx-jump" aria-label="Industries on this page">{% for i in industries %}<a class="abx-chiplink" href="#{{ i.slug }}">{{ icon(i.icon, 16) }}{{ i.name }}</a>{% endfor %}</nav>{% endset %}
-{{ page_head([("/industries", "Industries")], "Industries", "Built around how your industry works.", "ERPNext set up for the processes, costing and reporting each sector depends on. See how the work runs in projects we've delivered.", jump) }}
+{{ page_head([("/industries", "Industries")], "Built around how your industry works.", "ERPNext set up for the processes, costing and reporting each sector depends on. See how the work runs in projects we've delivered.", jump) }}
 <section class="abx-section abx-irows">
 	<div class="abx-container">
 		{%- for i in industries %}

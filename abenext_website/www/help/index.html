@@ -6,7 +6,7 @@
 	<span class="abx-glow abx-glow--a" aria-hidden="true"></span>
 	<div class="abx-container">
 		{{ crumbs([("/help", "Help Center")]) }}
-		<p class="abx-eyebrow">Help Center</p>
+		<div class="abx-phead__row">
 		<h1>How can we help?</h1>
 		<form class="abx-hsearch" action="/help" method="get" role="search" data-help-search>
 			<label class="sr-only" for="help-q">Search the Help Center</label>
@@ -15,6 +15,7 @@
 			<button class="abx-btn abx-btn--primary" type="submit">Search</button>
 			<ul class="abx-hsearch__suggest" id="help-suggest" role="listbox" hidden></ul>
 		</form>
+		</div>
 	</div>
 </section>
 {% if q %}

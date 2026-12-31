@@ -7,7 +7,6 @@
 	<div class="abx-container abx-prod__grid">
 		<div>
 			{{ crumbs([("/industries", "Industries"), ("/industries/" + i.slug, i.name)]) }}
-			<p class="abx-eyebrow">Industries</p>
 			<h1>ERPNext for {{ i.name|lower|replace("fmcg", "FMCG") }}</h1>
 			<p class="abx-lead">{{ i.text }}</p>
 			<div class="abx-hero__ctas"><a class="abx-btn abx-btn--primary" href="/contact?interest=erpnext-implementation"><span>Talk to us</span>{{ icon("arrow-right", 18) }}</a></div>
