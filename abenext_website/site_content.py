@@ -286,7 +286,7 @@ SOLUTIONS = [
 	{
 		"slug": "company-website", "name": "Company website on Frappe", "icon": "globe",
 		"tagline": "A website whose enquiries go straight into your system.",
-		"intro": "We build your company website on Frappe so enquiries become leads in ERPNext. Abenext Studio will let your team edit it themselves when it's released.",
+		"intro": "We build your company website on Frappe so enquiries become leads in ERPNext. With Abenext Studio, your team can edit it themselves.",
 		"products": ["studio"], "services": ["frappe-development", "cloud-hosting"], "industries": [],
 		"steps": ["Pages and content planned", "Built and hosted on Frappe", "Enquiry form creates leads", "Your team edits content"],
 	},
