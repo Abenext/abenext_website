@@ -331,6 +331,10 @@
 					$("[data-copy]", box).focus();
 					return;
 				}
+				if (form.dataset.done === "redirect" && m.redirect) {
+					window.location.assign(m.redirect);
+					return;
+				}
 				if (form.dataset.done === "secret" && m.signing_secret) {
 					var sb = $(".abx-code", form);
 					$$("[data-secret-field]", sb).forEach(function (el) { el.textContent = m[el.dataset.secretField] || ""; });
