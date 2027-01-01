@@ -63,6 +63,22 @@
 						<button class="abx-btn abx-btn--primary" type="submit"><span>Create account</span>{{ icon("arrow-right", 18) }}</button></div>
 					</form>
 				</section>
+				{% if step == 1 %}
+				<dialog class="abx-pop" id="co-mail" aria-labelledby="co-mail-title" aria-describedby="co-mail-text">
+					<button type="button" class="abx-pop__x" data-pop-close aria-label="Close">{{ icon("x", 20) }}</button>
+					<span class="abx-pop__icon" aria-hidden="true">{{ icon("mail", 34) }}<i>{{ icon("check", 14) }}</i></span>
+					<h2 id="co-mail-title">Check your email</h2>
+					<p id="co-mail-text">We sent a link to <strong data-pop-email>your email address</strong>.</p>
+					<ol>
+						<li><span>1</span>Open the email from Abenext and click the link.</li>
+						<li><span>2</span>Set your password.</li>
+						<li><span>3</span>You come back here with your plan selected.</li>
+					</ol>
+					<p class="abx-pop__hint">Nothing there after a few minutes? Look in your spam folder.</p>
+					<button type="button" class="abx-btn abx-btn--primary" data-pop-close autofocus><span>Got it</span></button>
+					<button type="button" class="abx-pop__link" data-pop-edit>Use a different email</button>
+				</dialog>
+				{% endif %}
 
 				<!-- Step 2 -->
 				<section class="abx-co-step" data-co-step="2"{% if step != 2 %} hidden{% endif %}>
