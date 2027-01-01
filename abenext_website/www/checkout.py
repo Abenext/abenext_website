@@ -104,6 +104,10 @@ def get_context(context):
 			"step": 1 if context.is_guest else 2,
 		}
 	)
+	if context.is_guest:
+		from abenext_website.www.login import social_buttons
+
+		context.provider_logins = social_buttons(context.here)
 	if context.trial_ok is False and context.mode == "trial":
 		context.mode = "subscribe"
 	return context
