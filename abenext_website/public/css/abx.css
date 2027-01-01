@@ -2754,15 +2754,15 @@ a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg,
 @media (prefers-reduced-motion: reduce) { .abx-hprod:hover .abx-rtile__icon, .abx-dlc:hover .abx-rtile__icon { transform: none; } }
 
 /* ---------- Checkout: same look as the pricing page ---------- */
-.abx-checkout { isolation: isolate; padding-top: clamp(28px, 3vw, 44px); background: radial-gradient(760px 380px at 92% 0, rgba(242, 17, 92, .20), transparent 70%), radial-gradient(560px 320px at 0 8%, rgba(255, 117, 159, .14), transparent 70%), linear-gradient(180deg, #FFF3F7 0, var(--white) 560px); }
+.abx-checkout { isolation: isolate; padding-top: clamp(28px, 3vw, 44px); background: var(--white); }
 .abx-checkout > .abx-container { max-width: calc(1160px + 2 * var(--pad-x)); }
 .abx-checkout .abx-steps-bar { max-width: 640px; margin: 0 auto clamp(22px, 2.4vw, 32px); }
-.abx-steps-bar li:not(:last-child)::after { background: #EBC9D5; transition: background var(--duration-ui); }
+.abx-steps-bar li:not(:last-child)::after { background: var(--border); transition: background var(--duration-ui); }
 .abx-steps-bar li.is-done::after { background: var(--success); }
 .abx-steps-bar li.is-current span { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); box-shadow: 0 0 0 5px rgba(242, 17, 92, .13); }
 .abx-checkout__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 372px); gap: 24px; }
 .abx-checkout__main { display: grid; gap: 20px; }
-.abx-checkout__main > .abx-co-step { padding: clamp(22px, 2.8vw, 36px); border: 1px solid #F6D5E0; border-radius: var(--radius-2xl); background: var(--white); box-shadow: 0 24px 60px rgba(194, 13, 73, .09); }
+.abx-checkout__main > .abx-co-step { padding: clamp(22px, 2.8vw, 36px); border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--white); box-shadow: 0 16px 44px rgba(0, 11, 32, .07); }
 .abx-co-step[hidden] { display: none; }
 .abx-checkout .abx-checkout__h1 { font-size: clamp(22px, 2vw, 27px); }
 .abx-checkout .abx-co-form { margin-top: 20px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
@@ -2774,6 +2774,9 @@ a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg,
 .abx-field p.abx-checkout__sub, p.abx-field.abx-checkout__sub { margin-top: -8px; }
 .abx-co-check > span, .abx-field .abx-co-check > span { color: inherit; font-weight: 400; }
 .abx-field--icon select { padding-left: 44px; }
+/* Chrome tints fields that it fills in; keep them white like the others */
+.abx-field :is(input, select, textarea):-webkit-autofill { -webkit-text-fill-color: var(--text-primary); box-shadow: inset 0 0 0 100px var(--white); }
+.abx-field :is(input, select, textarea):-webkit-autofill:focus { box-shadow: inset 0 0 0 100px var(--white), 0 0 0 3px var(--pink-tint); }
 .abx-co-social { display: grid; gap: 10px; }
 .abx-co-social .abx-auth__or { margin: 8px 0 0; }
 .abx-co-social svg { flex: none; }
@@ -2790,7 +2793,7 @@ a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg,
 .abx-co-option input { margin-top: 0; }
 .abx-co-option__icon, .abx-co-peek__icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--pink-tint); color: var(--pink-deep); transition: background var(--duration-ui), color var(--duration-ui); }
 .abx-co-option:has(input:checked) .abx-co-option__icon, .abx-co-peek__icon { background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); color: #fff; }
-.abx-co-summary { overflow: hidden; padding: 0; border-color: #F6D5E0; border-radius: var(--radius-2xl); box-shadow: 0 24px 60px rgba(194, 13, 73, .11); scroll-margin-top: calc(var(--header-h) + 16px); }
+.abx-co-summary { overflow: hidden; padding: 0; border-color: #F6D5E0; border-radius: var(--radius-2xl); box-shadow: 0 16px 44px rgba(0, 11, 32, .08); scroll-margin-top: calc(var(--header-h) + 16px); }
 .abx-co-summary__top { padding: 24px; background: radial-gradient(320px 220px at 100% 0, rgba(242, 17, 92, .22), transparent 72%), linear-gradient(160deg, #FFF3F7, #FBD9E4); }
 .abx-co-summary__top h2 { font: 600 13px/19px var(--font-body); letter-spacing: 0; color: #33445F; }
 .abx-co-summary .abx-co-summary__product { display: flex; align-items: center; gap: 14px; }
