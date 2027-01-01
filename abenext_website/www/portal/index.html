@@ -22,6 +22,22 @@
 </div>
 {%- endmacro %}
 
+{# The theme's curves (home, pricing). abx.js draws them once when the card comes into view. #}
+{% macro curves() -%}
+<svg class="abx-path abx-lic__path" viewBox="0 0 320 300" fill="none" aria-hidden="true" preserveAspectRatio="none">
+	<path d="M-10 236 C 90 300, 210 262, 334 96" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".42"/>
+	<path d="M-10 272 C 110 322, 236 284, 334 164" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".2" data-delay="200"/>
+</svg>
+{%- endmacro %}
+
+{# The way to a first website, from the licence's own state: done, now or later. #}
+{% macro step(n, state, title, text) -%}
+<li class="is-{{ state }}"{% if state == "now" %} aria-current="step"{% endif %}>
+	<span class="abx-lic__dot" aria-hidden="true">{{ icon("check", 16) if state == "done" else n }}</span>
+	<span><strong>{{ title }}{% if state == "done" %}<span class="sr-only"> (done)</span>{% endif %}</strong><small>{{ text }}</small></span>
+</li>
+{%- endmacro %}
+
 {% macro left(date) -%}
 {%- set d = days_left(date) -%}
 {%- if d == 0 %}Ends today{% elif d == 1 %}1 day left{% elif d > 1 %}{{ d }} days left{% endif -%}
@@ -102,14 +118,15 @@
 		<div class="abx-account__list">
 			{% for lic in licences %}
 			{%- set console = lic.studio_handoff or lic.studio_console -%}
-			<article class="abx-lic abx-lic--{{ lic.state }}" aria-labelledby="lic-{{ loop.index }}">
+			<article class="abx-lic abx-lic--{{ lic.state }}" data-reveal aria-labelledby="lic-{{ loop.index }}">
 				<div class="abx-lic__side">
+					{{ curves() }}
 					<div class="abx-lic__top"><span class="abx-lic__icon" aria-hidden="true">{{ icon(product_icons.get(lic.product, "package"), 26) }}</span>{{ pill("ok" if lic.state == "active" else ("warn" if lic.state == "grace" else "off"), lic.state_label) }}</div>
 					<h3 id="lic-{{ loop.index }}">{{ (lic.product_name)|e }}</h3>
 					<p>{{ (lic.plan_name)|e }}</p>
 					<div class="abx-lic__actions">
 						{% if lic.open_invoice %}
-						<a class="abx-btn abx-btn--primary" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice {{ (lic.open_invoice)|e }}</span>{{ icon("arrow-right", 18) }}</a>
+						<a class="abx-btn abx-btn--primary" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice <small>{{ (lic.open_invoice)|e }}</small></span>{{ icon("arrow-right", 18) }}</a>
 						{% elif not lic.has_live_subscription %}
 						<a class="abx-btn abx-btn--{{ 'primary' if lic.trial or lic.state == 'read_only' else 'secondary' }}" href="/portal/subscribe?product={{ lic.product|urlencode }}"><span>{{ "Subscribe" if lic.trial else "Renew" }}</span>{{ icon("arrow-right", 18) }}</a>
 						{% endif %}
@@ -144,8 +161,12 @@
 					<p class="abx-licence__note">Your data stays available to view and export in your site. Pay the open invoice to restore full use.</p>
 					{% elif lic.state == "grace" %}
 					<p class="abx-licence__note">Your payment is due. Everything keeps working until the date above.</p>
-					{% elif lic.studio_account and lic.activated and console and not lic.sites_used %}
-					<p class="abx-licence__note abx-licence__note--next"><strong>Next:</strong> open the Studio console and create your first website.</p>
+					{% elif lic.studio_account and console and lic.state == "active" and not lic.sites_used %}
+					<ol class="abx-lic__steps" aria-label="Getting started">
+						{{ step(1, "done", "Licence active", "Your plan is ready to use") }}
+						{{ step(2, "done" if lic.activated else "now", "Studio account", "Activated" if lic.activated else "Open the Studio console to activate it") }}
+						{{ step(3, "now" if lic.activated else "later", "First website", "Open the Studio console to create it") }}
+					</ol>
 					{% endif %}
 					{% if lic.studio_account and lic.can_get_code and not lic.activated and not lic.studio_handoff %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
@@ -190,14 +211,15 @@
 			{% endfor %}
 
 			{% for lic in ai_licences or [] %}
-			<article class="abx-lic abx-lic--{{ 'active' if lic.status == 'Active' else ('grace' if lic.status == 'Grace' else 'read_only') }}"{% if loop.first %} id="abenext-ai"{% endif %} aria-labelledby="ai-{{ loop.index }}">
+			<article class="abx-lic abx-lic--{{ 'active' if lic.status == 'Active' else ('grace' if lic.status == 'Grace' else 'read_only') }}"{% if loop.first %} id="abenext-ai"{% endif %} data-reveal aria-labelledby="ai-{{ loop.index }}">
 				<div class="abx-lic__side">
+					{{ curves() }}
 					<div class="abx-lic__top"><span class="abx-lic__icon" aria-hidden="true">{{ icon("sparkles", 26) }}</span>{{ pill("ok" if lic.status == "Active" else ("warn" if lic.status == "Grace" else "off"), lic.state_label) }}</div>
 					<h3 id="ai-{{ loop.index }}">Abenext AI</h3>
 					<p>{{ (lic.plan_name or "")|e }}</p>
 					<div class="abx-lic__actions">
 						{% if lic.open_invoice %}
-						<a class="abx-btn abx-btn--primary" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice {{ (lic.open_invoice)|e }}</span>{{ icon("arrow-right", 18) }}</a>
+						<a class="abx-btn abx-btn--primary" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice <small>{{ (lic.open_invoice)|e }}</small></span>{{ icon("arrow-right", 18) }}</a>
 						{% elif not lic.has_live_subscription %}
 						<a class="abx-btn abx-btn--{{ 'primary' if lic.trial or lic.status != 'Active' else 'secondary' }}" href="/pricing#abenext_ai"><span>{{ "Subscribe" if lic.trial else "Renew" }}</span>{{ icon("arrow-right", 18) }}</a>
 						{% endif %}
