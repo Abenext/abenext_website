@@ -1213,7 +1213,7 @@ line.abx-signal { stroke: var(--brand-pink); stroke-width: 10; stroke-linecap: r
 .abx-auth__form { display: grid; gap: 16px; }
 .abx-field--icon { position: relative; }
 .abx-field--icon input { padding-left: 44px; }
-.abx-field__ico { position: absolute; left: 14px; bottom: 15px; color: var(--steel); display: inline-flex; pointer-events: none; transition: color var(--duration-fast); }
+.abx-field__ico { position: absolute; left: 14px; bottom: 15px; color: var(--pink-deep); display: inline-flex; pointer-events: none; transition: color var(--duration-fast); }
 .abx-field--icon:focus-within .abx-field__ico { color: var(--pink-deep); }
 .abx-field__toggle { position: absolute; right: 8px; bottom: 8px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; font: 600 13px/18px var(--font-body); color: var(--text-secondary); cursor: pointer; }
 .abx-field__toggle:hover { background: var(--frost); color: var(--text-primary); }

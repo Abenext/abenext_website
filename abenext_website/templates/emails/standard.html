@@ -1,0 +1,68 @@
+{#- Every email from this site. Replaces Frappe's template of the same name; the variables are Frappe's.
+    Emails with a title (sign-up, password reset, notifications) get the Abenext card. Plain messages, such as
+    a reply written in Desk, stay plain and only get the signature. Email programs ignore most CSS: keep tables
+    and inline styles. -#}
+{%- set card = header or with_container or ("data-abx-card" in (content or "")) -%}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<meta name="viewport" content="width=device-width" />
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="color-scheme" content="light" />
+	<meta name="supported-color-schemes" content="light" />
+	<title>{{ subject or "" }}</title>
+	<style type="text/css">
+		.abx-mail a { color: #C20D49; }
+		.abx-mail a.btn.btn-primary { background-color: #C20D49; color: #FFFFFF; padding: 12px 26px; font-size: 15px; font-weight: 600; border-radius: 8px; }
+		@media only screen and (max-width: 620px) {
+			.abx-mail-outer { padding: 16px 10px !important; }
+			.abx-mail-pad { padding-left: 22px !important; padding-right: 22px !important; }
+		}
+	</style>
+</head>
+
+<body style="margin: 0; padding: 0;">
+{%- if card %}
+	<table class="abx-mail" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F5F7FB" style="background-color: #F5F7FB; font-family: Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+		<tr>
+			<td class="abx-mail-outer" align="center" valign="top" style="padding: 40px 16px;">
+				<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="max-width: 580px; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; border-collapse: separate; overflow: hidden;">
+					<tr>
+						<td height="5" bgcolor="#F2115C" style="height: 5px; line-height: 5px; font-size: 0; background-color: #F2115C; border-radius: 16px 16px 0 0;">&nbsp;</td>
+					</tr>
+					<tr>
+						<td class="abx-mail-pad" align="left" style="padding: 30px 40px 0;">
+							<a href="{{ site_url }}" style="text-decoration: none;"><img src="{{ brand_logo or '/assets/abenext_website/images/email-logo.png' }}" alt="Abenext" height="39" style="display: block; height: 39px; width: auto; border: 0;" /></a>
+						</td>
+					</tr>
+					{%- if header %}
+					<tr>
+						<td class="abx-mail-pad" style="padding: 28px 40px 0;">{{ header }}</td>
+					</tr>
+					{%- endif %}
+					<tr>
+						<td class="abx-mail-pad" style="padding: 12px 40px 34px; font-size: 15px; line-height: 24px; color: #33445F;">{{ content }}</td>
+					</tr>
+					<tr>
+						<td class="abx-mail-pad" data-email-footer="true" bgcolor="#FFF7FA" style="padding: 22px 40px 24px; background-color: #FFF7FA; border-top: 1px solid #F6D5E0; border-radius: 0 0 16px 16px;">{{ footer }}</td>
+					</tr>
+				</table>
+				<div class="print-html">{{ print_html or "" }}</div>
+			</td>
+		</tr>
+	</table>
+{%- else %}
+	<table class="body-table" border="0" cellpadding="0" cellspacing="0" width="100%">
+		<tr>
+			<td class="body-content" valign="top">
+				<div class="email-body">{{ content }}</div>
+				<div data-email-footer="true" style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #E2E8F0;">{{ footer }}</div>
+				<div class="print-html">{{ print_html or "" }}</div>
+			</td>
+		</tr>
+	</table>
+{%- endif %}
+</body>
+
+</html>

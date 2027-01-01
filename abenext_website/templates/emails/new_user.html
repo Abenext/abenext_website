@@ -1,0 +1,11 @@
+{%- from "abenext_website/templates/includes/abx_email.html" import button, fallback with context -%}
+<div>{{ _("Hello") }} {{ first_name | e }}{% if last_name %} {{ last_name | e }}{% endif %},</div>
+<div style="margin-top: 12px;">{% if created_by and created_by != "Administrator" %}{{ _("{0} created an Abenext account for you.").format(created_by | e) }}{% else %}{{ _("Your Abenext account has been created.") }}{% endif %} {{ _("Set your password to finish, then sign in with this email address:") }}</div>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top: 18px;">
+	<tr>
+		<td bgcolor="#FFF3F7" style="padding: 14px 18px; background-color: #FFF3F7; border: 1px solid #F6D5E0; border-radius: 10px; font-size: 15px; font-weight: 600; color: #000B20; word-break: break-all;">{{ user | e }}</td>
+	</tr>
+</table>
+{{ button(link, _("Set your password")) }}
+<div style="margin-bottom: 20px;">{{ _("If you weren't expecting this email, you can ignore it.") }}</div>
+{{ fallback(link) }}
