@@ -9,14 +9,37 @@
 </div>
 {%- endmacro %}
 
+{% macro pill(state, label) -%}
+<span class="abx-pill abx-pill--{{ state }}">{{ label|e }}</span>
+{%- endmacro %}
+
+{# One fact about a licence. `value` is already escaped; `note` is small text under it. #}
+{% macro fact(ico, label, value, note="", used=None) -%}
+<div class="abx-lic__fact">
+	<span class="abx-lic__fico" aria-hidden="true">{{ icon(ico, 18) }}</span>
+	<dt>{{ label }}</dt>
+	<dd>{{ value }}{% if note %}<small>{{ note }}</small>{% endif %}{% if used is not none %}<i class="abx-lic__bar" style="--used: {{ used }}%" aria-hidden="true"></i>{% endif %}</dd>
+</div>
+{%- endmacro %}
+
+{% macro left(date) -%}
+{%- set d = days_left(date) -%}
+{%- if d == 0 %}Ends today{% elif d == 1 %}1 day left{% elif d > 1 %}{{ d }} days left{% endif -%}
+{%- endmacro %}
+
 {% block abx_content %}
-<section class="abx-section abx-portal" aria-labelledby="portal-title">
+{%- set ns = namespace(due=[]) -%}
+{%- for inv in invoices or [] %}{% if inv.outstanding_amount > 0.005 and inv.notice_status != "Submitted" %}{% set ns.due = ns.due + [inv] %}{% endif %}{% endfor -%}
+<section class="abx-section abx-portal abx-account" aria-labelledby="portal-title">
 	<div class="abx-container">
 		<div class="abx-portal__head">
-			<div>
-				<p class="abx-eyebrow">Your account</p>
-				<h1 id="portal-title">{{ (customer_name if customer else "Set up your account")|e }}</h1>
-				<p class="abx-portal__who">Signed in as {{ (user_email)|e }}{% if customer %} · Billing in {{ (currency)|e }}{% endif %}</p>
+			<div class="abx-account__who">
+				<span class="abx-account__badge" aria-hidden="true">{{ icon("building-2" if customer else "users", 28) }}</span>
+				<div>
+					<p class="abx-account__eyebrow">Your account</p>
+					<h1 id="portal-title">{{ (customer_name if customer else "Set up your account")|e }}</h1>
+					<p class="abx-portal__who">Signed in as {{ (user_email)|e }}{% if customer %} · Billing in {{ (currency)|e }}{% endif %}</p>
+				</div>
 			</div>
 			<div class="abx-portal__head-actions">
 				{% if customer %}<a class="abx-btn abx-btn--primary abx-btn--sm" href="/pricing"><span>Add a product</span>{{ icon("plus", 18) }}</a>{% endif %}
@@ -58,6 +81,14 @@
 		</form>
 		{% else %}
 
+		{% if ns.due %}
+		<div class="abx-account__due">
+			{{ icon("receipt-text", 22) }}
+			<p>{% if ns.due|length == 1 %}<strong>Invoice {{ ns.due[0].name|e }} is waiting for payment.</strong> {{ money(ns.due[0].outstanding_amount, ns.due[0].currency) }}, due {{ frappe.utils.formatdate(ns.due[0].due_date, "d MMM yyyy") }}.{% else %}<strong>{{ ns.due|length }} invoices are waiting for payment.</strong>{% endif %}</p>
+			<a class="abx-link" href="{{ "/portal/invoice?name=" ~ (ns.due[0].name|urlencode) if ns.due|length == 1 else "#invoices" }}"><span>{{ "Pay now" if ns.due|length == 1 else "See invoices" }}</span>{{ icon("arrow-right", 18) }}</a>
+		</div>
+		{% endif %}
+
 		<h2 class="abx-portal__h2">Licences</h2>
 		{% if not licences and not ai_licences %}
 		<div class="abx-portal__empty">
@@ -68,72 +99,55 @@
 			</div>
 		</div>
 		{% endif %}
-		<div class="abx-portal__licences">
+		<div class="abx-account__list">
 			{% for lic in licences %}
-			<article class="abx-licence abx-licence--{{ lic.state }}" aria-labelledby="lic-{{ loop.index }}">
-				<header class="abx-licence__top">
-					<div>
-						<h3 id="lic-{{ loop.index }}">{{ (lic.product_name)|e }}</h3>
-						<p>{{ (lic.plan_name)|e }}</p>
+			{%- set console = lic.studio_handoff or lic.studio_console -%}
+			<article class="abx-lic abx-lic--{{ lic.state }}" aria-labelledby="lic-{{ loop.index }}">
+				<div class="abx-lic__side">
+					<div class="abx-lic__top"><span class="abx-lic__icon" aria-hidden="true">{{ icon(product_icons.get(lic.product, "package"), 26) }}</span>{{ pill("ok" if lic.state == "active" else ("warn" if lic.state == "grace" else "off"), lic.state_label) }}</div>
+					<h3 id="lic-{{ loop.index }}">{{ (lic.product_name)|e }}</h3>
+					<p>{{ (lic.plan_name)|e }}</p>
+					<div class="abx-lic__actions">
+						{% if lic.open_invoice %}
+						<a class="abx-btn abx-btn--primary" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice {{ (lic.open_invoice)|e }}</span>{{ icon("arrow-right", 18) }}</a>
+						{% elif not lic.has_live_subscription %}
+						<a class="abx-btn abx-btn--{{ 'primary' if lic.trial or lic.state == 'read_only' else 'secondary' }}" href="/portal/subscribe?product={{ lic.product|urlencode }}"><span>{{ "Subscribe" if lic.trial else "Renew" }}</span>{{ icon("arrow-right", 18) }}</a>
+						{% endif %}
+						{% set kind = "secondary" if lic.open_invoice or (not lic.has_live_subscription and (lic.trial or lic.state == "read_only")) else "primary" %}
+						{% if lic.studio_handoff %}
+						<form data-portal="abenext_server.customer_portal.portal.open_studio_console" data-csrf="{{ csrf_token }}" data-done="redirect">
+							<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
+							<button class="abx-btn abx-btn--{{ kind }}" type="submit"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</button>
+							{{ status("console-" ~ loop.index) }}
+						</form>
+						{% elif lic.studio_console %}
+						<a class="abx-btn abx-btn--{{ kind }}" href="{{ lic.studio_console|e }}" rel="noopener"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</a>
+						{% endif %}
 					</div>
-					<span class="abx-pill abx-pill--{{ 'ok' if lic.state == 'active' else ('warn' if lic.state == 'grace' else 'off') }}">{{ (lic.state_label)|e }}</span>
-				</header>
-				<dl class="abx-licence__facts">
-					{% if lic.studio_account %}
-					<div><dt>Studio account</dt><dd>{% if lic.activated %}<span class="abx-licence__ok">Activated</span>{% else %}Not activated yet{% endif %}</dd></div>
-					<div><dt>Websites</dt><dd>{{ lic.sites_used }} of {{ lic.site_limit if lic.site_limit else "unlimited" }}</dd></div>
-					{% if lic.storage_mb %}<div><dt>Storage per website</dt><dd>{{ "%g"|format(lic.storage_mb / 1024) }} GB</dd></div>{% endif %}
-					{% else %}
-					<div><dt>Site</dt><dd>{{ (lic.site_domain or "Not set")|e }}{% if lic.activated %} <span class="abx-licence__ok">· activated</span>{% endif %}</dd></div>
-					{% endif %}
-					{% if lic.trial %}
-					<div><dt>Trial until</dt><dd>{{ frappe.utils.formatdate(lic.paid_through, "d MMM yyyy") }}</dd></div>
-					{% elif lic.paid_through %}
-					<div><dt>Paid through</dt><dd>{{ frappe.utils.formatdate(lic.paid_through, "d MMM yyyy") }}</dd></div>
-					{% endif %}
-					{% if lic.state == "grace" %}
-					<div><dt>Full use until</dt><dd>{{ frappe.utils.formatdate(lic.grace_until, "d MMM yyyy") }}</dd></div>
-					{% endif %}
-					{% if lic.state == "read_only" %}
-					<div><dt>Why read-only</dt><dd>{{ (lic.reason)|e }}</dd></div>
-					{% endif %}
-					{% if lic.cancels_at_period_end %}
-					<div><dt>Subscription</dt><dd>Ends at the end of the paid period</dd></div>
-					{% endif %}
-				</dl>
-				{% if lic.state == "read_only" and lic.reason == "Not paid" %}
-				<p class="abx-licence__note">Your data stays available to view and export in your site. Pay the open invoice to restore full use.</p>
-				{% elif lic.state == "grace" %}
-				<p class="abx-licence__note">Your payment is due. Everything keeps working until the date above.</p>
-				{% endif %}
-
-				<div class="abx-licence__actions">
-					{% if lic.open_invoice %}
-					<a class="abx-btn abx-btn--primary abx-btn--sm" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice {{ (lic.open_invoice)|e }}</span>{{ icon("arrow-right", 18) }}</a>
-					{% elif not lic.has_live_subscription %}
-					<a class="abx-btn abx-btn--{{ 'primary' if lic.trial or lic.state == 'read_only' else 'secondary' }} abx-btn--sm" href="/portal/subscribe?product={{ lic.product|urlencode }}"><span>{{ "Subscribe" if lic.trial else "Renew" }}</span>{{ icon("arrow-right", 18) }}</a>
-					{% endif %}
-					{% if lic.has_live_subscription and not lic.cancels_at_period_end %}
-					<form data-portal="abenext_server.customer_portal.portal.cancel_at_period_end" data-csrf="{{ csrf_token }}" data-confirm="Stop renewing {{ (lic.product_name)|e }}? It keeps working until the end of the paid period.">
-						<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
-						<button class="abx-btn abx-btn--ghost abx-btn--sm" type="submit"><span>Stop renewing</span></button>
-						{{ status("cancel-" ~ loop.index) }}
-					</form>
-					{% endif %}
 				</div>
-
-				{% if lic.studio_handoff %}
-				<form class="abx-licence__actions" data-portal="abenext_server.customer_portal.portal.open_studio_console" data-csrf="{{ csrf_token }}" data-done="redirect">
-					<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
-					<button class="abx-btn abx-btn--primary abx-btn--sm" type="submit"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</button>
-					{{ status("console-" ~ loop.index) }}
-				</form>
-				{% elif lic.studio_console %}
-				<div class="abx-licence__actions">
-					<a class="abx-btn abx-btn--primary abx-btn--sm" href="{{ lic.studio_console|e }}" rel="noopener"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</a>
-				</div>
-				{% endif %}
-				{% if lic.studio_account and lic.can_get_code and not lic.activated and not lic.studio_handoff %}
+				<div class="abx-lic__main">
+					<dl class="abx-lic__facts">
+						{% if lic.studio_account %}
+						{{ fact("circle-check", "Studio account", '<span class="abx-licence__ok">Activated</span>' if lic.activated else "Not activated yet") }}
+						{{ fact("globe", "Websites", (lic.sites_used ~ " of " ~ lic.site_limit) if lic.site_limit else lic.sites_used, "" if lic.site_limit else "No limit on your plan", [100, (100 * (lic.sites_used or 0) / lic.site_limit)|round|int]|min if lic.site_limit else None) }}
+						{% if lic.storage_mb %}{{ fact("database", "Storage per website", ("%g"|format(lic.storage_mb / 1024)) ~ " GB") }}{% endif %}
+						{% else %}
+						{{ fact("server", "Site", (lic.site_domain or "Not set")|e, '<span class="abx-licence__ok">Activated</span>' if lic.activated else "Not activated yet") }}
+						{% endif %}
+						{% if lic.trial %}{{ fact("calendar", "Trial until", frappe.utils.formatdate(lic.paid_through, "d MMM yyyy"), left(lic.paid_through)) }}
+						{% elif lic.paid_through %}{{ fact("calendar", "Paid through", frappe.utils.formatdate(lic.paid_through, "d MMM yyyy"), left(lic.paid_through)) }}{% endif %}
+						{% if lic.state == "grace" %}{{ fact("clock", "Full use until", frappe.utils.formatdate(lic.grace_until, "d MMM yyyy"), left(lic.grace_until)) }}{% endif %}
+						{% if lic.state == "read_only" %}{{ fact("lock", "Why read-only", (lic.reason or "")|e) }}{% endif %}
+						{% if lic.cancels_at_period_end %}{{ fact("info", "Subscription", "Ends at the end of the paid period") }}{% endif %}
+					</dl>
+					{% if lic.state == "read_only" and lic.reason == "Not paid" %}
+					<p class="abx-licence__note">Your data stays available to view and export in your site. Pay the open invoice to restore full use.</p>
+					{% elif lic.state == "grace" %}
+					<p class="abx-licence__note">Your payment is due. Everything keeps working until the date above.</p>
+					{% elif lic.studio_account and lic.activated and console and not lic.sites_used %}
+					<p class="abx-licence__note abx-licence__note--next"><strong>Next:</strong> open the Studio console and create your first website.</p>
+					{% endif %}
+					{% if lic.studio_account and lic.can_get_code and not lic.activated and not lic.studio_handoff %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
 					<p class="abx-licence__note">Open your Studio account with this code: in the Studio console, choose <strong>Open your account</strong>, then enter it once.</p>
 					<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
@@ -145,7 +159,7 @@
 						<p class="abx-code__hint">Enter it in the Studio console within 24 hours. It works once and is shown only now.</p>
 					</div>
 				</form>
-				{% elif lic.can_get_code and not lic.studio_account %}
+					{% elif lic.can_get_code and not lic.studio_account %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
 					<div class="abx-field">
 						<label for="site-{{ loop.index }}">Activate on site</label>
@@ -160,46 +174,46 @@
 						<p class="abx-code__hint">Enter it in the app on that site within 24 hours. It works once and is shown only now. Activating on a new site moves the licence there.</p>
 					</div>
 				</form>
-				{% endif %}
-			</article>
-			{% endfor %}
-		</div>
-
-		{% if ai_licences %}
-		<h2 class="abx-portal__h2" id="abenext-ai">Abenext AI</h2>
-		<div class="abx-portal__licences">
-			{% for lic in ai_licences %}
-			<article class="abx-licence abx-licence--{{ 'active' if lic.status == 'Active' else ('grace' if lic.status == 'Grace' else 'read_only') }}" aria-labelledby="ai-{{ loop.index }}">
-				<header class="abx-licence__top">
-					<div>
-						<h3 id="ai-{{ loop.index }}">Abenext AI</h3>
-						<p>{{ (lic.plan_name or "")|e }}{% if lic.monthly_lines %} · {{ "{:,}".format(lic.monthly_lines) }} AI lines a month{% endif %}</p>
-					</div>
-					<span class="abx-pill abx-pill--{{ 'ok' if lic.status == 'Active' else ('warn' if lic.status == 'Grace' else 'off') }}">{{ (lic.state_label)|e }}</span>
-				</header>
-				<dl class="abx-licence__facts">
-					<div><dt>Site</dt><dd>{{ (lic.site_domain or "Not set")|e }}</dd></div>
-					<div><dt>Licence ID</dt><dd><code>{{ (lic.name)|e }}</code></dd></div>
-					{% if lic.valid_till %}<div><dt>{{ "Trial until" if lic.trial else "Paid through" }}</dt><dd>{{ frappe.utils.formatdate(lic.valid_till, "d MMM yyyy") }}</dd></div>{% endif %}
-					{% if lic.tools %}<div><dt>Includes</dt><dd>{{ lic.tools|join(", ") }}</dd></div>{% endif %}
-					{% if lic.cancels_at_period_end %}<div><dt>Subscription</dt><dd>Ends at the end of the paid period</dd></div>{% endif %}
-				</dl>
-				{% if lic.state_label == "Waiting for payment" %}<p class="abx-licence__note">AI features turn on when we confirm your payment.</p>{% endif %}
-				<div class="abx-licence__actions">
-					{% if lic.open_invoice %}
-					<a class="abx-btn abx-btn--primary abx-btn--sm" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice {{ (lic.open_invoice)|e }}</span>{{ icon("arrow-right", 18) }}</a>
-					{% elif not lic.has_live_subscription %}
-					<a class="abx-btn abx-btn--{{ 'primary' if lic.trial or lic.status != 'Active' else 'secondary' }} abx-btn--sm" href="/pricing#abenext_ai"><span>{{ "Subscribe" if lic.trial else "Renew" }}</span>{{ icon("arrow-right", 18) }}</a>
 					{% endif %}
 					{% if lic.has_live_subscription and not lic.cancels_at_period_end %}
-					<form data-portal="abenext_server.customer_portal.ai_adapter.cancel_at_period_end" data-csrf="{{ csrf_token }}" data-confirm="Stop renewing Abenext AI? AI features keep working until the end of the paid period.">
-						<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
-						<button class="abx-btn abx-btn--ghost abx-btn--sm" type="submit"><span>Stop renewing</span></button>
-						{{ status("ai-cancel-" ~ loop.index) }}
-					</form>
+					<div class="abx-lic__foot">
+						<p>Your subscription renews until you stop it.</p>
+						<form data-portal="abenext_server.customer_portal.portal.cancel_at_period_end" data-csrf="{{ csrf_token }}" data-confirm="Stop renewing {{ (lic.product_name)|e }}? It keeps working until the end of the paid period.">
+							<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
+							<button class="abx-btn abx-btn--ghost abx-btn--sm" type="submit"><span>Stop renewing</span></button>
+							{{ status("cancel-" ~ loop.index) }}
+						</form>
+					</div>
 					{% endif %}
 				</div>
-				{% if lic.can_reveal %}
+			</article>
+			{% endfor %}
+
+			{% for lic in ai_licences or [] %}
+			<article class="abx-lic abx-lic--{{ 'active' if lic.status == 'Active' else ('grace' if lic.status == 'Grace' else 'read_only') }}"{% if loop.first %} id="abenext-ai"{% endif %} aria-labelledby="ai-{{ loop.index }}">
+				<div class="abx-lic__side">
+					<div class="abx-lic__top"><span class="abx-lic__icon" aria-hidden="true">{{ icon("sparkles", 26) }}</span>{{ pill("ok" if lic.status == "Active" else ("warn" if lic.status == "Grace" else "off"), lic.state_label) }}</div>
+					<h3 id="ai-{{ loop.index }}">Abenext AI</h3>
+					<p>{{ (lic.plan_name or "")|e }}</p>
+					<div class="abx-lic__actions">
+						{% if lic.open_invoice %}
+						<a class="abx-btn abx-btn--primary" href="/portal/invoice?name={{ lic.open_invoice|urlencode }}"><span>Pay invoice {{ (lic.open_invoice)|e }}</span>{{ icon("arrow-right", 18) }}</a>
+						{% elif not lic.has_live_subscription %}
+						<a class="abx-btn abx-btn--{{ 'primary' if lic.trial or lic.status != 'Active' else 'secondary' }}" href="/pricing#abenext_ai"><span>{{ "Subscribe" if lic.trial else "Renew" }}</span>{{ icon("arrow-right", 18) }}</a>
+						{% endif %}
+					</div>
+				</div>
+				<div class="abx-lic__main">
+					<dl class="abx-lic__facts">
+						{{ fact("server", "Site", (lic.site_domain or "Not set")|e) }}
+						{{ fact("key-round", "Licence ID", "<code>" ~ (lic.name|e) ~ "</code>") }}
+						{% if lic.valid_till %}{{ fact("calendar", "Trial until" if lic.trial else "Paid through", frappe.utils.formatdate(lic.valid_till, "d MMM yyyy"), left(lic.valid_till)) }}{% endif %}
+						{% if lic.monthly_lines %}{{ fact("activity", "AI lines a month", "{:,}".format(lic.monthly_lines)) }}{% endif %}
+						{% if lic.tools %}{{ fact("list", "Includes", lic.tools|join(", ")|e) }}{% endif %}
+						{% if lic.cancels_at_period_end %}{{ fact("info", "Subscription", "Ends at the end of the paid period") }}{% endif %}
+					</dl>
+					{% if lic.state_label == "Waiting for payment" %}<p class="abx-licence__note">AI features turn on when we confirm your payment.</p>{% endif %}
+					{% if lic.can_reveal %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.ai_adapter.reveal_secret" data-csrf="{{ csrf_token }}" data-done="secret">
 					<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
 					<p class="abx-licence__hint">Connect your site: in ERPNext open <b>AI Settings</b> and enter the Server URL, Licence ID and Signing Secret, then click <b>Test Connection</b>.</p>
@@ -218,26 +232,36 @@
 						<p class="abx-code__hint">Keep the secret private: anyone with it can use your AI allowance. Each time it's shown, we record it on your licence.</p>
 					</div>
 				</form>
-				{% endif %}
+					{% endif %}
+					{% if lic.has_live_subscription and not lic.cancels_at_period_end %}
+					<div class="abx-lic__foot">
+						<p>Your subscription renews until you stop it.</p>
+						<form data-portal="abenext_server.customer_portal.ai_adapter.cancel_at_period_end" data-csrf="{{ csrf_token }}" data-confirm="Stop renewing Abenext AI? AI features keep working until the end of the paid period.">
+							<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
+							<button class="abx-btn abx-btn--ghost abx-btn--sm" type="submit"><span>Stop renewing</span></button>
+							{{ status("ai-cancel-" ~ loop.index) }}
+						</form>
+					</div>
+					{% endif %}
+				</div>
 			</article>
 			{% endfor %}
 		</div>
-		{% endif %}
 
-		<h2 class="abx-portal__h2">Invoices</h2>
+		<h2 class="abx-portal__h2" id="invoices">Invoices</h2>
 		{% if invoices %}
 		<div class="abx-table-wrap" tabindex="0" role="region" aria-label="Invoices">
-			<table class="abx-table">
+			<table class="abx-table abx-table--cards">
 				<thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Due</th><th scope="col" class="abx-num">Amount</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
 				<tbody>
 				{% for inv in invoices %}
 				{%- set unpaid = inv.outstanding_amount > 0.005 -%}
 				<tr>
 					<th scope="row">{{ (inv.name)|e }}</th>
-					<td>{{ frappe.utils.formatdate(inv.posting_date, "d MMM yyyy") }}</td>
-					<td>{{ frappe.utils.formatdate(inv.due_date, "d MMM yyyy") }}</td>
-					<td class="abx-num">{{ money(inv.grand_total, inv.currency) }}</td>
-					<td>
+					<td data-label="Date">{{ frappe.utils.formatdate(inv.posting_date, "d MMM yyyy") }}</td>
+					<td data-label="Due">{{ frappe.utils.formatdate(inv.due_date, "d MMM yyyy") }}</td>
+					<td data-label="Amount" class="abx-num">{{ money(inv.grand_total, inv.currency) }}</td>
+					<td data-label="Status">
 						{% if not unpaid %}<span class="abx-pill abx-pill--ok">Paid</span>
 						{% elif inv.notice_status == "Submitted" %}<span class="abx-pill abx-pill--info">Checking your payment</span>
 						{% elif inv.notice_status == "Rejected" %}<span class="abx-pill abx-pill--warn">Payment not confirmed</span>
@@ -253,7 +277,23 @@
 		{% else %}
 		<p class="abx-portal__muted">No invoices yet.</p>
 		{% endif %}
+
+		<h2 class="abx-portal__h2">Help</h2>
+		<ul class="abx-account__help">
+			<li><a href="/help"><span class="abx-chip-icon" aria-hidden="true">{{ icon("book-open", 20) }}</span><span><strong>Help Center</strong>Guides for every application</span>{{ icon("arrow-right", 16) }}</a></li>
+			<li><a href="/support"><span class="abx-chip-icon" aria-hidden="true">{{ icon("life-buoy", 20) }}</span><span><strong>Support</strong>How to reach us, and what to include</span>{{ icon("arrow-right", 16) }}</a></li>
+			<li><a href="/update-password"><span class="abx-chip-icon" aria-hidden="true">{{ icon("lock", 20) }}</span><span><strong>Password</strong>Change the password of your account</span>{{ icon("arrow-right", 16) }}</a></li>
+		</ul>
 		{% endif %}
 	</div>
 </section>
+<dialog class="abx-pop abx-pop--ask" id="abx-ask" aria-labelledby="abx-ask-title" aria-describedby="abx-ask-text">
+	<span class="abx-pop__icon" aria-hidden="true">{{ icon("circle-alert", 32) }}</span>
+	<h2 id="abx-ask-title"></h2>
+	<p id="abx-ask-text"></p>
+	<div class="abx-pop__btns">
+		<button type="button" class="abx-btn abx-btn--secondary" data-ask="no" autofocus><span>Cancel</span></button>
+		<button type="button" class="abx-btn abx-btn--primary" data-ask="yes"><span></span></button>
+	</div>
+</dialog>
 {% endblock %}

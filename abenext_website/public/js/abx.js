@@ -291,12 +291,30 @@
 		} catch (x) {}
 		return (j && typeof j.exception === "string" && j.exception.split(": ").slice(1).join(": ")) || fallback;
 	}
+	/* Asks before something that can't be undone. The first sentence becomes the title. */
+	function ask(question, submitter, yes) {
+		var box = $("#abx-ask");
+		if (!box || typeof box.showModal !== "function") { if (window.confirm(question)) yes(); return; }
+		var cut = question.indexOf("?") + 1, go = $('[data-ask="yes"]', box), ok = false;
+		$("h2", box).textContent = question.slice(0, cut); $("p", box).textContent = question.slice(cut).trim();
+		$("span", go).textContent = submitter ? submitter.textContent.trim() : "Continue";
+		box.onclick = function (e) {
+			var b = e.target.closest("[data-ask]");
+			if (b || e.target === box) { ok = !!b && b.dataset.ask === "yes"; box.close(); }
+		};
+		box.onclose = function () { if (ok) yes(); };
+		box.showModal();
+	}
 	$$("form[data-portal]").forEach(function (form) {
 		form.addEventListener("submit", function (e) {
 			e.preventDefault();
 			var submitter = e.submitter || $("button[type=submit]", form);
-			if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) return;
-			if (submitter && submitter.dataset.confirmRotate && !window.confirm(submitter.dataset.confirmRotate)) return;
+			var question = (submitter && submitter.dataset.confirmRotate) || form.dataset.confirm;
+			if (question && form.dataset.confirmed !== "1") {
+				ask(question, submitter, function () { form.dataset.confirmed = "1"; form.requestSubmit(submitter); });
+				return;
+			}
+			delete form.dataset.confirmed;
 			var missing = $$("[required]", form).filter(function (el) { return el.type === "checkbox" ? !el.checked : !String(el.value || "").trim(); });
 			$$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
 			if (missing.length) {
