@@ -150,9 +150,9 @@
 					</form>
 					{% endif %}
 					{% if provider_logins %}
-					<div class="abx-auth__or"><span>or continue with</span></div>
+					<div class="abx-auth__or"><span>or</span></div>
 					<div class="abx-auth__social">
-						{% for p in provider_logins %}<a class="abx-btn abx-btn--secondary" href="{{ p.auth_url }}">{{ p.icon or "" }}<span>{{ (p.provider_name)|e }}</span></a>{% endfor %}
+						{% for p in provider_logins %}<a class="abx-btn abx-btn--secondary" href="{{ p.auth_url }}">{{ p.icon or "" }}<span>Continue with {{ (p.provider_name)|e }}</span></a>{% endfor %}
 					</div>
 					{% endif %}
 				</section>
@@ -191,6 +191,12 @@
 						<button class="abx-btn abx-btn--primary abx-auth__submit" type="submit"><span>Create account</span>{{ icon("arrow-right", 18) }}</button>
 						<p class="abx-auth__fine">By creating an account you agree that we use these details to set up your account and send you invoices.</p>
 					</form>
+					{% if provider_logins %}
+					<div class="abx-auth__or"><span>or</span></div>
+					<div class="abx-auth__social">
+						{% for p in provider_logins %}<a class="abx-btn abx-btn--secondary" href="{{ p.auth_url }}">{{ p.icon or "" }}<span>Sign up with {{ (p.provider_name)|e }}</span></a>{% endfor %}
+					</div>
+					{% endif %}
 				</section>
 				{% endif %}
 
