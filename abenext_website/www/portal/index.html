@@ -122,12 +122,18 @@
 					{% endif %}
 				</div>
 
-				{% if lic.studio_console %}
+				{% if lic.studio_handoff %}
+				<form class="abx-licence__actions" data-portal="abenext_server.customer_portal.portal.open_studio_console" data-csrf="{{ csrf_token }}" data-done="redirect">
+					<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
+					<button class="abx-btn abx-btn--primary abx-btn--sm" type="submit"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</button>
+					{{ status("console-" ~ loop.index) }}
+				</form>
+				{% elif lic.studio_console %}
 				<div class="abx-licence__actions">
 					<a class="abx-btn abx-btn--primary abx-btn--sm" href="{{ lic.studio_console|e }}" rel="noopener"><span>Open Studio console</span>{{ icon("arrow-right", 18) }}</a>
 				</div>
 				{% endif %}
-				{% if lic.studio_account and lic.can_get_code and not lic.activated %}
+				{% if lic.studio_account and lic.can_get_code and not lic.activated and not lic.studio_handoff %}
 				<form class="abx-licence__code" data-portal="abenext_server.customer_portal.portal.get_activation_code" data-csrf="{{ csrf_token }}" data-done="code">
 					<p class="abx-licence__note">Open your Studio account with this code: in the Studio console, choose <strong>Open your account</strong>, then enter it once.</p>
 					<input type="hidden" name="licence" value="{{ (lic.name)|e }}">
