@@ -1,0 +1,40 @@
+{
+ "title": "Connect the client's own domain",
+ "section": "user-guides",
+ "order": 4,
+ "summary": "Enter the domain, set two DNS records at the domain's provider, and Studio connects it with HTTPS by itself.",
+ "keywords": [
+  "domain",
+  "dns",
+  "a record",
+  "cname",
+  "https",
+  "certificate",
+  "ssl",
+  "www",
+  "cloudflare"
+ ],
+ "related": [
+  "help/studio/create-a-website",
+  "help/studio/publish",
+  "help/studio/troubleshooting"
+ ],
+ "version": "",
+ "verified": "2027-01-01",
+ "author": "Syed Arab"
+}
+---
+<p>A website always works at its <code>.sites.abenext.com</code> address. To use the client's own domain as well:</p>
+<ol class="steps">
+<li>Enter the domain when you create the website in the console, or later in Studio under <span class="path">Publish &amp; domains</span> with <span class="ui">Connect your domain</span>.</li>
+<li>Studio shows the DNS records to add. Usually:
+<table><thead><tr><th>Type</th><th>Name</th><th>Value</th></tr></thead><tbody>
+<tr><td>A</td><td><code>@</code> (the domain itself)</td><td>the server address Studio shows</td></tr>
+<tr><td>CNAME</td><td><code>www</code></td><td>the domain, for example <code>crescenttextiles.com</code></td></tr>
+</tbody></table></li>
+<li>Add them at the company where the domain's DNS is managed (the registrar, or a DNS service). Remove other A records for the same name, or some visitors reach the wrong server.</li>
+<li>Wait. DNS changes take from a few minutes to a day. Studio checks by itself; <span class="ui">Check domain</span> shows the current state.</li>
+</ol>
+<p>When the records are right, the domain is connected with an HTTPS certificate by itself, and becomes the website's main address. Certificates renew by themselves.</p>
+<div class="warn"><p>If the domain uses Cloudflare's proxy (the orange cloud), switch it to <b>DNS only</b> for these records. A domain behind the proxy can't be connected.</p></div>
+<p>Studio keeps watching a domain for 60 days. If it isn't pointing here by then, enter it again.</p>

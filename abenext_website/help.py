@@ -43,7 +43,7 @@ CATEGORIES = [
 	("connect", "Abenext Connect", "abenext_connect", "layers", "QuickBooks, documents, files and client channels."),
 	("engage", "Abenext Engage", "abenext_engage", "headset", "AI voice agents, call reviews and follow-ups."),
 	("crm", "Abenext CRM", "abenext_crm", "users", "Organizations, contacts, leads and pipeline."),
-	("studio", "Abenext Studio", "abenext_studio", "pencil-ruler", "Websites built and published from ERPNext."),
+	("studio", "Abenext Studio", "abenext_studio", "pencil-ruler", "Websites for your clients, built in Studio and hosted by Abenext."),
 	("general", "Accounts, licences and billing", None, "book-open", "Installation, licensing, billing, the customer portal, security, updates and support."),
 ]  # fmt: skip
 
