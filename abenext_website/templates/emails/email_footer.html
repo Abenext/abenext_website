@@ -1,0 +1,21 @@
+{#- The signature under every email. Keep Frappe's two comments: it replaces them with the unsubscribe link and
+    the "email read" picture. System Settings, "Disable Standard Email Footer" removes the Abenext lines. -#}
+{%- set contact = abx_email_contact() if abx_email_contact is defined else {} -%}
+<div class="email-footer-container" style="margin: 0; font-family: Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #52627A;">
+	{%- if email_account_footer %}
+	<div class="email-account-footer" style="margin-bottom: 12px;">{{ email_account_footer }}</div>
+	{%- endif %}
+	{%- if default_mail_footer %}
+	<div style="font-size: 14px; font-weight: 700; color: #000B20;">Abenext</div>
+	<div>Technology for <span style="color: #C20D49;">What's Next</span></div>
+	<div style="margin-top: 8px;"><a href="https://abenext.com" style="color: #C20D49; font-weight: 600; text-decoration: none;">abenext.com</a>
+		{%- if contact.email %} &nbsp;&middot;&nbsp; <a href="mailto:{{ contact.email | e }}" style="color: #52627A; text-decoration: none;">{{ contact.email | e }}</a>{% endif %}
+		{%- if contact.phone %} &nbsp;&middot;&nbsp; <a href="tel:{{ contact.phone | replace(' ', '') | e }}" style="color: #52627A; text-decoration: none;">{{ contact.phone | e }}</a>{% endif %}</div>
+	{%- endif %}
+	{%- if sender_address %}
+	<div class="sender-address" style="margin-top: 8px;">
+		{%- for line in sender_address.splitlines(True) %}<div>{{ line }}</div>{% endfor %}</div>
+	{%- endif %}
+	<!--unsubscribe link here-->
+	<div class="email-pixel"><!--email_open_check--></div>
+</div>

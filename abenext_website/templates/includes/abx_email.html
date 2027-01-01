@@ -1,0 +1,12 @@
+{#- Parts shared by the emails: a button that also works in Outlook, and the address to copy when it doesn't. -#}
+{%- macro button(link, label) -%}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 24px 0;">
+	<tr>
+		<td align="center" bgcolor="#C20D49" style="background-color: #C20D49; border-radius: 9px;"><a href="{{ link | e }}" rel="nofollow" style="display: inline-block; padding: 14px 30px; font-size: 15px; line-height: 20px; font-weight: 600; color: #FFFFFF; text-decoration: none; border-radius: 9px;">{{ label }}</a></td>
+	</tr>
+</table>
+{%- endmacro -%}
+{%- macro fallback(link) -%}
+<div style="padding-top: 18px; border-top: 1px solid #E2E8F0; font-size: 13px; line-height: 20px; color: #52627A;">{{ _("If the button doesn't work, copy this link into your browser:") }}<br />
+	<a href="{{ link | e }}" rel="nofollow" style="color: #C20D49; word-break: break-all;">{{ link | e }}</a></div>
+{%- endmacro -%}

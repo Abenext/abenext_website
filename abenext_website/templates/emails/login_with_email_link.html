@@ -1,0 +1,6 @@
+{%- from "abenext_website/templates/includes/abx_email.html" import button, fallback with context -%}
+<div data-abx-card="1" style="padding-top: 16px; font-family: Manrope, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 25px; line-height: 32px; font-weight: 700; color: #000B20;">{{ _("Sign in to Abenext") }}</div>
+<div style="margin-top: 12px;">{{ _("Use this button to sign in without a password. It works for {0} minutes.").format(minutes) }}</div>
+{{ button(link, _("Sign in")) }}
+<div style="margin-bottom: 20px;">{{ _("If you didn't ask for this, ignore this email.") }}</div>
+{{ fallback(link) }}
