@@ -36,8 +36,8 @@
 	{% block abx_footer %}{% include "abenext_website/templates/includes/abx_footer.html" %}{% endblock %}
 	<script src="/assets/abenext_website/js/abx.js?v={{ abx_v }}" defer></script>
 	{#- Abenext Engage: chat and phone button. Its settings are in Engage on erp.abenext.com; the key is public.
-	    Not on sign-in, checkout and portal pages, which hold customers' own details. #}
-	{%- if not abx_p.startswith(("/login", "/checkout", "/portal")) %}
+	    Not on sign-in, password, checkout and portal pages, which hold customers' own details. #}
+	{%- if not abx_p.startswith(("/login", "/update-password", "/message", "/checkout", "/portal")) %}
 	<script async src="https://erp.abenext.com/assets/abenext_engage/chat.js" data-key="5e6a47491367a510be794d793bedf49b"></script>
 	{%- endif %}
 </body>

@@ -1,0 +1,49 @@
+{% extends "abenext_website/templates/abx_base.html" %}
+{%- from "abenext_website/templates/includes/abx_icons.html" import icon -%}
+{%- set page = abx_message_page(primary_action) -%}
+{%- set abx_v = page.v -%}
+{%- set abx_path = "/message" -%}
+{%- set abx_body_class = "abx-auth-body" -%}
+{%- set abx_title = (title or "Message") ~ " | Abenext" -%}
+{%- set tone = {"red": "stop", "orange": "stop", "yellow": "stop", "green": "ok"}.get(indicator_color, "info") -%}
+
+{% block abx_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block abx_header %}
+<header class="abx-auth-top">
+	<a class="abx-auth-top__logo" href="/" aria-label="Abenext home"><img src="/assets/abenext_website/images/abenext-logo.png" alt="Abenext" width="170" height="48"></a>
+	<a class="abx-link abx-auth-top__back" href="/" aria-label="Back to website"><span>Back to website</span>{{ icon("arrow-right", 16) }}</a>
+</header>
+{% endblock %}
+
+{% block abx_footer %}{% endblock %}
+
+{% block abx_content %}
+<section class="abx-auth abx-setpwd abx-msg" aria-labelledby="msg-title"{% if card_width and card_width|int > 480 %} style="--msg-w: {{ card_width|int }}px"{% endif %}>
+	<div class="abx-auth__stage" aria-hidden="true">
+		<span class="abx-auth__aurora abx-auth__aurora--a"></span>
+		<span class="abx-auth__aurora abx-auth__aurora--b"></span>
+		<span class="abx-auth__grid"></span>
+	</div>
+	<div class="abx-auth__wrap">
+		<div class="abx-auth__card">
+			<div class="abx-auth__card-inner">
+				<div class="abx-setpwd__state">
+					<span class="abx-setpwd__icon{% if tone == 'ok' %} abx-setpwd__icon--ok{% endif %}" aria-hidden="true">{{ icon("lock" if page.denied else {"stop": "circle-alert", "ok": "check", "info": "info"}[tone], 30) }}</span>
+					<h1 class="abx-auth__title" id="msg-title">{% if page.denied %}{{ "You can't open this page" if page.user else "Sign in to continue" }}{% else %}{{ title or _("Message") }}{% endif %}</h1>
+					<div class="abx-msg__body">
+						{% if message %}<div>{{ message }}</div>{% endif %}
+						{% if page.denied and page.user %}<p class="abx-msg__who">You're signed in as <strong>{{ page.user|e }}</strong>.</p>{% endif %}
+					</div>
+					{% if page.go_to %}
+					<a class="abx-btn abx-btn--primary" href="{{ page.go_to[0] }}"><span>{{ page.go_to[1] }}</span>{{ icon("arrow-right", 18) }}</a>
+					{% elif primary_action %}
+					<a class="abx-btn abx-btn--primary" href="{{ primary_action }}"><span>{{ "Sign in" if page.denied else (primary_label or "Go to the home page") }}</span>{{ icon("arrow-right", 18) }}</a>
+					{% endif %}
+				</div>
+			</div>
+			<p class="abx-auth__help">Need help? <a class="abx-link" href="/support"><span>Contact support</span>{{ icon("arrow-right", 16) }}</a></p>
+		</div>
+	</div>
+</section>
+{% endblock %}

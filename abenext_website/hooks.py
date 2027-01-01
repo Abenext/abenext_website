@@ -249,10 +249,13 @@ app_license = "mit"
 
 home_page = "home"
 
-# Used by the email signature (templates/emails/email_footer.html)
-jinja = {"methods": ["abenext_website.emails.abx_email_contact"]}
+# Used by the email signature (templates/emails/email_footer.html) and www/message.html
+jinja = {"methods": ["abenext_website.emails.abx_email_contact", "abenext_website.routing.abx_message_page"]}
 # Any value switches the signature on; its text is in the template. Without this it would depend on ERPNext's own line.
 default_mail_footer = "Abenext"
+
+# Customers who land on a Desk address go to their portal
+before_request = ["abenext_website.routing.customers_to_portal"]
 
 website_route_rules = [
 	{"from_route": "/work/<slug>", "to_route": "work_detail"},
