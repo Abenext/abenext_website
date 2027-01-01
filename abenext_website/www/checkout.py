@@ -5,6 +5,7 @@ from urllib.parse import urlencode
 import frappe
 
 from abenext_website.portal_pages import money
+from abenext_website.site_data import PRODUCTS
 from abenext_website.website import base_context
 
 no_cache = 1
@@ -82,6 +83,7 @@ def get_context(context):
 			"plan": plan,
 			"is_ai": is_ai,
 			"is_studio": is_studio,
+			"product_icon": next((p["icon"] for p in PRODUCTS if p["product"] == plan.product), "package"),
 			"product": product,
 			"period": period,
 			"prices": prices,
