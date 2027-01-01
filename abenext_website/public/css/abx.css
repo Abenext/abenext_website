@@ -2753,6 +2753,25 @@ a[href^="/services/"]:hover .abx-chip-icon { background: linear-gradient(145deg,
 }
 @media (prefers-reduced-motion: reduce) { .abx-hprod:hover .abx-rtile__icon, .abx-dlc:hover .abx-rtile__icon { transform: none; } }
 
+/* ---------- Set your password (/update-password) ---------- */
+.abx-setpwd .abx-auth__wrap { grid-template-columns: minmax(0, 480px); justify-content: center; padding-bottom: 48px; }
+.abx-setpwd__icon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 18px; border-radius: 20px; background: linear-gradient(145deg, var(--brand-pink), var(--pink-deep)); color: #fff; box-shadow: 0 16px 32px rgba(242, 17, 92, .28); }
+.abx-setpwd__icon--ok { background: var(--success); box-shadow: none; }
+.abx-setpwd__state { text-align: center; }
+.abx-setpwd__state:focus { outline: none; }
+.abx-setpwd__state .abx-setpwd__icon { margin-left: auto; margin-right: auto; }
+.abx-setpwd__state .abx-btn { width: 100%; }
+.abx-setpwd [data-sp][hidden] { display: none; }
+.abx-setpwd .abx-auth__card:has([data-sp="done"]:not([hidden])) .abx-auth__help { display: none; }
+.abx-setpwd__hint { margin-top: 8px; font-size: 13px; line-height: 19px; color: var(--text-secondary); }
+.abx-setpwd__hint:empty { display: none; }
+.abx-setpwd__hint.is-good { color: var(--success); }
+.abx-setpwd__meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.abx-setpwd__meter[hidden] { display: none; }
+.abx-setpwd__meter i { height: 4px; border-radius: 2px; background: var(--cloud); transition: background var(--duration-ui); }
+.abx-setpwd__meter[data-score="1"] i:nth-child(-n + 1), .abx-setpwd__meter[data-score="2"] i:nth-child(-n + 2), .abx-setpwd__meter[data-score="3"] i:nth-child(-n + 3), .abx-setpwd__meter[data-score="4"] i { background: var(--pink-deep); }
+.abx-setpwd__meter.is-good[data-score="1"] i:nth-child(-n + 1), .abx-setpwd__meter.is-good[data-score="2"] i:nth-child(-n + 2), .abx-setpwd__meter.is-good[data-score="3"] i:nth-child(-n + 3), .abx-setpwd__meter.is-good[data-score="4"] i { background: var(--success); }
+
 /* ---------- Checkout: same look as the pricing page ---------- */
 .abx-checkout { isolation: isolate; padding-top: clamp(28px, 3vw, 44px); background: var(--white); }
 .abx-checkout > .abx-container { max-width: calc(1160px + 2 * var(--pad-x)); }

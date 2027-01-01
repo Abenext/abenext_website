@@ -527,6 +527,89 @@
 		applyPricing();
 	}
 
+	/* ---------- Set or change a password (/update-password), over Frappe's update_password ---------- */
+	var sp = $("#abx-setpwd");
+	if (sp) {
+		var spForm = $("form", sp), spKey = new URLSearchParams(window.location.search).get("key") || "";
+		var pNew = spForm.elements.new_password, pAgain = spForm.elements.confirm_password, pOld = spForm.elements.old_password;
+		var meter = $(".abx-setpwd__meter", sp), hint = $("#sp-hint", sp), match = $("#sp-match", sp), hintText = hint.textContent, spTimer = null, spAsk = 0;
+		function spShow(state) {
+			$$("[data-sp]", sp).forEach(function (el) { el.hidden = el.dataset.sp !== state; });
+			$('[data-sp="' + state + '"]', sp).focus();
+		}
+		function spPost(method, data) {
+			return fetch("/api/method/frappe.core.doctype.user.user." + method, {
+				method: "POST", credentials: "same-origin",
+				headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded", "X-Frappe-CSRF-Token": sp.dataset.csrf || "" },
+				body: new URLSearchParams(data).toString()
+			}).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+		}
+		/* The site's own password rules decide; without rules Frappe answers with nothing and no meter shows. */
+		function strength() {
+			var ask = ++spAsk;
+			if (!pNew.value) { meter.hidden = true; hint.textContent = hintText; return; }
+			spPost("test_password_strength", { new_password: pNew.value }).then(function (res) {
+				var m = res.j.message, f = m && m.feedback;
+				if (ask !== spAsk || !res.ok || !f) return;
+				var good = !!f.password_policy_validation_passed;
+				meter.hidden = false; meter.dataset.score = Math.max(1, Math.min(4, +m.score || 1)); meter.classList.toggle("is-good", good);
+				hint.textContent = good ? "Good password." : (f.warning || (f.suggestions || [])[0] || "Make it longer, or add numbers and symbols.");
+			}, function () {});
+		}
+		function matches() {
+			var on = pAgain.value && pNew.value, same = pAgain.value === pNew.value;
+			match.textContent = on ? (same ? "The passwords match." : "The passwords don't match yet.") : "";
+			match.classList.toggle("is-good", !!(on && same));
+		}
+		pNew.addEventListener("input", function () { clearTimeout(spTimer); spTimer = setTimeout(strength, 350); matches(); });
+		pAgain.addEventListener("input", matches);
+		$$("[data-toggle-pwd]", sp).forEach(function (b) {
+			var what = b.getAttribute("aria-label").replace("Show ", "");
+			b.addEventListener("click", function () {
+				var input = doc.getElementById(b.dataset.togglePwd), on = input.type === "password";
+				input.type = on ? "text" : "password"; input.setAttribute("data-pwd", "1");
+				b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", on ? "true" : "false");
+				b.setAttribute("aria-label", (on ? "Hide " : "Show ") + what);
+			});
+		});
+		/* Frappe's "My Account" and home page become the customer portal; anything outside this site is ignored. */
+		function spNext(to) {
+			try {
+				var u = new URL(/^(https?:)?\//.test(to || "") ? to : "/" + (to || ""), window.location.origin);
+				if (u.origin !== window.location.origin || /^\/(me|home|index)?$/.test(u.pathname)) return sp.dataset.home;
+				return u.pathname + u.search + u.hash;
+			} catch (x) { return sp.dataset.home; }
+		}
+		function spError(field, msg) { field.setAttribute("aria-invalid", "true"); portalStatus(spForm, false, msg); field.focus(); }
+		spForm.addEventListener("submit", function (e) {
+			e.preventDefault();
+			$$("[aria-invalid]", spForm).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+			if (pOld && !pOld.value) return spError(pOld, "Enter your current password.");
+			if (!pNew.value) return spError(pNew, "Enter a new password.");
+			if (pOld && pOld.value === pNew.value) return spError(pNew, "The new password has to be different from the current one.");
+			if (pNew.value !== pAgain.value) return spError(pAgain, "The two passwords don't match.");
+			var btn = $(".abx-auth__submit", spForm); btn.disabled = true; btn.classList.add("is-busy");
+			var data = { new_password: pNew.value, logout_all_sessions: 1 };
+			if (spKey) data.key = spKey; else data.old_password = pOld.value;
+			spPost("update_password", data).then(function (res) {
+				if (res.ok && res.j.message) {
+					var next = spNext(res.j.message);
+					spForm.reset(); $("[data-sp-next]", sp).href = next; spShow("done");
+					setTimeout(function () { window.location.assign(next); }, 1400);
+					return;
+				}
+				btn.disabled = false; btn.classList.remove("is-busy");
+				if (res.status === 410) { spForm.reset(); spShow("link"); return; }
+				if (res.status === 401 && pOld) return spError(pOld, "Your current password isn't right.");
+				if (res.status === 429) return portalStatus(spForm, false, "Too many attempts. Please wait a few minutes and try again.");
+				spError(pNew, serverMessage(res.j, "We couldn't save your password. Please try again."));
+			}, function () {
+				btn.disabled = false; btn.classList.remove("is-busy");
+				portalStatus(spForm, false, "We couldn't reach the server. Please check your connection and try again.");
+			});
+		});
+	}
+
 	/* ---------- Checkout (/checkout): steps over the portal's own server functions ---------- */
 	var co = $("#abx-checkout");
 	if (co) {
