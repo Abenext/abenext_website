@@ -573,12 +573,27 @@
 		});
 		var back = $("[data-co-back]", co); if (back) back.addEventListener("click", function () { step(2); });
 
+		/* Account created: a popup says what to do next. The line in the form stays for after it is closed. */
+		function mailSent(form, email) {
+			var pop = $("#co-mail", co), note = "Check your email: the link sets your password and brings you back here.", edit = false;
+			if (!pop || typeof pop.showModal !== "function") { coStatus(form, true, note); return; }
+			$("[data-pop-email]", pop).textContent = email;
+			$(".abx-status", form).hidden = true;
+			pop.onclick = function (e) {
+				edit = !!e.target.closest("[data-pop-edit]");
+				if (edit || e.target === pop || e.target.closest("[data-pop-close]")) pop.close();
+			};
+			pop.onclose = function () {
+				if (edit) { form.elements.email.focus(); form.elements.email.select(); } else coStatus(form, true, note);
+			};
+			pop.showModal();
+		}
 		var forms = {
 			signup: function (form) {
 				var here = window.location.pathname + window.location.search;
 				return call("frappe.core.doctype.user.user.sign_up", { email: form.elements.email.value.trim(), full_name: form.elements.full_name.value.trim(), redirect_to: here }).then(function (res) {
 					var m = res.j.message;
-					if (res.ok && m && +m[0] === 1) { coStatus(form, true, "Check your email: the link sets your password and brings you back here."); return; }
+					if (res.ok && m && +m[0] === 1) { mailSent(form, form.elements.email.value.trim()); return; }
 					if (res.ok && m && +m[0] === 0) { coStatus(form, false, String(m[1] || "") + ". Sign in instead, and we'll bring you back."); return; }
 					coStatus(form, false, serverMessage(res.j, "We couldn't create your account. Please try again."));
 				});
